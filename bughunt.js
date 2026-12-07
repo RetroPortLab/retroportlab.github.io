@@ -1,21 +1,25 @@
 /* BUG HUNT: Tyke the SD card eats hearts and squashes bugs. Plays itself on the homepage TV. */
 window.BugHunt = (function () {
   var MAP = [
-    "#######################",
-    "#o.........#.........o#",
-    "#.###.####.#.####.###.#",
-    "#.....................#",
-    "#.###.#.#######.#.###.#",
-    "#.....#....#....#.....#",
-    "#####.####.#.####.#####",
-    "#.....#.........#.....#",
-    "#.###.#.###.###.#.###.#",
-    "#...#.............#...#",
-    "###.#.#.#######.#.#.###",
-    "#o....#....#....#....o#",
-    "#######################"
+    "#############################",
+    "#o........#.......#........o#",
+    "#.###.###.#.#.#.#.#.###.###.#",
+    "#...#...#...#.#.#...#...#...#",
+    "#.#.###.#.###.#.###.#.###.#.#",
+    "#.#.#...#...#...#...#...#.#.#",
+    "#.#.#.###...........###.#.#.#",
+    "#...#......###=###......#...#",
+    "#.###.####.#.....#.####.###.#",
+    "......#....#######....#......",
+    "#.#####.#...........#.#####.#",
+    "#.#.....#.....#.....#.....#.#",
+    "#.#.#.#######.#.#######.#.#.#",
+    "#...#.#...#.......#...#.#...#",
+    "#.#.#.#.#.#.#####.#.#.#.#.#.#",
+    "#o....#...............#....o#",
+    "#############################"
   ];
-  var T = 8, COLS = 23, ROWS = 13, HUD = 8, W = COLS * T, H = ROWS * T + HUD;
+  var T = 8, COLS = 29, ROWS = 17, HUD = 8, W = COLS * T, H = ROWS * T + HUD;
   var DIRS = { L: [-1, 0], R: [1, 0], U: [0, -1], D: [0, 1] }, OPP = { L: 'R', R: 'L', U: 'D', D: 'U' };
   var BUGCOL = ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'];
   var FONT = {
@@ -40,20 +44,25 @@ window.BugHunt = (function () {
   var player = false, want = null, finished = false, touchUI = false;
   var cv, ctx, pills, score, hi = 0, lives, hero, bugs, fright, eatChain, pops, state, stateT, clock, level;
 
-  function wall(c, r) { return r < 0 || r >= ROWS || c < 0 || c >= COLS || MAP[r][c] === '#'; }
-  function key(c, r) { return r * COLS + c; }
+  function wc(c) { return ((c % COLS) + COLS) % COLS; }
+  function tile(c, r) { return r < 0 || r >= ROWS ? '#' : MAP[r][wc(c)]; }
+  function wall(c, r) { var t = tile(c, r); return t === '#' || t === '='; }
+  function inNest(c, r) { return r === 8 && c >= 12 && c <= 16; }
+  function bugWall(b, c, r) { var t = tile(c, r); return t === '#' || (t === '=' && b.out) || (b.out && inNest(wc(c), r)); }
+  function key(c, r) { return r * COLS + wc(c); }
   function ent(c, r, speed) { return { c: c, r: r, tc: c, tr: r, p: 0, dir: null, face: 'R', speed: speed }; }
   function pos(e) { return [(e.c + (e.tc - e.c) * e.p) * T, (e.r + (e.tr - e.r) * e.p) * T + HUD]; }
-  function opts(e) { var o = []; for (var d in DIRS) if (!wall(e.c + DIRS[d][0], e.r + DIRS[d][1])) o.push(d); return o; }
+  function opts(e, isBug) { var o = []; for (var d in DIRS) { var nc = e.c + DIRS[d][0], nr = e.r + DIRS[d][1]; if (!(isBug ? bugWall(e, nc, nr) : wall(nc, nr))) o.push(d); } return o; }
   function man(a, b, c, d) { return Math.abs(a - c) + Math.abs(b - d); }
 
-  function bfs(sc, sr, blocked) {
+  function bfs(sc, sr, blocked, wallFn) {
+    wallFn = wallFn || wall;
     var dist = {}, first = {}, q = [[sc, sr]]; dist[key(sc, sr)] = 0;
     while (q.length) {
       var cur = q.shift(), k0 = key(cur[0], cur[1]);
       for (var d in DIRS) {
-        var nc = cur[0] + DIRS[d][0], nr = cur[1] + DIRS[d][1], k = key(nc, nr);
-        if (wall(nc, nr) || k in dist || (blocked && blocked[k])) continue;
+        var nc = wc(cur[0] + DIRS[d][0]), nr = cur[1] + DIRS[d][1], k = key(nc, nr);
+        if (wallFn(nc, nr) || k in dist || (blocked && blocked[k])) continue;
         dist[k] = dist[k0] + 1; first[k] = k0 === key(sc, sr) ? d : first[k0]; q.push([nc, nr]);
       }
     }
@@ -64,15 +73,15 @@ window.BugHunt = (function () {
     pills = {};
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
       var ch = MAP[r][c];
-      if (ch === '.' && !(r === 7 && c >= 9 && c <= 13)) pills[key(c, r)] = 1;
+      if (ch === '.' && !inNest(c, r) && c > 0 && c < COLS - 1 && !(r >= 6 && r <= 10 && c >= 10 && c <= 18)) pills[key(c, r)] = 1;
       if (ch === 'o') pills[key(c, r)] = 2;
     }
   }
   function placeActors() {
     var sp = 1 + (level - 1) * 0.08;
-    hero = ent(11, 9, 46 * sp);
-    bugs = [9, 10, 12, 13].map(function (c, i) {
-      var b = ent(c, 7, 38 * sp); b.i = i; b.wait = 600 + i * 1800; b.scared = false; return b;
+    hero = ent(14, 10, 46 * sp);
+    bugs = [12, 13, 15, 16].map(function (c, i) {
+      var b = ent(c, 8, 38 * sp); b.i = i; b.wait = 600 + i * 1800; b.scared = false; b.out = false; return b;
     });
     fright = 0;
   }
@@ -115,7 +124,14 @@ window.BugHunt = (function () {
   }
 
   function bugChoose(b) {
-    var o = opts(b);
+    if (!b.out) {
+      if (b.r <= 6) { b.out = true; }
+      else {
+        var ex = bfs(b.c, b.r, null, function (c, r) { return bugWall(b, c, r); }), k6 = key(14, 6);
+        return ex.first[k6] || null;
+      }
+    }
+    var o = opts(b, true);
     if (o.length > 1 && b.dir) o = o.filter(function (d) { return d !== OPP[b.dir]; });
     var tx = hero.c, ty = hero.r;
     if (b.i === 1 && hero.dir) { tx += DIRS[hero.dir][0] * 4; ty += DIRS[hero.dir][1] * 4; }
@@ -130,7 +146,7 @@ window.BugHunt = (function () {
   }
 
   function arrive(e, isHero) {
-    e.c = e.tc; e.r = e.tr; e.p = 0;
+    e.c = wc(e.tc); e.r = e.tr; e.tc = e.c; e.p = 0;
     if (isHero) {
       var k = key(e.c, e.r);
       if (pills[k] === 1) { score += 10; delete pills[k]; }
@@ -145,7 +161,8 @@ window.BugHunt = (function () {
       var open = function (x) { return x && !wall(e.c + DIRS[x][0], e.r + DIRS[x][1]); };
       d = open(want) ? want : open(e.dir) ? e.dir : null;
     } else d = isHero ? heroChoose() : bugChoose(e);
-    if (d && !wall(e.c + DIRS[d][0], e.r + DIRS[d][1])) {
+    var blocked = d ? (isHero ? wall(e.c + DIRS[d][0], e.r + DIRS[d][1]) : bugWall(e, e.c + DIRS[d][0], e.r + DIRS[d][1])) : true;
+    if (!blocked) {
       e.dir = d; e.tc = e.c + DIRS[d][0]; e.tr = e.r + DIRS[d][1];
       if (d === 'L' || d === 'R') e.face = d;
     } else { e.dir = null; }
@@ -181,7 +198,7 @@ window.BugHunt = (function () {
         if (b.scared) {
           var pts = 200 * Math.pow(2, eatChain++); score += pts; if (score > hi) hi = score;
           pops.push({ x: bp[0], y: bp[1], t: 900, txt: String(pts) });
-          var nb = ent([9, 10, 12, 13][b.i], 7, b.speed); nb.i = b.i; nb.wait = 2500; nb.scared = false; bugs[i] = nb;
+          var nb = ent([12, 13, 15, 16][b.i], 8, b.speed); nb.i = b.i; nb.wait = 2500; nb.scared = false; nb.out = false; bugs[i] = nb;
         } else { state = 'dead'; stateT = 1500; return; }
       }
     }
@@ -209,6 +226,7 @@ window.BugHunt = (function () {
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     var flashMaze = state === 'clear' && Math.floor(stateT / 200) % 2;
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      if (MAP[r][c] === '=') { ctx.fillStyle = '#f6c415'; ctx.fillRect(c * T, r * T + HUD + 3, T, 2); continue; }
       if (MAP[r][c] !== '#') continue;
       var x = c * T, y = r * T + HUD, col = flashMaze ? '#ffffff' : '#2f52ff';
       ctx.fillStyle = col; ctx.fillRect(x + 2, y + 2, 4, 4);
@@ -238,12 +256,12 @@ window.BugHunt = (function () {
     }
     pops.forEach(function (p) { text(p.txt, Math.round(p.x - 2), Math.round(p.y + 1), '#13a9e0'); });
     text('SCORE ' + pad(score), 2, 1, '#ffffff');
-    if (!player && Math.floor(clock / 1600) % 2) text(touchUI ? 'TAP TO PLAY' : 'QAOP TO PLAY', 70, 1, '#20a64a');
-    else text('HI ' + pad(hi), 74, 1, '#f6c415');
+    if (!player && Math.floor(clock / 1600) % 2) text(touchUI ? 'TAP TO PLAY' : 'QAOP TO PLAY', 92, 1, '#20a64a');
+    else text('HI ' + pad(hi), 96, 1, '#f6c415');
     for (var i = 0; i < lives; i++) sprite(HEART, W - 8 - i * 7, 1, { X: '#e5231b' });
-    if (state === 'ready') { centreText('BUG HUNT', HUD + 5 * T - 2, '#ffffff', 2); centreText(player ? 'PLAYER 1  READY!' : 'READY!', HUD + 7 * T + 1, '#f6c415'); }
-    if (state === 'over') centreText('GAME OVER', HUD + 5 * T - 2, '#e5231b', 2);
-    if (state === 'clear') centreText('LEVEL ' + (level + 1), HUD + 7 * T + 1, '#20a64a');
+    if (state === 'ready') { centreText('BUG HUNT', HUD + 4 * T - 2, '#ffffff', 2); centreText(player ? 'PLAYER 1  READY!' : 'READY!', HUD + 11 * T + 1, '#f6c415'); }
+    if (state === 'over') centreText('GAME OVER', HUD + 4 * T - 2, '#e5231b', 2);
+    if (state === 'clear') centreText('LEVEL ' + (level + 1), HUD + 11 * T + 1, '#20a64a');
   }
 
   return {

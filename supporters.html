@@ -64,7 +64,7 @@ header{padding:20px max(5vw,16px) 0}
 
 <style>
 .stage{flex:1;display:flex;padding:0 max(5vw,16px) clamp(20px,3vw,36px);min-height:420px}
-.tv{position:relative;flex:1;max-width:1240px;margin:0 auto;border-radius:10px;overflow:hidden;background:#13a9e0;min-height:420px}
+.tv{position:relative;flex:1;max-width:1240px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000;outline:1px solid #2a2a30;min-height:420px}
 .tv:fullscreen{border-radius:0;max-width:none}
 .tv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper{position:absolute;inset:clamp(28px,7%,72px) clamp(24px,9%,110px);background:#d7d7d7;color:#0c0c0e;font-family:Silkscreen,"Chakra Petch",monospace;overflow:hidden}
@@ -119,7 +119,7 @@ const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.widt
 const stripes=(mode,off)=>{const W=cv.width,H=cv.height;let y=0,on=Math.random()<.5;
  if(mode==='pilot'||mode==='data'){const a=mode==='pilot'?'#e5231b':'#1d3fd1',c=mode==='pilot'?'#13a9e0':'#f6c415';
   while(y<H){const h=mode==='pilot'?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}return}
- const h=H/26;y=-(off%(h*2));for(let i=0;y<H;i++){ctx.fillStyle=i%2?'#13a9e0':'#e5231b';ctx.fillRect(0,y,W,h+1);y+=h}};
+ ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)};
 
 /* timeline: pilot 1.2s, bitmap 4.5s, colour 1.2s, hold 3s, then credits */
 const P=1200,B=4500,A=1200,HOLD=3000,SPEED=0.045;

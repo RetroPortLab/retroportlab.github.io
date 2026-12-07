@@ -37,7 +37,7 @@ a{color:inherit}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,5.2vw,56px)}
 .hero p{color:#c9c8c4;max-width:52ch;font-size:17px;margin:16px 0 0}
-.tape{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#13a9e0;box-shadow:0 18px 40px -18px #000}
+.tape{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#000;outline:1px solid #2a2a30;box-shadow:0 18px 40px -18px #000}
 .tape canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper{position:absolute;inset:12% 11%;background:#d7d7d7;color:#0c0c0e;padding:clamp(12px,3%,24px);display:flex;flex-direction:column;gap:clamp(6px,1.4vw,12px);font-family:Silkscreen,"Chakra Petch",monospace}
 .ptitle{font-size:clamp(18px,2.9vw,30px);line-height:1.1}
@@ -168,7 +168,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=4200;let start=null;
 const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};
 const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
- if(phase==='done'){const h=H/26;for(let i=0;y<H;i++){ctx.fillStyle=i%2?'#13a9e0':'#e5231b';ctx.fillRect(0,y,W,h+1);y+=h}return}
+ if(phase==='done'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);return}
  const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
  while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
 const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};

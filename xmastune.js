@@ -1,11 +1,10 @@
-/* Christmas tune in the style of the Spectrum 128's AY chip: Jingle Bells (traditional, 1857).
-   Three square-wave channels (lead, arpeggio chords, bass) plus noise drums.
+/* Christmas tune: Jingle Bells (traditional, 1857) as drum & bass at 174 BPM, with an AY-chip square-wave lead and 50 Hz arpeggio stabs.
    Adds a "Christmas tune" on/off button. To remove it, take out the <script src="xmastune.js"> line. */
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 
-  var BEAT = 0.36; /* seconds per quarter note */
+  var BEAT = 60 / 174; /* drum & bass tempo: 174 BPM, melody at half speed */
   /* Melody: [midi note or 0 for rest, length in beats] */
   var A = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
            [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
@@ -15,7 +14,7 @@
   var CH = { C: [60,64,67], F: [60,65,69], G: [59,62,67], D: [62,66,69] };
   var BASS = { C: 36, F: 41, G: 43, D: 38 };
   var BARS = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
-  var LOOP = BARS.length * 4 * BEAT;
+  var LOOP = BARS.length * 2 * 4 * BEAT; /* each melody bar spans two drum bars */
 
   var ctx = null, master = null, on = false, timer = null, nextLoop = 0, noiseBuf = null, live = [];
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
@@ -26,7 +25,7 @@
     live.push(o);
     return { o: o, g: g, level: level };
   }
-  var lead, arp, bass;
+  var lead, arp;
 
   function note(v, t, m, len, decay) {
     v.o.frequency.setValueAtTime(hz(m), t);
@@ -40,22 +39,64 @@
     g.gain.setValueAtTime(level, t); g.gain.exponentialRampToValueAtTime(0.0005, t + len);
     s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + len + 0.02);
   }
+  function kick(t) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+    g.gain.setValueAtTime(1.1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.32);
+  }
+  function snare(t, level) {
+    hit(t, 0.14, 0.45 * level, 1200);
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.06);
+    g.gain.setValueAtTime(0.18 * level, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.1);
+  }
+  /* rolling reese-style bass: two detuned saws through a moving low-pass filter */
+  function bassNote(t, m, len) {
+    var f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'lowpass'; f.Q.value = 6;
+    f.frequency.setValueAtTime(180, t); f.frequency.linearRampToValueAtTime(700, t + len * 0.5); f.frequency.linearRampToValueAtTime(220, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + 0.01); g.gain.setValueAtTime(0.5, t + len * 0.85); g.gain.linearRampToValueAtTime(0.0001, t + len);
+    [-9, 9].forEach(function (cents) {
+      var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
+      o.connect(f); o.start(t); o.stop(t + len + 0.02);
+    });
+    var sub = ctx.createOscillator(), sg = ctx.createGain(); sub.type = 'sine'; sub.frequency.value = hz(m);
+    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(0.45, t + 0.01); sg.gain.setValueAtTime(0.45, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
+    sub.connect(sg); sg.connect(master); sub.start(t); sub.stop(t + len + 0.02);
+    f.connect(g); g.connect(master);
+  }
 
   function scheduleLoop(t0, pass) {
-    /* lead */
+    var S = BEAT / 4; /* a sixteenth */
+    /* lead: Jingle Bells at half speed over the breaks */
     var t = t0;
-    MELODY.forEach(function (n) { if (n[0]) note(lead, t, n[0] + (pass % 2 ? 0 : 0), n[1] * BEAT, 0.12); t += n[1] * BEAT; });
-    /* arpeggio chords at 50 steps a second, like a 50 Hz AY player, and bass */
-    var step = 1 / 50;
+    MELODY.forEach(function (n) { var len = n[1] * 2 * BEAT; if (n[0]) note(lead, t, n[0], len, 0.18); t += len; });
     BARS.forEach(function (c, i) {
-      var bt = t0 + i * 4 * BEAT, chord = CH[c], up = pass % 2 ? 12 : 0;
-      arp.g.gain.setValueAtTime(arp.level, bt);
-      for (var k = 0, at = bt; at < bt + 4 * BEAT - 0.001; k++, at += step) arp.o.frequency.setValueAtTime(hz(chord[k % 3] + up), at);
-      for (var b = 0; b < 4; b++) {
-        var tb = bt + b * BEAT;
-        note(bass, tb, BASS[c] + (b % 2 ? 7 : 0), BEAT * 0.9, 0.08);
-        hit(tb + BEAT / 2, 0.04, 0.10, 7000);                 /* hat */
-        if (b % 2) hit(tb, 0.12, 0.28, 1500);                  /* snare */
+      for (var half = 0; half < 2; half++) {
+        var bar = i * 2 + half, bt = t0 + bar * 4 * BEAT, chord = CH[c], root = BASS[c];
+        /* two-step break: kick on 1 and the "and" of 3, snare on 2 and 4 */
+        kick(bt); kick(bt + 10 * S);
+        if (bar % 4 === 3) kick(bt + 14 * S);
+        var roll = bar % 8 === 7;
+        for (var k = 0; k < 16; k++) {
+          var st = bt + k * S;
+          if (k === 4 || k === 12) snare(st, 1);
+          else if (roll && k >= 8) snare(st, 0.35 + (k - 8) * 0.08);
+          else if (k === 7 || k === 15) snare(st, 0.22);
+          if (k % 2 === 0) hit(st, 0.03, k % 4 === 2 ? 0.12 : 0.07, 8000);
+          else hit(st, 0.02, 0.035, 9000);
+        }
+        /* rolling bass line */
+        [[0, 3, 0], [3, 3, 0], [6, 2, 12], [10, 4, 0], [14, 2, 7]].forEach(function (b) { bassNote(bt + b[0] * S, root + b[2], b[1] * S); });
+        /* AY chip stabs: the 50 Hz arpeggio, gated on the off-beats */
+        var up = pass % 2 ? 12 : 0;
+        [2, 3, 8, 9, 14].forEach(function (k) {
+          var st = bt + k * S;
+          arp.g.gain.setValueAtTime(arp.level, st); arp.g.gain.setValueAtTime(0, st + S * 0.9);
+          for (var a = 0, at = st; at < st + S; a++, at += 1 / 50) arp.o.frequency.setValueAtTime(hz(chord[a % 3] + up), at);
+        });
       }
     });
   }
@@ -74,8 +115,9 @@
   }
   function start() {
     if (!ctx) build();
-    master = ctx.createGain(); master.gain.value = 0.13; master.connect(ctx.destination);
-    lead = voice('square', 0.55); arp = voice('square', 0.22); bass = voice('square', 0.4);
+    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0.16; master.connect(comp);
+    lead = voice('square', 0.42); arp = voice('square', 0.2);
     on = true; nextLoop = ctx.currentTime + 0.1; pump();
     unlock();
   }

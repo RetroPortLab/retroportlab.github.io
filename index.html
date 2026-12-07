@@ -43,6 +43,7 @@ a{color:inherit}
 .ptitle{font-size:clamp(18px,2.9vw,30px);line-height:1.1}
 .plines{font-size:clamp(11px,1.35vw,14px);line-height:1.45;flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.plines div{flex:none}
 .plines b{font-weight:400;color:#c41a12}
+.tape .game{position:absolute;inset:12% 11%;width:78%;height:76%;image-rendering:pixelated;display:none;background:#000}
 .pbar{height:10px;background:#0c0c0e}.pbar i{display:block;height:100%;width:0;background:#f6c415}
 @media(max-width:760px){.heroGrid{grid-template-columns:1fr}}
 </style>
@@ -57,13 +58,14 @@ a{color:inherit}
     <h1>Classic consoles and computers, running on your ZX Spectrum Next</h1>
     <p>FPGA cores ported from MiSTer to the Spectrum Next KS3 (and KS2 where they fit). Download a release, copy it to <code>/machines/</code> on your SD card and pick it from the cores screen.</p>
    </div>
-   <div class="tape" role="img" aria-label="A ZX Spectrum loading screen with striped border, loading the Retro Port Lab cores">
+   <div class="tape" role="img" aria-label="A ZX Spectrum loading screen that loads the Retro Port Lab cores, then plays BUG HUNT, a maze game where Tyke the SD card eats hearts and squashes bugs">
     <canvas id="stripes" aria-hidden="true"></canvas>
     <div class="paper">
      <div class="ptitle">Retro Port Lab</div>
      <div id="lines" class="plines"></div>
      <div class="pbar"><i id="bar"></i></div>
     </div>
+    <canvas id="game" class="game" aria-hidden="true"></canvas>
    </div>
   </div>
  </div>
@@ -115,6 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <span>Cores are based on the MiSTer projects and their authors' work.</span>
 </div></footer>
 
+<script src="bughunt.js"></script>
 <script>
 {
 const cores=[
@@ -172,10 +175,13 @@ const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
  const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
  while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
 const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};
-const tick=ts=>{if(start===null)start=ts;const t=ts-start,f=Math.min(1,t/T);
- draw(t<700?'pilot':f<1?'data':'done');
- const n=Math.min(prog.length,Math.floor(Math.max(0,t-700)/((T-700)/prog.length)));show(f<1?n:prog.length);
- bar.style.width=(f*100)+'%';if(f<1)requestAnimationFrame(tick)};
+const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),BH=window.BugHunt;let last=0,gameOn=false,shown=false;
+const tick=ts=>{if(start===null){start=ts;last=ts}const t=ts-start,dt=ts-last;last=ts;
+ if(t<T){const f=t/T;draw(t<700?'pilot':'data');show(Math.min(prog.length,Math.floor(Math.max(0,t-700)/((T-700)/prog.length))));bar.style.width=(f*100)+'%'}
+ else if(t<T+HOLD||!BH){if(!shown){draw('done');show(prog.length);bar.style.width='100%';shown=true}}
+ else if(t<T+HOLD+GAME){if(!gameOn){gameOn=true;BH.start(gameEl);gameEl.style.display='block';paperEl.style.visibility='hidden'}BH.step(dt)}
+ else{gameOn=false;BH.stop();gameEl.style.display='none';paperEl.style.visibility='visible';start=ts;shown=false;show(0);bar.style.width='0%'}
+ requestAnimationFrame(tick)};
 size();
 if(still){draw('done');show(prog.length);bar.style.width='100%'}else{requestAnimationFrame(tick)}
 const ro=new ResizeObserver(()=>{size();if(start===null||performance.now()-start>T)draw('done')});ro.observe(cv);

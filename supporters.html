@@ -66,7 +66,7 @@ header{padding:20px max(5vw,16px) 0}
 .tv:fullscreen{border-radius:0;max-width:none}
 .tv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper{position:absolute;inset:clamp(28px,7%,72px) clamp(24px,9%,110px);background:#d7d7d7;color:#0c0c0e;font-family:Silkscreen,"Chakra Petch",monospace;overflow:hidden}
-.pic{position:absolute;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:4/3;image-rendering:pixelated;display:block}
+.pic{position:absolute;inset:0;margin:auto;image-rendering:pixelated;display:block}
 .roll{position:absolute;left:0;right:0;top:0;text-align:center;visibility:hidden;will-change:transform}
 .set{padding:0 16px}
 .set .h{font-size:clamp(20px,3.4vw,40px);line-height:1.1;margin-bottom:5vh}
@@ -134,7 +134,8 @@ const frame=ts=>{const dt=last?Math.min(100,ts-last):0;last=ts;
   roll.style.transform=`translateY(${rollY}px)`;stripes('steady',off);
   if(rollY<-roll.offsetHeight){clock=0;phase='';showRoll(false)}}
  requestAnimationFrame(frame)};
-const ro=new ResizeObserver(()=>{size();if(still)stripes('steady',0)});ro.observe(cv);size();
+const fitPic=()=>{const W=paper.clientWidth*.92,H=paper.clientHeight*.92,k=Math.min(W/4,H/3);pic.style.width=Math.floor(k*4)+'px';pic.style.height=Math.floor(k*3)+'px'};
+const ro=new ResizeObserver(()=>{size();fitPic();if(still)stripes('steady',0)});ro.observe(cv);size();
 if(still){drawPic(48,6);stripes('steady',0);roll.style.visibility='visible'}else requestAnimationFrame(frame);
 tv.addEventListener('click',()=>tv.classList.toggle('paused'));
 const fs=document.getElementById('fs');

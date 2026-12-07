@@ -66,42 +66,80 @@
     timer = setTimeout(pump, 500);
   }
 
+  function build() {
+    ctx = new AC();
+    ctx.onstatechange = function () { paint(); };
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+    var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
   function start() {
-    if (!ctx) {
-      ctx = new AC();
-      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
-      var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (!ctx) build();
     master = ctx.createGain(); master.gain.value = 0.13; master.connect(ctx.destination);
     lead = voice('square', 0.55); arp = voice('square', 0.22); bass = voice('square', 0.4);
     on = true; nextLoop = ctx.currentTime + 0.1; pump();
+    unlock();
   }
   function stop() {
     on = false; clearTimeout(timer);
     if (master) { try { master.gain.setTargetAtTime(0, ctx.currentTime, 0.03); } catch (e) {} var m = master; setTimeout(function () { m.disconnect(); }, 200); }
     live.forEach(function (o) { try { o.stop(ctx.currentTime + 0.15); } catch (e) {} }); live = [];
   }
+  /* Phones and most browsers only allow sound after a tap, click or key press */
+  function unlock() {
+    if (!ctx) return;
+    try {
+      if (ctx.state !== 'running') ctx.resume();
+      var b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0);
+    } catch (e) {}
+    setTimeout(paint, 60);
+  }
+  function running() { return on && ctx && ctx.state === 'running'; }
 
-  /* On/off button */
+  /* Remember mute between visits */
+  var store = { get: function () { try { return localStorage.getItem('rplTune'); } catch (e) { return null; } },
+                set: function (v) { try { localStorage.setItem('rplTune', v); } catch (e) {} } };
+  var wanted = store.get() !== 'off';
+
+  /* Speaker icon in the menu */
   var css = document.createElement('style');
-  css.textContent = '.tune{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3a3a42;' +
-    'background:transparent;color:#f2f1ee;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer;margin-top:14px}' +
-    '.tune[aria-pressed=true]{background:#e5231b;border-color:#e5231b}' +
-    '.tune:focus-visible{outline:3px solid #13a9e0;outline-offset:2px}' +
-    '.tune i{display:inline-block;width:10px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}' +
-    '.tune[aria-pressed=true] i{clip-path:none;width:10px;box-shadow:none;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}';
+  css.textContent = '.tune{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -6px -10px 0;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;opacity:.85;padding:0;flex:none}' +
+    '.tune:hover{opacity:1}.tune:focus-visible{outline:3px solid #13a9e0;outline-offset:-2px}.tune svg{width:22px;height:22px}' +
+    '.tune.wait .w{animation:tw 1.2s steps(2) infinite}@keyframes tw{50%{opacity:.25}}' +
+    '@media (prefers-reduced-motion:reduce){.tune.wait .w{animation:none}}' +
+    '.top{position:relative}@media(max-width:700px){.top .tune{position:absolute;top:-6px;right:-8px;margin:0}.top .logo{padding-right:40px}}';
   document.head.appendChild(css);
   var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'tune'; btn.setAttribute('aria-pressed', 'false');
-  btn.innerHTML = '<i aria-hidden="true"></i><span>Play the Christmas tune</span>';
-  btn.addEventListener('click', function () {
-    var now = btn.getAttribute('aria-pressed') !== 'true';
-    btn.setAttribute('aria-pressed', String(now));
-    btn.querySelector('span').textContent = now ? 'Stop the Christmas tune' : 'Play the Christmas tune';
-    if (now) start(); else stop();
+  btn.type = 'button'; btn.className = 'tune';
+  var SPK = '<path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/>';
+  function paint() {
+    var playing = running(), wait = wanted && !playing;
+    btn.classList.toggle('wait', wait);
+    btn.setAttribute('aria-pressed', String(wanted));
+    btn.setAttribute('aria-label', wanted ? 'Mute the Christmas tune' : 'Play the Christmas tune');
+    btn.title = wanted ? (wait ? 'Christmas tune: tap anywhere to start' : 'Mute the Christmas tune') : 'Play the Christmas tune';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SPK +
+      (wanted ? '<g class="w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></g>'
+              : '<path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 9.5l5 5M20 9.5l-5 5"/>') + '</svg>';
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (wanted && !running()) { if (!on) start(); else unlock(); paint(); return; }  /* first tap starts it */
+    wanted = !wanted; store.set(wanted ? 'on' : 'off');
+    if (wanted) start(); else stop();
+    paint();
   });
-  var anchor = document.querySelector('.hero p.hint') || document.querySelector('.thanks p.sign');
-  if (anchor) anchor.insertAdjacentElement('afterend', btn);
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  nav.appendChild(btn);
+  paint();
+
+  /* Try to start straight away; if the browser blocks it, start on the first tap, click or key */
+  if (wanted) { try { start(); } catch (e) {} }
+  var gesture = function (e) {
+    if (e && e.target && e.target.closest && e.target.closest('.tune')) return;
+    if (wanted) { if (!on) start(); else unlock(); }
+    if (running()) ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (t) { removeEventListener(t, gesture, true); });
+  };
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (t) { addEventListener(t, gesture, true); });
   document.addEventListener('visibilitychange', function () { if (ctx && on) { if (document.hidden) ctx.suspend(); else ctx.resume(); } });
 })();

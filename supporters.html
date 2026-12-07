@@ -42,6 +42,7 @@ header{padding:20px max(5vw,16px) 0}
 .thanks{padding:clamp(20px,3vw,36px) max(5vw,16px)}
 .thanks .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .thanks p{margin:12px 0 0;color:#c9c8c4;max-width:62ch;font-size:17px}
+.thanks p.sign{margin-top:6px;font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--y);font-size:18px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:var(--y);color:#0c0c0e;border:0;cursor:pointer}
 .btn.alt{background:transparent;color:#f2f1ee;border:1.5px solid #3a3a42}
@@ -52,6 +53,7 @@ header{padding:20px max(5vw,16px) 0}
   <div>
    <h1>Thank you to my supporters</h1>
    <p>A huge thanks for the support from the following supporters, who keep these cores coming. Supporters get early access to new cores and help beta test them before they're released.</p>
+   <p class="sign">Thanks, Mike/Tyke</p>
   </div>
   <div class="acts">
    <a class="btn" href="https://buymeacoffee.com/retroportlab">Become a supporter</a>
@@ -79,7 +81,7 @@ header{padding:20px max(5vw,16px) 0}
 <main class="stage">
  <div class="tv" id="tv" role="region" aria-label="Supporter credits">
   <canvas id="stripes" aria-hidden="true"></canvas>
-  <div class="paper"><canvas class="pic" id="pic" width="64" height="48" aria-hidden="true"></canvas><div class="roll" id="roll"></div></div>
+  <div class="paper"><canvas class="pic" id="pic" width="64" height="56" aria-hidden="true"></canvas><div class="roll" id="roll"></div></div>
  </div>
 </main>
 <div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -95,7 +97,7 @@ const pic=document.getElementById('pic'),pc=pic.getContext('2d'),paper=tv.queryS
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 64 x 48 picture: 1 mug, 2 heart, 3 steam, 4 saucer */
-const PW=64,PH=48,px=new Uint8Array(PW*PH);
+const PW=64,PH=56,px=new Uint8Array(PW*PH);
 const set=(x,y,v)=>{if(x>=0&&x<PW&&y>=0&&y<PH)px[y*PW+x]=v};
 for(let y=16;y<=40;y++)for(let x=17;x<=42;x++){const edge=x<=18||x>=41||y<=17||y>=39;const corner=(y>=38&&(x<=19||x>=40));if(edge&&!(y>=40&&(x<=18||x>=41))&&!(corner&&y===40))set(x,y,1)}
 for(let x=17;x<=42;x++){set(x,16,1);set(x,17,1)}
@@ -103,10 +105,12 @@ for(let y=19;y<=36;y++)for(let x=41;x<=52;x++){const dx=(x-43)/9,dy=(y-27.5)/8.5
 for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const X=(x-29.5)/8,Y=-(y-28)/7.5,f=(X*X+Y*Y-1)**3-X*X*Y**3;if(f<=0&&x>19&&x<40)set(x,y,2)}
 for(let x=9;x<=54;x++){set(x,42,4);if(x>11&&x<52)set(x,43,4);if(x>15&&x<48)set(x,44,4)}
 [[23,0],[29,1.6],[35,3.1]].forEach(([cx,ph])=>{for(let y=3;y<=13;y++){const x=Math.round(cx+1.6*Math.sin(y*0.75+ph));set(x,y,3);if(y%2)set(x+1,y,3)}});
-const inkOf={1:'#1d3fd1',2:'#c41a12',3:'#0c0c0e',4:'#0c0c0e'};
-const cellInk=[];for(let cy=0;cy<6;cy++)for(let cx=0;cx<8;cx++){let has={};for(let y=cy*8;y<cy*8+8;y++)for(let x=cx*8;x<cx*8+8;x++){const v=px[y*PW+x];if(v)has[v]=1}cellInk.push(has[2]?inkOf[2]:has[1]?inkOf[1]:has[3]?inkOf[3]:inkOf[4])}
+const F={R:'110101110101101',E:'111100110100111',T:'111010010010010',O:'111101101101111',P:'110101110100100',A:'010101111101101',L:'100100100100111',B:'110101110101110',' ':'000000000000000'};
+{const txt='RETRO PORT LAB';let x=Math.floor((PW-(txt.length*4-1))/2);for(const ch of txt){const g=F[ch];for(let i=0;i<15;i++)if(g[i]==='1')set(x+i%3,48+Math.floor(i/3),5);x+=4}}
+const inkOf={1:'#1d3fd1',2:'#c41a12',3:'#0c0c0e',4:'#0c0c0e',5:'#c41a12'};
+const CR=PH/8,cellInk=[];for(let cy=0;cy<CR;cy++)for(let cx=0;cx<8;cx++){let has={};for(let y=cy*8;y<cy*8+8;y++)for(let x=cx*8;x<cx*8+8;x++){const v=px[y*PW+x];if(v)has[v]=1}cellInk.push(has[2]?inkOf[2]:has[5]?inkOf[5]:has[1]?inkOf[1]:has[3]?inkOf[3]:inkOf[4])}
 /* Spectrum screen order: each third, pixel line 0..7 of every character row */
-const order=[];for(let t=0;t<3;t++)for(let l=0;l<8;l++)for(let r=0;r<2;r++)order.push(t*16+r*8+l);
+const order=[];for(let b=0;b<CR;b+=8)for(let l=0;l<8;l++)for(let r=b;r<Math.min(CR,b+8);r++)order.push(r*8+l);
 const drawPic=(rows,attrRows)=>{pc.fillStyle='#d7d7d7';pc.fillRect(0,0,PW,PH);
  for(let i=0;i<rows;i++){const y=order[i];for(let x=0;x<PW;x++)if(px[y*PW+x]){const c=Math.floor(y/8)<attrRows?cellInk[Math.floor(y/8)*8+Math.floor(x/8)]:'#0c0c0e';pc.fillStyle=c;pc.fillRect(x,y,1,1)}}};
 
@@ -126,17 +130,17 @@ const frame=ts=>{const dt=last?Math.min(100,ts-last):0;last=ts;
  if(!paused)clock+=dt;
  const t=clock;
  if(t<P){phase='pilot';drawPic(0,0);showRoll(false);stripes('pilot')}
- else if(t<P+B){phase='load';drawPic(Math.floor((t-P)/B*48),0);stripes('data')}
- else if(t<P+B+A){phase='load';drawPic(48,Math.floor((t-P-B)/A*6)+1);stripes('data')}
- else if(t<P+B+A+HOLD){phase='hold';drawPic(48,6);stripes('steady',0)}
+ else if(t<P+B){phase='load';drawPic(Math.floor((t-P)/B*PH),0);stripes('data')}
+ else if(t<P+B+A){phase='load';drawPic(PH,Math.floor((t-P-B)/A*CR)+1);stripes('data')}
+ else if(t<P+B+A+HOLD){phase='hold';drawPic(PH,CR);stripes('steady',0)}
  else{if(phase!=='credits'){phase='credits';rollY=paper.clientHeight;showRoll(true)}
   if(!paused){rollY-=dt*SPEED;off+=dt*0.02}
   roll.style.transform=`translateY(${rollY}px)`;stripes('steady',off);
   if(rollY<-roll.offsetHeight){clock=0;phase='';showRoll(false)}}
  requestAnimationFrame(frame)};
-const fitPic=()=>{const W=paper.clientWidth*.92,H=paper.clientHeight*.92,k=Math.min(W/4,H/3);pic.style.width=Math.floor(k*4)+'px';pic.style.height=Math.floor(k*3)+'px'};
+const fitPic=()=>{const W=paper.clientWidth*.92,H=paper.clientHeight*.92,k=Math.min(W/PW,H/PH);pic.style.width=Math.floor(k*PW)+'px';pic.style.height=Math.floor(k*PH)+'px'};
 const ro=new ResizeObserver(()=>{size();fitPic();if(still)stripes('steady',0)});ro.observe(cv);size();
-if(still){drawPic(48,6);stripes('steady',0);roll.style.visibility='visible'}else requestAnimationFrame(frame);
+if(still){drawPic(PH,CR);stripes('steady',0);roll.style.visibility='visible'}else requestAnimationFrame(frame);
 tv.addEventListener('click',()=>tv.classList.toggle('paused'));
 const fs=document.getElementById('fs');
 if(!document.fullscreenEnabled){fs.remove()}else{fs.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await tv.requestFullscreen()}}catch(e){fs.remove()}})}

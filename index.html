@@ -125,7 +125,13 @@ const cores=[
   dl:["SNESNext_0.29.zip"]},
  {name:"NESNext",sys:"Nintendo Entertainment System / Famicom · KS3",k:"var(--c)",
   ver:null,url:null,all:"https://github.com/RetroPortLab/ZXNEXT-NES",
-  notes:["In development, no release yet. Follow the repo for the first build."],dl:[]}
+  notes:["In development, no release yet. Follow the repo for the first build."],dl:[]},
+ {name:"NEXTMTX",sys:"Memotech MTX500 / MTX512 · KS3",k:"var(--r)",ver:null,url:null,all:null,
+  notes:["Z80A at 4 MHz up to 8.33 MHz, 64K or 320K RAM",".mtx tapes load instantly, .wav tapes play in real time","SDX disc system, 80 columns and CP/M 2.2, plus Andy Key's MFX card"],dl:[]},
+ {name:"NEXTMacPlus",sys:"Apple Macintosh Plus, SE, 128K, 512K and 512Ke · KS3",k:"var(--y)",ver:null,url:null,all:null,
+  notes:["Up to 4 MB of memory on the Mac Plus, SE and 512Ke","Two floppy drives, two SCSI hard disks and an HD20","HDMI or VGA in white, amber, green or paper; PS/2 mouse or a joystick as the mouse"],dl:[]},
+ {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",ver:null,url:null,all:null,
+  notes:["Mega Drive and Mega CD in one core, with cartridges and discs from the same list","Discs as .cue + .bin, or .chd decoded by the Next's Raspberry Pi accelerator","CD audio, PCM sound, backup RAM saves and multi-disc swapping"],dl:[]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('grid').innerHTML=cores.map(c=>`
@@ -135,9 +141,7 @@ document.getElementById('grid').innerHTML=cores.map(c=>`
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
-  <div class="btns">
-   ${c.url?`<a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>`:`<a class="btn alt" href="${c.all}">View on GitHub</a>`}
-  </div>
+  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`).join('');
 const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
 const prog=['Program: AmigaNext','Program: PCENext','Program: SNESNext','Program: NESNext'];

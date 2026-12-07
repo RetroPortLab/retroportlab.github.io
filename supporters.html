@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supporters – Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm thank-you from a one-person homebrew lab.
+   IDEA: end credits rolling on a Spectrum screen mid-load.
+   PICTURE: a full-width TV with the striped loading border and supporter names rolling up.
+   COLOUR and TYPE: Spectrum black, rainbow accents, grey paper; Chakra Petch, Archivo, Silkscreen on screen.
+   LAYOUT: header, thank-you line, then the TV filling the rest of the screen. */
+:root{color-scheme:dark;--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0c0e;color:#f2f1ee;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-size:clamp(30px,4.4vw,48px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px;flex:none}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:20px max(5vw,16px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover,.nav a[aria-current]{opacity:1;text-decoration:underline}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="supporters.html" aria-current="page">Supporters</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a></nav>
+ </div>
+</header>
+
+<style>
+.thanks{padding:clamp(20px,3vw,36px) max(5vw,16px)}
+.thanks .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.thanks p{margin:12px 0 0;color:#c9c8c4;max-width:62ch;font-size:17px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:var(--y);color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#f2f1ee;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<section class="thanks">
+ <div class="wrap">
+  <div>
+   <h1>Thank you to my supporters</h1>
+   <p>A huge thanks for the support from the following supporters, who keep these cores coming. Supporters get early access to new cores and help beta test them before they're released.</p>
+  </div>
+  <div class="acts">
+   <a class="btn" href="https://buymeacoffee.com/retroportlab">Become a supporter</a>
+   <button class="btn alt" id="fs" type="button">Full screen</button>
+  </div>
+ </div>
+</section>
+
+<style>
+.stage{flex:1;display:flex;padding:0 max(5vw,16px) clamp(20px,3vw,36px);min-height:420px}
+.tv{position:relative;flex:1;max-width:1240px;margin:0 auto;border-radius:10px;overflow:hidden;background:#13a9e0;min-height:420px}
+.tv:fullscreen{border-radius:0;max-width:none}
+.tv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.paper{position:absolute;inset:clamp(28px,7%,72px) clamp(24px,9%,110px);background:#d7d7d7;color:#0c0c0e;font-family:Silkscreen,"Chakra Petch",monospace;overflow:hidden}
+.roll{position:absolute;left:0;right:0;top:0;text-align:center;animation:roll var(--dur,40s) linear infinite;will-change:transform}
+.tv:hover .roll,.tv.paused .roll{animation-play-state:paused}
+.set{padding:8vh 16px 0}
+.set .h{font-size:clamp(20px,3.4vw,40px);line-height:1.1;margin-bottom:5vh}
+.set .h small{display:block;font-size:.45em;color:#c41a12;margin-top:10px}
+.set .n{font-size:clamp(18px,2.8vw,34px);line-height:1.2;padding:2.2vh 0}
+.set .n:nth-of-type(4n+1){color:#c41a12}.set .n:nth-of-type(4n+3){color:#1d3fd1}
+.set .end{font-size:clamp(13px,1.6vw,18px);color:#c41a12;padding:4vh 0 8vh}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.paper{overflow-y:auto}.roll{position:static}.roll .set+.set{display:none}}
+</style>
+<main class="stage">
+ <div class="tv" id="tv" role="region" aria-label="Supporter credits">
+  <canvas id="stripes" aria-hidden="true"></canvas>
+  <div class="paper"><div class="roll" id="roll"></div></div>
+ </div>
+</main>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<script>
+{
+const supporters=["Paul Watson","Darren Long","David Wilson","Simon Gildener","Ste","NetSlut","Karim","Ronnie Simpson","Mark Baron","Mark Mussett"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const set=`<div class="set"><div class="h">Retro Port Lab<small>Thank you to my supporters</small></div>${supporters.map(n=>`<div class="n">${esc(n)}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
+const roll=document.getElementById('roll');roll.innerHTML=set+set;
+roll.style.setProperty('--dur',Math.max(24,supporters.length*4)+'s');
+const tv=document.getElementById('tv'),cv=document.getElementById('stripes'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let off=0,last=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);paint()};
+const paint=()=>{const W=cv.width,H=cv.height,h=H/26;let y=-(off%(h*2));for(let i=0;y<H;i++){ctx.fillStyle=i%2?'#13a9e0':'#e5231b';ctx.fillRect(0,y,W,h+1);y+=h}};
+const tick=t=>{if(!tv.matches(':hover')&&!tv.classList.contains('paused')){off+=last?(t-last)*0.02:0}last=t;paint();requestAnimationFrame(tick)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+if(!still)requestAnimationFrame(tick);
+tv.addEventListener('click',()=>tv.classList.toggle('paused'));
+const fs=document.getElementById('fs');
+if(!document.fullscreenEnabled){fs.remove()}else{fs.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await tv.requestFullscreen()}}catch(e){fs.remove()}})}
+}
+</script>
+</body>
+</html>

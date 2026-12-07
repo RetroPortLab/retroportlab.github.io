@@ -49,6 +49,10 @@ window.BugHunt = (function () {
   function wall(c, r) { var t = tile(c, r); return t === '#' || t === '='; }
   function inNest(c, r) { return r === 8 && c >= 12 && c <= 16; }
   function bugWall(b, c, r) { var t = tile(c, r); return t === '#' || (t === '=' && b.out) || (b.out && inNest(wc(c), r)); }
+  /* Power-up time by level, in seconds, and how many times the bugs flash before it runs out (classic arcade timings) */
+  var FRIGHT = [6, 5, 4, 3, 2, 5, 2, 2, 1, 5, 2, 1, 1, 3, 1, 1, 0, 1], FLASH = [5, 5, 5, 5, 5, 5, 5, 5, 3, 5, 5, 3, 3, 5, 3, 3, 0, 3], FLASH_MS = 233, flashes = 5;
+  function frightTime() { var i = Math.min(level - 1, FRIGHT.length - 1); return FRIGHT[i] * 1000; }
+  function frightFlashes() { var i = Math.min(level - 1, FLASH.length - 1); return FLASH[i]; }
   function key(c, r) { return r * COLS + wc(c); }
   function ent(c, r, speed) { return { c: c, r: r, tc: c, tr: r, p: 0, dir: null, face: 'R', speed: speed }; }
   function pos(e) { return [(e.c + (e.tc - e.c) * e.p) * T, (e.r + (e.tr - e.r) * e.p) * T + HUD]; }
@@ -151,7 +155,7 @@ window.BugHunt = (function () {
       var k = key(e.c, e.r);
       if (pills[k] === 1) { score += 10; delete pills[k]; }
       else if (pills[k] === 2) {
-        score += 50; delete pills[k]; fright = 6500; eatChain = 0;
+        score += 50; delete pills[k]; fright = frightTime(); flashes = frightFlashes(); eatChain = 0;
         bugs.forEach(function (b) { if (b.wait <= 0) { b.scared = true; if (b.dir && b.p > 0) { var c = b.c, r = b.r; b.c = b.tc; b.r = b.tr; b.tc = c; b.tr = r; b.p = 1 - b.p; b.dir = OPP[b.dir]; } } });
       }
       if (score > hi) hi = score;
@@ -244,7 +248,7 @@ window.BugHunt = (function () {
     bugs.forEach(function (b) {
       var p = pos(b), legs = Math.floor(clock / 160) % 2, pal;
       if (b.scared) {
-        var late = fright < 1800 && Math.floor(clock / 180) % 2;
+        var late = fright < flashes * 2 * FLASH_MS && Math.floor(fright / FLASH_MS) % 2 === 0;
         pal = late ? { B: '#ffffff', A: '#ffffff', E: '#e5231b' } : { B: '#2f52ff', A: '#2f52ff', E: '#ffffff' };
       } else pal = { B: BUGCOL[b.i], A: BUGCOL[b.i], E: '#ffffff' };
       sprite(BUG[legs], Math.round(p[0]), Math.round(p[1]), pal);

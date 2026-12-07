@@ -166,7 +166,7 @@ const card=c=>`
 document.getElementById('grid').innerHTML=cores.map(card).join('');
 document.getElementById('grid2').innerHTML=ks2.map(card).join('');
 const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
-const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD'].map(n=>'Program: '+n);
+const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD','BUGHUNT'].map(n=>'Program: '+n);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=4200;let start=null;
 const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};

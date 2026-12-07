@@ -36,6 +36,7 @@ a{color:inherit}
 .nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,5.2vw,56px)}
+.hero p.hint{font-size:15px;color:var(--y);margin-top:12px}
 .hero p{color:#c9c8c4;max-width:52ch;font-size:17px;margin:16px 0 0}
 .tape{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#000;outline:1px solid #2a2a30;box-shadow:0 18px 40px -18px #000}
 .tape canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -43,6 +44,8 @@ a{color:inherit}
 .ptitle{font-size:clamp(18px,2.9vw,30px);line-height:1.1}
 .plines{font-size:clamp(11px,1.35vw,14px);line-height:1.45;flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.plines div{flex:none}
 .plines b{font-weight:400;color:#c41a12}
+.tape.playing{touch-action:none;cursor:none}
+.tape{cursor:pointer}
 .tape .game{position:absolute;inset:12% 11%;width:78%;height:76%;image-rendering:pixelated;display:none;background:#000}
 .pbar{height:10px;background:#0c0c0e}.pbar i{display:block;height:100%;width:0;background:#f6c415}
 @media(max-width:760px){.heroGrid{grid-template-columns:1fr}}
@@ -57,6 +60,7 @@ a{color:inherit}
    <div>
     <h1>Classic consoles and computers, running on your ZX Spectrum Next</h1>
     <p>FPGA cores ported from MiSTer to the Spectrum Next KS3 (and KS2 where they fit). Download a release, copy it to <code>/machines/</code> on your SD card and pick it from the cores screen.</p>
+    <p class="hint">Press Q, A, O and P to play BUG HUNT on the screen (or tap it on a phone).</p>
    </div>
    <div class="tape" role="img" aria-label="A ZX Spectrum loading screen that loads the Retro Port Lab cores, then plays BUG HUNT, a maze game where Tyke the SD card eats hearts and squashes bugs">
     <canvas id="stripes" aria-hidden="true"></canvas>
@@ -175,15 +179,36 @@ const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
  const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
  while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
 const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};
-const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),BH=window.BugHunt;let last=0,gameOn=false,shown=false;
-const tick=ts=>{if(start===null){start=ts;last=ts}const t=ts-start,dt=ts-last;last=ts;
+const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),tapeEl=document.querySelector('.tape'),BH=window.BugHunt;
+let last=0,gameOn=false,shown=false,wantPlay=false,looping=false;
+const endGame=ts=>{gameOn=false;BH.stop();gameEl.style.display='none';paperEl.style.visibility='visible';tapeEl.classList.remove('playing');start=ts;shown=false;show(0);bar.style.width='0%'};
+const tick=ts=>{if(start===null){start=ts;last=ts}const dt=ts-last;last=ts;
+ if(wantPlay&&!gameOn)start=ts-(T+HOLD);
+ const t=ts-start;
  if(t<T){const f=t/T;draw(t<700?'pilot':'data');show(Math.min(prog.length,Math.floor(Math.max(0,t-700)/((T-700)/prog.length))));bar.style.width=(f*100)+'%'}
  else if(t<T+HOLD||!BH){if(!shown){draw('done');show(prog.length);bar.style.width='100%';shown=true}}
- else if(t<T+HOLD+GAME){if(!gameOn){gameOn=true;BH.start(gameEl);gameEl.style.display='block';paperEl.style.visibility='hidden'}BH.step(dt)}
- else{gameOn=false;BH.stop();gameEl.style.display='none';paperEl.style.visibility='visible';start=ts;shown=false;show(0);bar.style.width='0%'}
+ else if(t<T+HOLD+GAME||(BH.playing()&&!BH.finished())){
+  if(!gameOn){gameOn=true;draw('done');BH.start(gameEl);gameEl.style.display='block';paperEl.style.visibility='hidden'}
+  if(wantPlay){wantPlay=false;BH.takeControl();tapeEl.classList.add('playing')}
+  BH.step(dt);
+  if(BH.finished()){tapeEl.classList.remove("playing");start=ts-(T+HOLD+GAME)}
+ }
+ else endGame(ts);
  requestAnimationFrame(tick)};
+const play=()=>{if(!BH)return;if(BH.playing()&&!BH.finished())return;wantPlay=true;if(!looping){looping=true;requestAnimationFrame(tick)}};
+const KEYS={q:'U',a:'D',o:'L',p:'R'};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const d=KEYS[e.key.toLowerCase()];if(!d)return;
+ if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+ if(!(BH&&BH.playing()&&!BH.finished()))play();BH&&BH.input(d)});
+if(BH&&matchMedia('(pointer: coarse)').matches)BH.touch(true);
+let tx=0,ty=0;
+tapeEl.addEventListener('click',()=>{if(!(BH&&BH.playing()&&!BH.finished()))play()});
+tapeEl.addEventListener('touchstart',e=>{const p=e.touches[0];tx=p.clientX;ty=p.clientY},{passive:true});
+tapeEl.addEventListener('touchmove',e=>{if(tapeEl.classList.contains('playing'))e.preventDefault()},{passive:false});
+tapeEl.addEventListener('touchend',e=>{if(!(BH&&BH.playing()))return;const p=e.changedTouches[0],dx=p.clientX-tx,dy=p.clientY-ty;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;BH.input(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'))});
 size();
-if(still){draw('done');show(prog.length);bar.style.width='100%'}else{requestAnimationFrame(tick)}
+if(still){draw('done');show(prog.length);bar.style.width='100%'}else{looping=true;requestAnimationFrame(tick)}
 const ro=new ResizeObserver(()=>{size();if(start===null||performance.now()-start>T)draw('done')});ro.observe(cv);
 }
 </script>

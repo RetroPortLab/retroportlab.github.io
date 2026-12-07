@@ -24,7 +24,7 @@ window.BugHunt = (function () {
     A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111',
     G: '011100101101011', H: '101101111101101', I: '111010010010111', K: '101101110101101', M: '101111111101101',
     N: '110101101101101', O: '111101101101111', P: '110101110100100', R: '110101110101101', S: '011100010001110',
-    T: '111010010010010', U: '101101101101111', V: '101101101101010', Y: '101101010010010', '!': '010010010000010', ' ': '000000000000000'
+    T: '111010010010010', U: '101101101101111', V: '101101101101010', Y: '101101010010010', '!': '010010010000010', Q: '010101101110011', L: '100100100100111', ' ': '000000000000000'
   };
   var HERO = {
     shut: ["WWWWW..", "WRYGCW.", "WWWWWWW", "WWWWKWW", "WWWWWWW", "WWWWWWW", "WWWWWWW"],
@@ -37,6 +37,7 @@ window.BugHunt = (function () {
   var HEART = [".X.X.", "XXXXX", ".XXX.", "..X.."];
   var CUP = ["..X.X..", ".X.X...", "XXXXX..", "XXXXXXX", "XXXXX.X", "XXXXXXX", ".XXX..."];
 
+  var player = false, want = null, finished = false, touchUI = false;
   var cv, ctx, pills, score, hi = 0, lives, hero, bugs, fright, eatChain, pops, state, stateT, clock, level;
 
   function wall(c, r) { return r < 0 || r >= ROWS || c < 0 || c >= COLS || MAP[r][c] === '#'; }
@@ -139,7 +140,11 @@ window.BugHunt = (function () {
       }
       if (score > hi) hi = score;
     }
-    var d = isHero ? heroChoose() : bugChoose(e);
+    var d;
+    if (isHero && player) {
+      var open = function (x) { return x && !wall(e.c + DIRS[x][0], e.r + DIRS[x][1]); };
+      d = open(want) ? want : open(e.dir) ? e.dir : null;
+    } else d = isHero ? heroChoose() : bugChoose(e);
     if (d && !wall(e.c + DIRS[d][0], e.r + DIRS[d][1])) {
       e.dir = d; e.tc = e.c + DIRS[d][0]; e.tr = e.r + DIRS[d][1];
       if (d === 'L' || d === 'R') e.face = d;
@@ -159,7 +164,7 @@ window.BugHunt = (function () {
       if (stateT > 0) return;
       if (state === 'ready') { state = 'play'; return; }
       if (state === 'dead') { lives--; if (lives <= 0) { state = 'over'; stateT = 2500; return; } placeActors(); state = 'ready'; stateT = 1400; return; }
-      if (state === 'over') { newGame(); return; }
+      if (state === 'over') { if (player) { finished = true; player = false; stateT = 1e9; return; } newGame(); return; }
       if (state === 'clear') { level++; resetPills(); placeActors(); state = 'ready'; stateT = 1600; return; }
     }
     if (fright > 0) { fright -= dt; if (fright <= 0) bugs.forEach(function (b) { b.scared = false; }); }
@@ -233,16 +238,29 @@ window.BugHunt = (function () {
     }
     pops.forEach(function (p) { text(p.txt, Math.round(p.x - 2), Math.round(p.y + 1), '#13a9e0'); });
     text('SCORE ' + pad(score), 2, 1, '#ffffff');
-    text('HI ' + pad(hi), 74, 1, '#f6c415');
+    if (!player && Math.floor(clock / 1600) % 2) text(touchUI ? 'TAP TO PLAY' : 'QAOP TO PLAY', 70, 1, '#20a64a');
+    else text('HI ' + pad(hi), 74, 1, '#f6c415');
     for (var i = 0; i < lives; i++) sprite(HEART, W - 8 - i * 7, 1, { X: '#e5231b' });
-    if (state === 'ready') { centreText('BUG HUNT', HUD + 5 * T - 2, '#ffffff', 2); centreText('READY!', HUD + 7 * T + 1, '#f6c415'); }
+    if (state === 'ready') { centreText('BUG HUNT', HUD + 5 * T - 2, '#ffffff', 2); centreText(player ? 'PLAYER 1  READY!' : 'READY!', HUD + 7 * T + 1, '#f6c415'); }
     if (state === 'over') centreText('GAME OVER', HUD + 5 * T - 2, '#e5231b', 2);
     if (state === 'clear') centreText('LEVEL ' + (level + 1), HUD + 7 * T + 1, '#20a64a');
   }
 
   return {
     W: W, H: H,
-    start: function (canvas) { cv = canvas; cv.width = W; cv.height = H; ctx = cv.getContext('2d'); clock = 0; newGame(); draw(); },
+    start: function (canvas) { cv = canvas; cv.width = W; cv.height = H; ctx = cv.getContext('2d'); clock = 0; player = false; finished = false; want = null; newGame(); draw(); },
+    takeControl: function () { player = true; finished = false; want = null; newGame(); state = 'ready'; stateT = 1500; },
+    input: function (d) {
+      if (!player || !hero) return;
+      want = d;
+      if (hero.dir && d === OPP[hero.dir] && hero.p > 0) {
+        var c = hero.c, r = hero.r; hero.c = hero.tc; hero.r = hero.tr; hero.tc = c; hero.tr = r;
+        hero.p = 1 - hero.p; hero.dir = d; if (d === 'L' || d === 'R') hero.face = d;
+      }
+    },
+    playing: function () { return player; },
+    finished: function () { return finished; },
+    touch: function (on) { touchUI = on; },
     step: function (dt) { if (!ctx) return; dt = Math.min(dt, 100); while (dt > 0) { var s = Math.min(dt, 16); update(s); dt -= s; } draw(); },
     stop: function () { ctx = null; },
     debug: function () { return { score: score, lives: lives, level: level, pills: Object.keys(pills).length, state: state }; }

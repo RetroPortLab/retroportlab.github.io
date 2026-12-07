@@ -73,6 +73,7 @@ a{color:inherit}
 .intro h2{font-size:clamp(28px,3.4vw,40px)}
 .intro p{margin:0;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+#grid2{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 .core{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 .core::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--k)}
 .head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
@@ -91,10 +92,17 @@ a{color:inherit}
 </style>
 <main id="cores" class="band">
  <div class="wrap">
-  <div class="intro"><h2>ZX Next cores</h2><p>Latest releases as of 7 December 2026</p></div>
+  <div class="intro"><h2>KS3 Cores</h2><p>Latest releases as of 7 December 2026</p></div>
   <div class="grid" id="grid"></div>
  </div>
 </main>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section id="ks2" class="band">
+ <div class="wrap">
+  <div class="intro"><h2>KS2 Cores</h2><p>For the KS2 Next's smaller FPGA</p></div>
+  <div class="grid" id="grid2"></div>
+ </div>
+</section>
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
@@ -108,11 +116,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const cores=[
- {name:"NEXTAmiga",sys:"Commodore Amiga 500 and AGA (A1200) · KS3, plus a Lite A500 core for KS2",k:"var(--r)",
+ {name:"NEXTAmiga",sys:"Commodore Amiga 500 and AGA (A1200) · KS3",k:"var(--r)",
   ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
   notes:["Fussy SD cards now mount: reads are retried, checked and slowed down automatically","Wireless Mega Drive pads (such as the 8BitDo M30 2.4G) work in the joystick ports","Start + Z on a 6-button pad opens the menu, and the pad drives it","Machine changes wait for Apply changes and reset; long file names scroll"],
-  dl:["NEXTAmiga.0.12.15.zip (KS3)","NEXTAmiga.0.12.15.LITE.zip (KS2)"]},
+  dl:["NEXTAmiga.0.12.15.zip"]},
  {name:"NEXTPCEngine",sys:"NEC PC Engine / TurboGrafx-16 and SuperGrafx · KS3",k:"var(--y)",
   ver:"v0.3 beta",title:"ZXNEXT-PCEngine BETA v0.3",date:"1 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases/tag/v0.3",all:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases",
@@ -133,8 +141,15 @@ const cores=[
  {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",ver:null,url:null,all:null,
   notes:["Mega Drive and Mega CD in one core, with cartridges and discs from the same list","Discs as .cue + .bin, or .chd decoded by the Next's Raspberry Pi accelerator","CD audio, PCM sound, backup RAM saves and multi-disc swapping"],dl:[]}
 ];
+const ks2=[
+ {name:"NEXTAmiga Lite",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
+  ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
+  notes:["An Amiga 500 with floppy disks loaded from .adf","Picture over HDMI, sound through the Next's audio out","Fussy SD cards, wireless Mega Drive pads and Start + Z menu, as on the KS3 cores"],
+  dl:["NEXTAmiga.0.12.15.LITE.zip"]}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('grid').innerHTML=cores.map(c=>`
+const card=c=>`
  <article class="core" style="--k:${c.k}">
   <div class="head"><div><h3>${esc(c.name)}</h3><div class="sys">${esc(c.sys)}</div></div>
    ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">Coming soon</span>`}</div>
@@ -142,7 +157,9 @@ document.getElementById('grid').innerHTML=cores.map(c=>`
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
- </article>`).join('');
+ </article>`;
+document.getElementById('grid').innerHTML=cores.map(card).join('');
+document.getElementById('grid2').innerHTML=ks2.map(card).join('');
 const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
 const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD'].map(n=>'Program: '+n);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

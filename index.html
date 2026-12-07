@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro Port Lab – ZX Next Cores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a homebrew label's shopfront — confident, brief, hardware-proud.
+   IDEA: the ZX Spectrum Next's black wedge with its rainbow flash.
+   PICTURE: a drawn Next case with the four-colour stripe, a cartridge of cores beside it.
+   COLOUR and TYPE: Spectrum black, rainbow red/yellow/green/cyan; Chakra Petch + Archivo.
+   LAYOUT: hero band, then a card per core with latest release and links. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0c0c0e;color:#f2f1ee}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:22px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,56px)}
+.hero p{color:#c9c8c4;max-width:52ch;font-size:17px;margin:16px 0 0}
+.hero .art{width:100%;height:auto;display:block}
+@media(max-width:760px){.heroGrid{grid-template-columns:1fr}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#top"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab</a>
+   <nav class="nav"><a href="#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="https://www.patreon.com/c/RetroPortLab">Patreon</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a></nav>
+  </div>
+  <div class="heroGrid">
+   <div>
+    <h1>Classic consoles and computers, running on your ZX Spectrum Next</h1>
+    <p>FPGA cores ported from MiSTer to the Spectrum Next KS3 (and KS2 where they fit). Download a release, copy it to <code>/machines/</code> on your SD card and pick it from the cores screen.</p>
+   </div>
+   <svg class="art" viewBox="0 0 560 300" role="img" aria-label="A ZX Spectrum Next with its rainbow stripe">
+    <defs><linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b31"/><stop offset="1" stop-color="#141418"/></linearGradient>
+    <clipPath id="body"><path d="M40 120 L520 120 L548 238 L12 238 Z"/></clipPath></defs>
+    <ellipse cx="280" cy="268" rx="260" ry="16" fill="#000" opacity=".55"/>
+    <path d="M12 238 L548 238 L548 256 L12 256 Z" fill="#050506"/>
+    <path d="M40 120 L520 120 L548 238 L12 238 Z" fill="url(#top)"/>
+    <path d="M40 120 L520 120" stroke="#4a4a52" stroke-width="2"/>
+    <g clip-path="url(#body)">
+     <path d="M400 120 h30 l-70 130 h-30z" fill="#e5231b"/><path d="M430 120 h30 l-70 130 h-30z" fill="#f6c415"/>
+     <path d="M460 120 h30 l-70 130 h-30z" fill="#20a64a"/><path d="M490 120 h30 l-70 130 h-30z" fill="#13a9e0"/>
+    </g>
+    <g fill="#26262c" stroke="#3a3a42" stroke-width="1.5" id="keys"></g>
+    <text x="58" y="146" fill="#bdbcb8" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="15">ZX Spectrum Next</text>
+    <g transform="translate(300 18) rotate(8)">
+     <rect width="150" height="96" rx="8" fill="#e8e6e1"/><rect x="12" y="12" width="126" height="56" rx="4" fill="#0c0c0e"/>
+     <text x="75" y="38" text-anchor="middle" fill="#f6c415" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="14">AMIGA · PCE</text>
+     <text x="75" y="58" text-anchor="middle" fill="#13a9e0" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="14">SNES · NES</text>
+     <rect x="20" y="78" width="110" height="8" rx="2" fill="#bcb9b2"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.intro h2{font-size:clamp(28px,3.4vw,40px)}
+.intro p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.core{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.core::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--k)}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.core h3{font-size:28px}
+.sys{color:var(--mute);font-size:15px;margin-top:4px}
+.tag{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;background:var(--k);color:#0c0c0e;white-space:nowrap}
+.tag.dev{background:transparent;color:var(--ink);border:1.5px dashed var(--line)}
+.rel{font-size:15px;color:var(--mute);margin:0}.rel b{color:var(--ink)}
+.core ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.dl{font-size:14px;color:var(--mute);margin:0}.dl code{color:var(--ink);overflow-wrap:anywhere}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.btn:hover{filter:brightness(1.15)}
+</style>
+<main id="cores" class="band">
+ <div class="wrap">
+  <div class="intro"><h2>ZX Next cores</h2><p>Latest releases as of 7 December 2026</p></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer class="band"><div class="wrap">
+ <span>Ported by Mike Cottrell · Retro Port Lab</span>
+ <span>Cores are based on the MiSTer projects and their authors' work.</span>
+</div></footer>
+
+<script>
+{
+const cores=[
+ {name:"AmigaNext",sys:"Commodore Amiga 500 and AGA (A1200) · KS3, plus a Lite A500 core for KS2",k:"var(--r)",
+  ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
+  notes:["Fussy SD cards now mount: reads are retried, checked and slowed down automatically","Wireless Mega Drive pads (such as the 8BitDo M30 2.4G) work in the joystick ports","Start + Z on a 6-button pad opens the menu, and the pad drives it","Machine changes wait for Apply changes and reset; long file names scroll"],
+  dl:["NEXTAmiga.0.12.15.zip (KS3)","NEXTAmiga.0.12.15.LITE.zip (KS2)"]},
+ {name:"PCENext",sys:"NEC PC Engine / TurboGrafx-16 and SuperGrafx · KS3",k:"var(--y)",
+  ver:"v0.3 beta",title:"ZXNEXT-PCEngine BETA v0.3",date:"1 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases/tag/v0.3",all:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases",
+  notes:["Two cores: PC Engine (HuCards, CD-ROM², Super CD-ROM² and Arcade Card) and SuperGrafx","HuCards up to 4 MB, with CD audio, ADPCM and backup RAM saves","HDMI at 720p or 480p with sound, VGA, or 15 kHz RGB for SCART","CD games as .cue + .bin; .chd not supported yet"],
+  dl:["NEXTPCEngine.0.3.zip","NEXTsupergrafx.0.3.zip"]},
+ {name:"SNESNext",sys:"Super Nintendo / Super Famicom · KS3",k:"var(--g)",
+  ver:"0.29",title:"NEXTSNES 0.29",date:"5 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases/tag/0.29",all:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases",
+  notes:["MSU-1 CD-quality audio, plus MSU-1 video streamed from the SD card","Button remapping on the menu's new Controls page","Unlimited game list with page jumps and letter search","Smoother interpolated sound and exact HDMI pixel clocks at 480p and 720p"],
+  dl:["SNESNext_0.29.zip"]},
+ {name:"NESNext",sys:"Nintendo Entertainment System / Famicom · KS3",k:"var(--c)",
+  ver:null,url:null,all:"https://github.com/RetroPortLab/ZXNEXT-NES",
+  notes:["In development, no release yet. Follow the repo for the first build."],dl:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('grid').innerHTML=cores.map(c=>`
+ <article class="core" style="--k:${c.k}">
+  <div class="head"><div><h3>${esc(c.name)}</h3><div class="sys">${esc(c.sys)}</div></div>
+   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">Coming soon</span>`}</div>
+  ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
+  <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+  ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
+  <div class="btns">
+   ${c.url?`<a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>`:`<a class="btn alt" href="${c.all}">View on GitHub</a>`}
+  </div>
+ </article>`).join('');
+const keys=document.getElementById('keys');let k='';
+for(let r=0;r<4;r++){const y=158+r*19,x0=56+r*8-r*2;for(let i=0;i<9;i++){k+=`<rect x="${x0+i*32}" y="${y}" width="26" height="14" rx="3"/>`}}
+keys.innerHTML=k;
+}
+</script>
+</body>
+</html>

@@ -1,10 +1,10 @@
-/* Christmas tune: Jingle Bells (traditional, 1857) as drum & bass at 174 BPM, with an AY-chip square-wave lead and 50 Hz arpeggio stabs.
+/* Christmas tune: Jingle Bells (traditional, 1857) as drum & bass at 184 BPM, with an AY-chip square-wave lead and 50 Hz arpeggio stabs.
    Adds a "Christmas tune" on/off button. To remove it, take out the <script src="xmastune.js"> line. */
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 
-  var BEAT = 60 / 174; /* drum & bass tempo: 174 BPM, melody at half speed */
+  var BEAT = 60 / 184; /* drum & bass tempo: 184 BPM, melody at half speed */
   /* Melody: [midi note or 0 for rest, length in beats] */
   var A = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
            [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
@@ -41,9 +41,9 @@
   }
   function kick(t) {
     var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
-    g.gain.setValueAtTime(1.1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.32);
+    o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(36, t + 0.14);
+    g.gain.setValueAtTime(1.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.45);
   }
   function snare(t, level) {
     hit(t, 0.14, 0.45 * level, 1200);
@@ -55,15 +55,15 @@
   /* rolling reese-style bass: two detuned saws through a moving low-pass filter */
   function bassNote(t, m, len) {
     var f = ctx.createBiquadFilter(), g = ctx.createGain();
-    f.type = 'lowpass'; f.Q.value = 6;
-    f.frequency.setValueAtTime(180, t); f.frequency.linearRampToValueAtTime(700, t + len * 0.5); f.frequency.linearRampToValueAtTime(220, t + len);
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + 0.01); g.gain.setValueAtTime(0.5, t + len * 0.85); g.gain.linearRampToValueAtTime(0.0001, t + len);
-    [-9, 9].forEach(function (cents) {
+    f.type = 'lowpass'; f.Q.value = 9;
+    f.frequency.setValueAtTime(140, t); f.frequency.linearRampToValueAtTime(950, t + len * 0.45); f.frequency.linearRampToValueAtTime(180, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.7, t + 0.01); g.gain.setValueAtTime(0.7, t + len * 0.85); g.gain.linearRampToValueAtTime(0.0001, t + len);
+    [-14, 0, 14].forEach(function (cents) {
       var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
       o.connect(f); o.start(t); o.stop(t + len + 0.02);
     });
     var sub = ctx.createOscillator(), sg = ctx.createGain(); sub.type = 'sine'; sub.frequency.value = hz(m);
-    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(0.45, t + 0.01); sg.gain.setValueAtTime(0.45, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
+    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(0.85, t + 0.01); sg.gain.setValueAtTime(0.85, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
     sub.connect(sg); sg.connect(master); sub.start(t); sub.stop(t + len + 0.02);
     f.connect(g); g.connect(master);
   }
@@ -89,7 +89,7 @@
           else hit(st, 0.02, 0.035, 9000);
         }
         /* rolling bass line */
-        [[0, 3, 0], [3, 3, 0], [6, 2, 12], [10, 4, 0], [14, 2, 7]].forEach(function (b) { bassNote(bt + b[0] * S, root + b[2], b[1] * S); });
+        [[0, 2, 0], [2, 2, 0], [4, 2, 12], [6, 2, 0], [8, 2, -12], [10, 3, 0], [13, 1, 12], [14, 2, 7]].forEach(function (b) { bassNote(bt + b[0] * S, root + b[2], b[1] * S); });
         /* AY chip stabs: the 50 Hz arpeggio, gated on the off-beats */
         var up = pass % 2 ? 12 : 0;
         [2, 3, 8, 9, 14].forEach(function (k) {
@@ -115,8 +115,9 @@
   }
   function start() {
     if (!ctx) build();
-    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ctx.destination);
-    master = ctx.createGain(); master.gain.value = 0.16; master.connect(comp);
+    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 5; comp.connect(ctx.destination);
+    var low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 140; low.gain.value = 7; low.connect(comp);
+    master = ctx.createGain(); master.gain.value = 0.16; master.connect(low);
     lead = voice('square', 0.42); arp = voice('square', 0.2);
     on = true; nextLoop = ctx.currentTime + 0.1; pump();
     unlock();

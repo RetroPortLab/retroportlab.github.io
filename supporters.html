@@ -66,21 +66,20 @@ header{padding:20px max(5vw,16px) 0}
 .tv:fullscreen{border-radius:0;max-width:none}
 .tv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper{position:absolute;inset:clamp(28px,7%,72px) clamp(24px,9%,110px);background:#d7d7d7;color:#0c0c0e;font-family:Silkscreen,"Chakra Petch",monospace;overflow:hidden}
-.roll{position:absolute;left:0;right:0;top:0;text-align:center;animation:roll var(--dur,40s) linear infinite;will-change:transform}
-.tv:hover .roll,.tv.paused .roll{animation-play-state:paused}
-.set{padding:8vh 16px 0}
+.pic{position:absolute;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:4/3;image-rendering:pixelated;display:block}
+.roll{position:absolute;left:0;right:0;top:0;text-align:center;visibility:hidden;will-change:transform}
+.set{padding:0 16px}
 .set .h{font-size:clamp(20px,3.4vw,40px);line-height:1.1;margin-bottom:5vh}
 .set .h small{display:block;font-size:.45em;color:#c41a12;margin-top:10px}
 .set .n{font-size:clamp(18px,2.8vw,34px);line-height:1.2;padding:2.2vh 0}
 .set .n:nth-of-type(4n+1){color:#c41a12}.set .n:nth-of-type(4n+3){color:#1d3fd1}
-.set .end{font-size:clamp(13px,1.6vw,18px);color:#c41a12;padding:4vh 0 8vh}
-@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media (prefers-reduced-motion:reduce){.paper{overflow-y:auto}.roll{position:static}.roll .set+.set{display:none}}
+.set .end{font-size:clamp(13px,1.6vw,18px);color:#c41a12;padding:4vh 0 0}
+@media (prefers-reduced-motion:reduce){.paper{overflow-y:auto}.pic{position:static;height:auto;width:min(100%,520px)}.roll{position:static;visibility:visible;padding:4vh 0}}
 </style>
 <main class="stage">
  <div class="tv" id="tv" role="region" aria-label="Supporter credits">
   <canvas id="stripes" aria-hidden="true"></canvas>
-  <div class="paper"><div class="roll" id="roll"></div></div>
+  <div class="paper"><canvas class="pic" id="pic" width="64" height="48" aria-hidden="true"></canvas><div class="roll" id="roll"></div></div>
  </div>
 </main>
 <div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -89,17 +88,54 @@ header{padding:20px max(5vw,16px) 0}
 {
 const supporters=["Paul Watson","Darren Long","David Wilson","Simon Gildener","Ste","NetSlut","Karim","Ronnie Simpson","Mark Baron","Mark Mussett"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const set=`<div class="set"><div class="h">Retro Port Lab<small>Thank you to my supporters</small></div>${supporters.map(n=>`<div class="n">${esc(n)}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
-const roll=document.getElementById('roll');roll.innerHTML=set+set;
-roll.style.setProperty('--dur',Math.max(24,supporters.length*4)+'s');
+const roll=document.getElementById('roll');
+roll.innerHTML=`<div class="set"><div class="h">Retro Port Lab<small>Thank you to my supporters</small></div>${supporters.map(n=>`<div class="n">${esc(n)}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
 const tv=document.getElementById('tv'),cv=document.getElementById('stripes'),ctx=cv.getContext('2d');
+const pic=document.getElementById('pic'),pc=pic.getContext('2d'),paper=tv.querySelector('.paper');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let off=0,last=0;
-const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);paint()};
-const paint=()=>{const W=cv.width,H=cv.height,h=H/26;let y=-(off%(h*2));for(let i=0;y<H;i++){ctx.fillStyle=i%2?'#13a9e0':'#e5231b';ctx.fillRect(0,y,W,h+1);y+=h}};
-const tick=t=>{if(!tv.matches(':hover')&&!tv.classList.contains('paused')){off+=last?(t-last)*0.02:0}last=t;paint();requestAnimationFrame(tick)};
-const ro=new ResizeObserver(size);ro.observe(cv);size();
-if(!still)requestAnimationFrame(tick);
+
+/* 64 x 48 picture: 1 mug, 2 heart, 3 steam, 4 saucer */
+const PW=64,PH=48,px=new Uint8Array(PW*PH);
+const set=(x,y,v)=>{if(x>=0&&x<PW&&y>=0&&y<PH)px[y*PW+x]=v};
+for(let y=16;y<=40;y++)for(let x=17;x<=42;x++){const edge=x<=18||x>=41||y<=17||y>=39;const corner=(y>=38&&(x<=19||x>=40));if(edge&&!(y>=40&&(x<=18||x>=41))&&!(corner&&y===40))set(x,y,1)}
+for(let x=17;x<=42;x++){set(x,16,1);set(x,17,1)}
+for(let y=19;y<=36;y++)for(let x=41;x<=52;x++){const dx=(x-43)/9,dy=(y-27.5)/8.5,d=dx*dx+dy*dy;if(x>42&&d<=1&&d>=0.5)set(x,y,1)}
+for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const X=(x-29.5)/8,Y=-(y-28)/7.5,f=(X*X+Y*Y-1)**3-X*X*Y**3;if(f<=0&&x>19&&x<40)set(x,y,2)}
+for(let x=9;x<=54;x++){set(x,42,4);if(x>11&&x<52)set(x,43,4);if(x>15&&x<48)set(x,44,4)}
+[[23,0],[29,1.6],[35,3.1]].forEach(([cx,ph])=>{for(let y=3;y<=13;y++){const x=Math.round(cx+1.6*Math.sin(y*0.75+ph));set(x,y,3);if(y%2)set(x+1,y,3)}});
+const inkOf={1:'#1d3fd1',2:'#c41a12',3:'#0c0c0e',4:'#0c0c0e'};
+const cellInk=[];for(let cy=0;cy<6;cy++)for(let cx=0;cx<8;cx++){let has={};for(let y=cy*8;y<cy*8+8;y++)for(let x=cx*8;x<cx*8+8;x++){const v=px[y*PW+x];if(v)has[v]=1}cellInk.push(has[2]?inkOf[2]:has[1]?inkOf[1]:has[3]?inkOf[3]:inkOf[4])}
+/* Spectrum screen order: each third, pixel line 0..7 of every character row */
+const order=[];for(let t=0;t<3;t++)for(let l=0;l<8;l++)for(let r=0;r<2;r++)order.push(t*16+r*8+l);
+const drawPic=(rows,attrRows)=>{pc.fillStyle='#d7d7d7';pc.fillRect(0,0,PW,PH);
+ for(let i=0;i<rows;i++){const y=order[i];for(let x=0;x<PW;x++)if(px[y*PW+x]){const c=Math.floor(y/8)<attrRows?cellInk[Math.floor(y/8)*8+Math.floor(x/8)]:'#0c0c0e';pc.fillStyle=c;pc.fillRect(x,y,1,1)}}};
+
+/* border */
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};
+const stripes=(mode,off)=>{const W=cv.width,H=cv.height;let y=0,on=Math.random()<.5;
+ if(mode==='pilot'||mode==='data'){const a=mode==='pilot'?'#e5231b':'#1d3fd1',c=mode==='pilot'?'#13a9e0':'#f6c415';
+  while(y<H){const h=mode==='pilot'?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}return}
+ const h=H/26;y=-(off%(h*2));for(let i=0;y<H;i++){ctx.fillStyle=i%2?'#13a9e0':'#e5231b';ctx.fillRect(0,y,W,h+1);y+=h}};
+
+/* timeline: pilot 1.2s, bitmap 4.5s, colour 1.2s, hold 3s, then credits */
+const P=1200,B=4500,A=1200,HOLD=3000,SPEED=0.045;
+let t0=null,last=0,clock=0,off=0,rollY=0,phase='';
+const showRoll=on=>{roll.style.visibility=on?'visible':'hidden';pic.style.visibility=on?'hidden':'visible'};
+const frame=ts=>{const dt=last?Math.min(100,ts-last):0;last=ts;
+ const paused=tv.classList.contains('paused')||(phase==='credits'&&tv.matches(':hover'));
+ if(!paused)clock+=dt;
+ const t=clock;
+ if(t<P){phase='pilot';drawPic(0,0);showRoll(false);stripes('pilot')}
+ else if(t<P+B){phase='load';drawPic(Math.floor((t-P)/B*48),0);stripes('data')}
+ else if(t<P+B+A){phase='load';drawPic(48,Math.floor((t-P-B)/A*6)+1);stripes('data')}
+ else if(t<P+B+A+HOLD){phase='hold';drawPic(48,6);stripes('steady',0)}
+ else{if(phase!=='credits'){phase='credits';rollY=paper.clientHeight;showRoll(true)}
+  if(!paused){rollY-=dt*SPEED;off+=dt*0.02}
+  roll.style.transform=`translateY(${rollY}px)`;stripes('steady',off);
+  if(rollY<-roll.offsetHeight){clock=0;phase='';showRoll(false)}}
+ requestAnimationFrame(frame)};
+const ro=new ResizeObserver(()=>{size();if(still)stripes('steady',0)});ro.observe(cv);size();
+if(still){drawPic(48,6);stripes('steady',0);roll.style.visibility='visible'}else requestAnimationFrame(frame);
 tv.addEventListener('click',()=>tv.classList.toggle('paused'));
 const fs=document.getElementById('fs');
 if(!document.fullscreenEnabled){fs.remove()}else{fs.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await tv.requestFullscreen()}}catch(e){fs.remove()}})}

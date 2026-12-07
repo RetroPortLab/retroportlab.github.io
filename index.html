@@ -152,7 +152,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const card=c=>`
  <article class="core" style="--k:${c.k}">
   <div class="head"><div><h3>${esc(c.name)}</h3><div class="sys">${esc(c.sys)}</div></div>
-   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">Coming soon</span>`}</div>
+   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">Beta Testing</span>`}</div>
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}

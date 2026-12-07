@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Retro Port Lab – ZX Next Cores</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a homebrew label's shopfront — confident, brief, hardware-proud.
    IDEA: the ZX Spectrum Next's black wedge with its rainbow flash.
@@ -35,7 +35,13 @@ a{color:inherit}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,5.2vw,56px)}
 .hero p{color:#c9c8c4;max-width:52ch;font-size:17px;margin:16px 0 0}
-.hero .art{width:100%;height:auto;display:block}
+.tape{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#13a9e0;box-shadow:0 18px 40px -18px #000}
+.tape canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.paper{position:absolute;inset:12% 11%;background:#d7d7d7;color:#0c0c0e;padding:clamp(12px,3%,24px);display:flex;flex-direction:column;gap:clamp(6px,1.4vw,12px);font-family:Silkscreen,"Chakra Petch",monospace}
+.ptitle{font-size:clamp(18px,2.9vw,30px);line-height:1.1}
+.plines{font-size:clamp(12px,1.5vw,15px);line-height:1.5;flex:1}
+.plines b{font-weight:400;color:#c41a12}
+.pbar{height:10px;background:#0c0c0e}.pbar i{display:block;height:100%;width:0;background:#f6c415}
 @media(max-width:760px){.heroGrid{grid-template-columns:1fr}}
 </style>
 <header class="hero band">
@@ -49,26 +55,14 @@ a{color:inherit}
     <h1>Classic consoles and computers, running on your ZX Spectrum Next</h1>
     <p>FPGA cores ported from MiSTer to the Spectrum Next KS3 (and KS2 where they fit). Download a release, copy it to <code>/machines/</code> on your SD card and pick it from the cores screen.</p>
    </div>
-   <svg class="art" viewBox="0 0 560 300" role="img" aria-label="A ZX Spectrum Next with its rainbow stripe">
-    <defs><linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b31"/><stop offset="1" stop-color="#141418"/></linearGradient>
-    <clipPath id="body"><path d="M40 120 L520 120 L548 238 L12 238 Z"/></clipPath></defs>
-    <ellipse cx="280" cy="268" rx="260" ry="16" fill="#000" opacity=".55"/>
-    <path d="M12 238 L548 238 L548 256 L12 256 Z" fill="#050506"/>
-    <path d="M40 120 L520 120 L548 238 L12 238 Z" fill="url(#top)"/>
-    <path d="M40 120 L520 120" stroke="#4a4a52" stroke-width="2"/>
-    <g clip-path="url(#body)">
-     <path d="M400 120 h30 l-70 130 h-30z" fill="#e5231b"/><path d="M430 120 h30 l-70 130 h-30z" fill="#f6c415"/>
-     <path d="M460 120 h30 l-70 130 h-30z" fill="#20a64a"/><path d="M490 120 h30 l-70 130 h-30z" fill="#13a9e0"/>
-    </g>
-    <g fill="#26262c" stroke="#3a3a42" stroke-width="1.5" id="keys"></g>
-    <text x="58" y="146" fill="#bdbcb8" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="15">ZX Spectrum Next</text>
-    <g transform="translate(300 18) rotate(8)">
-     <rect width="150" height="96" rx="8" fill="#e8e6e1"/><rect x="12" y="12" width="126" height="56" rx="4" fill="#0c0c0e"/>
-     <text x="75" y="38" text-anchor="middle" fill="#f6c415" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="14">AMIGA · PCE</text>
-     <text x="75" y="58" text-anchor="middle" fill="#13a9e0" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="14">SNES · NES</text>
-     <rect x="20" y="78" width="110" height="8" rx="2" fill="#bcb9b2"/>
-    </g>
-   </svg>
+   <div class="tape" role="img" aria-label="A ZX Spectrum loading screen with striped border, loading the Retro Port Lab cores">
+    <canvas id="stripes" aria-hidden="true"></canvas>
+    <div class="paper">
+     <div class="ptitle">Retro Port Lab</div>
+     <div id="lines" class="plines"></div>
+     <div class="pbar"><i id="bar"></i></div>
+    </div>
+   </div>
   </div>
  </div>
 </header>
@@ -145,9 +139,23 @@ document.getElementById('grid').innerHTML=cores.map(c=>`
    ${c.url?`<a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>`:`<a class="btn alt" href="${c.all}">View on GitHub</a>`}
   </div>
  </article>`).join('');
-const keys=document.getElementById('keys');let k='';
-for(let r=0;r<4;r++){const y=158+r*19,x0=56+r*8-r*2;for(let i=0;i<9;i++){k+=`<rect x="${x0+i*32}" y="${y}" width="26" height="14" rx="3"/>`}}
-keys.innerHTML=k;
+const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
+const prog=['Program: AmigaNext','Program: PCENext','Program: SNESNext','Program: NESNext'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=3200;let start=null;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};
+const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
+ if(phase==='done'){const h=H/26;for(let i=0;y<H;i++){ctx.fillStyle=i%2?'#13a9e0':'#e5231b';ctx.fillRect(0,y,W,h+1);y+=h}return}
+ const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
+ while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
+const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};
+const tick=ts=>{if(start===null)start=ts;const t=ts-start,f=Math.min(1,t/T);
+ draw(t<700?'pilot':f<1?'data':'done');
+ const n=Math.min(prog.length,Math.floor(Math.max(0,t-700)/((T-700)/prog.length)));show(f<1?n:prog.length);
+ bar.style.width=(f*100)+'%';if(f<1)requestAnimationFrame(tick)};
+size();
+if(still){draw('done');show(prog.length);bar.style.width='100%'}else{requestAnimationFrame(tick)}
+const ro=new ResizeObserver(()=>{size();if(start===null||performance.now()-start>T)draw('done')});ro.observe(cv);
 }
 </script>
 </body>

@@ -4,7 +4,7 @@
   var AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 
-  var BEAT = 60 / 184; /* drum & bass tempo: 184 BPM, melody at half speed */
+  var BEAT = 60 / 184; /* drum & bass tempo: 184 BPM, melody at full speed */
   /* Melody: [midi note or 0 for rest, length in beats] */
   var A = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
            [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
@@ -14,7 +14,7 @@
   var CH = { C: [60,64,67], F: [60,65,69], G: [59,62,67], D: [62,66,69] };
   var BASS = { C: 36, F: 41, G: 43, D: 38 };
   var BARS = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
-  var LOOP = BARS.length * 2 * 4 * BEAT; /* each melody bar spans two drum bars */
+  var LOOP = BARS.length * 4 * BEAT; /* one drum bar per melody bar */
 
   var ctx = null, master = null, on = false, timer = null, nextLoop = 0, noiseBuf = null, live = [];
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
@@ -70,12 +70,12 @@
 
   function scheduleLoop(t0, pass) {
     var S = BEAT / 4; /* a sixteenth */
-    /* lead: Jingle Bells at half speed over the breaks */
+    /* lead: Jingle Bells at full speed over the breaks */
     var t = t0;
-    MELODY.forEach(function (n) { var len = n[1] * 2 * BEAT; if (n[0]) note(lead, t, n[0], len, 0.18); t += len; });
+    MELODY.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.18); t += len; });
     BARS.forEach(function (c, i) {
-      for (var half = 0; half < 2; half++) {
-        var bar = i * 2 + half, bt = t0 + bar * 4 * BEAT, chord = CH[c], root = BASS[c];
+      for (var half = 0; half < 1; half++) {
+        var bar = i + pass * 16, bt = t0 + bar * 4 * BEAT, chord = CH[c], root = BASS[c];
         /* two-step break: kick on 1 and the "and" of 3, snare on 2 and 4 */
         kick(bt); kick(bt + 10 * S);
         if (bar % 4 === 3) kick(bt + 14 * S);

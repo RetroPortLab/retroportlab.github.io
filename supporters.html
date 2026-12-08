@@ -74,9 +74,14 @@ header{padding:20px max(5vw,16px) 0}
 .set .h{font-size:clamp(20px,3.4vw,40px);line-height:1.1;margin-bottom:5vh}
 .set .h small{display:block;font-size:.45em;color:#c41a12;margin-top:10px}
 .set .n{font-size:clamp(18px,2.8vw,34px);line-height:1.2;padding:2.2vh 0}
+.set .sec{font-size:clamp(14px,2vw,24px);color:#1d3fd1;padding:5vh 0 1.5vh;line-height:1.2}
+.set .sec+.n,.set .sec+.ach{padding-top:1vh}
+.set .ach{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5em;font-size:clamp(20px,3.2vw,40px);line-height:1.2;padding:2.2vh 0;color:#c41a12}
+.set .ach span{color:#0c0c0e}
+.hts{display:inline-flex;gap:.18em}.hts svg{width:.7em;height:.56em;fill:#c41a12;display:block}
 .set .n:nth-of-type(4n+1){color:#c41a12}.set .n:nth-of-type(4n+3){color:#1d3fd1}
 .set .end{font-size:clamp(13px,1.6vw,18px);color:#c41a12;padding:4vh 0 0}
-@media (prefers-reduced-motion:reduce){.paper{overflow-y:auto}.pic{position:static;height:auto;width:min(100%,520px)}.roll{position:static;visibility:visible;padding:4vh 0}}
+@media (prefers-reduced-motion:reduce){.paper{overflow-y:auto}.paper .pic{position:static;margin:4vh auto 0}.roll{position:static;visibility:visible;padding:4vh 0}}
 </style>
 <main class="stage">
  <div class="tv" id="tv" role="region" aria-label="Supporter credits">
@@ -88,10 +93,14 @@ header{padding:20px max(5vw,16px) 0}
 
 <script>
 {
+const achievers=["Steve Elbows"];
 const supporters=["Paul Watson","Darren Long","David Wilson","Simon Gildener","Ste","NetSlut","Karim","Ronnie Simpson","Mark Baron","Mark Mussett"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const roll=document.getElementById('roll');
-roll.innerHTML=`<div class="set"><div class="h">Retro Port Lab<small>Thank you to my supporters</small></div>${supporters.map(n=>`<div class="n">${esc(n)}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
+const heart='<svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg>',hearts=`<span class="hts">${heart}${heart}${heart}</span>`;
+roll.innerHTML=`<div class="set"><div class="h">Retro Port Lab<small>Thank you to my supporters</small></div>`+
+ `<div class="sec">Core Achievers</div>${achievers.map(n=>`<div class="ach">${hearts}<span>${esc(n)}</span>${hearts}</div>`).join('')}`+
+ `<div class="sec">Caffeine Supporters</div>${supporters.map(n=>`<div class="n">${esc(n)}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
 const tv=document.getElementById('tv'),cv=document.getElementById('stripes'),ctx=cv.getContext('2d');
 const pic=document.getElementById('pic'),pc=pic.getContext('2d'),paper=tv.querySelector('.paper');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

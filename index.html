@@ -145,10 +145,10 @@ const cores=[
   notes:["Two cores: PC Engine (HuCards, CD-ROM², Super CD-ROM² and Arcade Card) and SuperGrafx","HuCards up to 4 MB, with CD audio, ADPCM and backup RAM saves","HDMI at 720p or 480p with sound, VGA, or 15 kHz RGB for SCART","CD games as .cue + .bin; .chd not supported yet"],
   dl:["NEXTPCEngine.0.3.zip","NEXTsupergrafx.0.3.zip"]},
  {name:"NEXTSNES",sys:"Super Nintendo / Super Famicom · KS3",k:"var(--g)",
-  ver:"0.29",title:"NEXTSNES 0.29",date:"5 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases/tag/0.29",all:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases",
-  notes:["MSU-1 CD-quality audio, plus MSU-1 video streamed from the SD card","Button remapping on the menu's new Controls page","Unlimited game list with page jumps and letter search","Smoother interpolated sound and exact HDMI pixel clocks at 480p and 720p"],
-  dl:["SNESNext_0.29.zip"]},
+  ver:"v0.37",title:"NEXTSNES v0.37",date:"8 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases/tag/0.37",all:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases",
+  notes:["Super FX turbo option for smoother Star Fox, Stunt Race FX and other Super FX games","New Picture and Sound menu pages: low-pass filter, MSU-1 volume, stereo or mono","Autofire on any one SNES button, and much less hiss from the audio jack","Fixes for the 15 kHz RGB left column and the dark line on the right edge; new installs start at 720p"],
+  dl:["ZXNEXT-SNES.v0.37.zip"]},
  {name:"NEXTNES",sys:"Nintendo Entertainment System / Famicom · KS3",k:"var(--c)",
   ver:"v0.8",title:"NEXTNES 0.8",date:"7 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-NES/releases/tag/v0.8",all:"https://github.com/RetroPortLab/ZXNEXT-NES/releases",
@@ -183,7 +183,7 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
-const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES 0.29":"2026-12-05T22:47:37Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z"};
+const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};

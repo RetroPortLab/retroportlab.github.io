@@ -80,6 +80,12 @@ a{color:inherit}
 .intro{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .intro h2{font-size:clamp(28px,3.4vw,40px)}
 .intro p{margin:0;color:var(--mute)}
+.sorter{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.seg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.seg span{font-size:14px;color:var(--mute);margin-right:4px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:600px){.sorter{align-items:flex-start}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
 #grid2{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 .core{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
@@ -100,7 +106,10 @@ a{color:inherit}
 </style>
 <main id="cores" class="band">
  <div class="wrap">
-  <div class="intro"><h2>KS3 Cores</h2><p>Latest releases as of 7 December 2026</p></div>
+  <div class="intro"><h2>KS3 Cores</h2>
+   <div class="sorter"><p>Latest releases as of 8 December 2026</p>
+    <div class="seg" role="group" aria-label="Sort cores by"><span>Sort by</span><button type="button" data-sort="date" aria-pressed="true">Latest update</button><button type="button" data-sort="name" aria-pressed="false">Name</button></div>
+   </div></div>
   <div class="grid" id="grid"></div>
  </div>
 </main>
@@ -174,8 +183,17 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
-document.getElementById('grid').innerHTML=cores.map(card).join('');
-document.getElementById('grid2').innerHTML=ks2.map(card).join('');
+const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES 0.29":"2026-12-05T22:47:37Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z"};
+const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
+const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
+const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};
+let mode='date';try{const m=localStorage.getItem('rplSort');if(m&&sorts[m])mode=m}catch(e){}
+const render=()=>{
+ document.getElementById('grid').innerHTML=[...cores].sort(sorts[mode]).map(card).join('');
+ document.getElementById('grid2').innerHTML=[...ks2].sort(sorts[mode]).map(card).join('');
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===mode)))};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.sort;try{localStorage.setItem('rplSort',mode)}catch(e){}render()}));
+render();
 const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
 const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD','BUGHUNT'].map(n=>'Program: '+n);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

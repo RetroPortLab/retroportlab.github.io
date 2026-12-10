@@ -162,9 +162,10 @@ const cores=[
   notes:["First public release, tested booting System 6.0.8 and 7.5.5 from a hard disk with 4 MB","Up to 4 MB of memory, with the 68000 at the real 8 MHz or 16 MHz for a faster Mac","Two instant-load floppy drives, two SCSI hard disks and an HD20; FAT32 and exFAT cards","HDMI at 720p or 480p with VGA, white, amber, green or paper screen; the Mac's clock set from the Next"],
   dl:["ZXNEXT-MacPlus.v0.7.7.zip"]},
  {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",
-  ver:"v0.65",title:"NEXTMegaCD 0.65",date:"10 Dec 2026",url:null,all:null,
-  notes:["First release, played on a real KS3: Mega CD discs and Mega Drive cartridges from one list","Discs as .cue + .bin, or .chd decoded on the Next's Pi accelerator with smooth CD audio and FMV","Full Mega CD: sub 68000, graphics engine, RF5C164 PCM, CD audio, backup RAM and multi-disc swapping","HDMI at 720p, 480p or 576p 50 Hz with sound, VGA, or 15 kHz RGB; Mega Drive 3- and 6-button pads"],
-  dl:[]}
+  ver:"v0.68",title:"NEXTMegaCD v0.68",date:"10 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-MegaCD/releases/tag/v0.68",all:"https://github.com/RetroPortLab/ZXNEXT-MegaCD/releases",
+  notes:["First public release: the Mega Drive and Mega CD together, with PCM sound and CD audio","Discs as .cue + .bin, or .chd decoded on the Next's Pi accelerator with smooth CD audio and FMV","Mega Drive cartridges up to 3 MB, and saves kept for each game, shared across multi-disc games","HDMI at 720p, 480p or 576p, VGA, or 15 kHz RGB; pads, joysticks or keyboard with remapping"],
+  dl:["NEXTMegaCD_0.68.zip"]}
 ];
 const ks2=[
  {name:"NEXTAmiga Lite",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
@@ -188,7 +189,7 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
-const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD 0.65":"2026-12-10T13:30:09Z","NEXTMacPlus 0.7.7":"2026-12-10T16:38:44Z"};
+const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.68":"2026-12-10T17:47:09Z","NEXTMacPlus 0.7.7":"2026-12-10T16:38:44Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};

@@ -158,8 +158,10 @@ const cores=[
   notes:["Z80A at 4 MHz up to 8.33 MHz, 64K or 320K RAM",".mtx tapes load instantly, .wav tapes play in real time","SDX disc system, 80 columns and CP/M 2.2, plus Andy Key's MFX card"],dl:[]},
  {name:"NEXTMacPlus",sys:"Apple Macintosh Plus, SE, 128K, 512K and 512Ke · KS3",k:"var(--y)",ver:null,url:null,all:null,
   notes:["Up to 4 MB of memory on the Mac Plus, SE and 512Ke","Two floppy drives, two SCSI hard disks and an HD20","HDMI or VGA in white, amber, green or paper; PS/2 mouse or a joystick as the mouse"],dl:[]},
- {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",ver:null,url:null,all:null,
-  notes:["Mega Drive and Mega CD in one core, with cartridges and discs from the same list","Discs as .cue + .bin, or .chd decoded by the Next's Raspberry Pi accelerator","CD audio, PCM sound, backup RAM saves and multi-disc swapping"],dl:[]}
+ {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",
+  ver:"v0.65",title:"NEXTMegaCD 0.65",date:"10 Dec 2026",url:null,all:"https://github.com/RetroPortLab/ZXNEXTMegaCD",
+  notes:["First release, played on a real KS3: Mega CD discs and Mega Drive cartridges from one list","Discs as .cue + .bin, or .chd decoded on the Next's Pi accelerator with smooth CD audio and FMV","Full Mega CD: sub 68000, graphics engine, RF5C164 PCM, CD audio, backup RAM and multi-disc swapping","HDMI at 720p, 480p or 576p 50 Hz with sound, VGA, or 15 kHz RGB; Mega Drive 3- and 6-button pads"],
+  dl:[]}
 ];
 const ks2=[
  {name:"NEXTAmiga Lite",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
@@ -183,7 +185,7 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
-const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z"};
+const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD 0.65":"2026-12-10T13:30:09Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};

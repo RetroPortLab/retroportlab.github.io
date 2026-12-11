@@ -1,4 +1,4 @@
-/* Christmas snow for Retro Port Lab. To turn it off, remove the <script src="snow.js"> line from each page. */
+/* Christmas snow (and a few falling pixel bananas) for Retro Port Lab. To turn it off, remove the <script src="snow.js"> line from each page. */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -42,7 +42,18 @@
   cv.id = 'snow';
   cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
-  var ctx = cv.getContext('2d'), W = 0, H = 0, d = 1, flakes = [];
+  var ctx = cv.getContext('2d'), W = 0, H = 0, d = 1, flakes = [], bananas = [];
+
+  /* 8-bit banana sprite */
+  var BAN = ["...........KK", "..........YK.", ".........YYY.", "........YYYO.", "......YYYYO..", "K..YYYYYYO...", ".YYYYYYOO....", "..OOOOO......"];
+  var PAL = { Y: '#f6c415', O: '#c9950c', K: '#5a3d0a' };
+  var spr = document.createElement('canvas'); spr.width = 13; spr.height = 8;
+  (function () { var c = spr.getContext('2d'); BAN.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (PAL[row[x]]) { c.fillStyle = PAL[row[x]]; c.fillRect(x, y, 1, 1); } }); })();
+  function banana(anyY) {
+    var k = Math.random() < 0.5 ? 3 : 4;
+    return { x: Math.random() * W, y: anyY ? Math.random() * H : -40, k: k, v: 0.5 + Math.random() * 0.5,
+             a: Math.random() * 6.28, va: (Math.random() < 0.5 ? -1 : 1) * (0.01 + Math.random() * 0.02), ph: Math.random() * 6.3 };
+  }
 
   function make(anyY) {
     var s = [2, 3, 3, 4, 4, 5][Math.floor(Math.random() * 6)];
@@ -57,6 +68,9 @@
     var want = Math.round(Math.min(160, W * H / 9000));
     while (flakes.length < want) flakes.push(make(true));
     flakes.length = want;
+    var bw = Math.max(3, Math.min(9, Math.round(W * H / 140000)));
+    while (bananas.length < bw) bananas.push(banana(true));
+    bananas.length = bw;
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -66,6 +80,12 @@
       ctx.fillRect(x - 1, y - 1, s + 2, s + 2);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(x, y, s, s);
+    }
+    ctx.imageSmoothingEnabled = false;
+    for (var j = 0; j < bananas.length; j++) {
+      var b = bananas[j];
+      ctx.save(); ctx.translate(Math.round(b.x), Math.round(b.y)); ctx.rotate(Math.round(b.a / (Math.PI / 8)) * (Math.PI / 8));
+      ctx.drawImage(spr, -6.5 * b.k, -4 * b.k, 13 * b.k, 8 * b.k); ctx.restore();
     }
   }
   var last = 0;
@@ -78,6 +98,11 @@
       f.x += Math.sin(f.ph) * f.w * 0.5 * dt;
       if (f.y > H + 6) flakes[i] = make(false);
       if (f.x < -6) f.x = W + 4; else if (f.x > W + 6) f.x = -4;
+    }
+    for (var j = 0; j < bananas.length; j++) {
+      var b = bananas[j];
+      b.y += b.v * dt; b.a += b.va * dt; b.ph += 0.015 * dt; b.x += Math.sin(b.ph) * 0.4 * dt;
+      if (b.y > H + 40) bananas[j] = banana(false);
     }
     draw();
     requestAnimationFrame(tick);

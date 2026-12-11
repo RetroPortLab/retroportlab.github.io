@@ -135,10 +135,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 {
 const cores=[
  {name:"NEXTAmiga",readme:"amiga.html",sys:"Commodore Amiga 500 and AGA (A1200) · KS3",k:"var(--r)",
-  ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
-  notes:["Fussy SD cards now mount: reads are retried, checked and slowed down automatically","Wireless Mega Drive pads (such as the 8BitDo M30 2.4G) work in the joystick ports","Start + Z on a 6-button pad opens the menu, and the pad drives it","Machine changes wait for Apply changes and reset; long file names scroll"],
-  dl:["NEXTAmiga.0.12.15.zip"]},
+  ver:"v0.12.80",title:"NEXTAmiga 0.12.80, the Bananas build",date:"11 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.80",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
+  notes:["Bananas: a tuned AGA machine at its fastest with 64 MB of Pi memory, made for AmigaVision","Banana Split, Baby Bananas (no Pi needed) and Yankee, an American A1200 at 60 Hz","68020 turbo with a cache, and the Next's Pi as 4 MB or 64 MB of Amiga fast RAM","HDMI at PAL 576p or NTSC 480p, Force PAL, HDMI timing choices, exFAT and hard disks over 4 GB"],
+  dl:["ZXNEXT-Amiga.v0.12.80.zip"]},
  {name:"NEXTPCEngine",sys:"NEC PC Engine / TurboGrafx-16 and SuperGrafx · KS3",k:"var(--y)",
   ver:"v0.3 beta",title:"ZXNEXT-PCEngine BETA v0.3",date:"1 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases/tag/v0.3",all:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases",
@@ -189,7 +189,7 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>${c.readme?`<a class="btn alt" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
-const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.68":"2026-12-10T17:47:09Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z"};
+const ISO={"NEXTAmiga 0.12.80, the Bananas build":"2026-12-11T16:00:36Z","AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.68":"2026-12-10T17:47:09Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};

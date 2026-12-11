@@ -134,7 +134,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const cores=[
- {name:"NEXTAmiga",sys:"Commodore Amiga 500 and AGA (A1200) · KS3",k:"var(--r)",
+ {name:"NEXTAmiga",readme:"amiga.html",sys:"Commodore Amiga 500 and AGA (A1200) · KS3",k:"var(--r)",
   ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
   notes:["Fussy SD cards now mount: reads are retried, checked and slowed down automatically","Wireless Mega Drive pads (such as the 8BitDo M30 2.4G) work in the joystick ports","Start + Z on a 6-button pad opens the menu, and the pad drives it","Machine changes wait for Apply changes and reset; long file names scroll"],
@@ -168,7 +168,7 @@ const cores=[
   dl:["NEXTMegaCD_0.68.zip"]}
 ];
 const ks2=[
- {name:"NEXTAmiga Lite",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
+ {name:"NEXTAmiga Lite",readme:"amiga.html",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
   ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
   notes:["An Amiga 500 with floppy disks loaded from .adf","Picture over HDMI, sound through the Next's audio out","Fussy SD cards, wireless Mega Drive pads and Start + Z menu, as on the KS3 cores"],
@@ -187,7 +187,7 @@ const card=c=>`
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
-  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
+  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>${c.readme?`<a class="btn alt" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
 const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.68":"2026-12-10T17:47:09Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;

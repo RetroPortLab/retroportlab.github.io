@@ -60,9 +60,8 @@ a{color:inherit}
    <div>
     <h1>Classic consoles and computers, running on your ZX Spectrum Next</h1>
     <p>FPGA cores ported from MiSTer to the Spectrum Next KS3 (and KS2 where they fit). Download a release, copy it to <code>/machines/</code> on your SD card and pick it from the cores screen.</p>
-    <p class="hint">Press Q, A, O and P to play BUG HUNT on the screen (or tap it on a phone).</p>
    </div>
-   <div class="tape" role="img" aria-label="A ZX Spectrum loading screen that loads the Retro Port Lab cores, then plays BUG HUNT, a maze game where Tyke the SD card eats hearts and squashes bugs">
+   <div class="tape" role="img" aria-label="A ZX Spectrum loading screen that loads the Retro Port Lab cores, then plays a launch show for NEXTAmiga 0.12.80, the Bananas build">
     <canvas id="stripes" aria-hidden="true"></canvas>
     <div class="paper">
      <div class="ptitle">Retro Port Lab</div>
@@ -130,7 +129,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <span>Cores are based on the MiSTer projects and their authors' work.</span>
 </div></footer>
 
-<script src="bughunt.js"></script>
+<script src="bananalaunch.js"></script>
 <script>
 {
 const cores=[
@@ -201,7 +200,7 @@ const render=()=>{
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.sort;try{localStorage.setItem('rplSort',mode)}catch(e){}render()}));
 render();
 const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
-const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD','BUGHUNT'].map(n=>'Program: '+n);
+const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD','BANANAS'].map(n=>'Program: '+n);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=4200;let start=null;
 const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};
@@ -210,7 +209,7 @@ const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
  const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
  while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
 const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};
-const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),tapeEl=document.querySelector('.tape'),BH=window.BugHunt;
+const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),tapeEl=document.querySelector('.tape'),BH=window.BananaLaunch;
 let last=0,gameOn=false,shown=false,wantPlay=false,looping=false;
 const endGame=ts=>{gameOn=false;BH.stop();gameEl.style.display='none';paperEl.style.visibility='visible';tapeEl.classList.remove('playing');start=ts;shown=false;show(0);bar.style.width='0%'};
 const tick=ts=>{if(start===null){start=ts;last=ts}const dt=ts-last;last=ts;

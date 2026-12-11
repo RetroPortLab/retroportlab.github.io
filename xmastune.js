@@ -1,11 +1,12 @@
-/* "Bananas!": an original bouncy chip tune for Retro Port Lab, 130 BPM, with an AY-chip square-wave lead and 50 Hz arpeggio chords.
-   Plays from the speaker icon in the menu. To remove it, take out the <script src="xmastune.js"> line. */
+/* Site music: two tracks with an AY-chip square-wave lead and 50 Hz arpeggio chords.
+   "Bananas!" (an original tune, 130 BPM) and Jingle Bells (traditional, 1857) as drum & bass at 184 BPM.
+   The track button switches tunes and the speaker icon mutes. To remove it, take out the <script src="xmastune.js"> line. */
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 
-  var BEAT = 60 / 130; /* a bouncy 130 BPM */
-  /* "Bananas!", an original tune for Retro Port Lab. [midi note or 0 for rest, length in beats] */
+  /* Two tracks, picked with the track button next to the speaker. [midi note or 0 for rest, length in beats] */
+  /* "Bananas!", an original tune for Retro Port Lab */
   var A = [[76,.5],[76,.5],[79,1],[76,.5],[72,.5],[74,1],   [74,.5],[74,.5],[77,1],[74,.5],[71,.5],[72,1],
            [69,.5],[72,.5],[77,1],[76,.5],[74,.5],[72,1],   [74,1],[76,.5],[74,.5],[71,1],[67,1],
            [76,.5],[76,.5],[79,1],[81,.5],[79,.5],[76,1],   [77,.5],[77,.5],[81,1],[79,.5],[77,.5],[76,1],
@@ -14,13 +15,23 @@
            [79,.5],[84,.5],[83,.5],[81,.5],[79,1],[76,1],      [74,.5],[79,.5],[77,.5],[74,.5],[71,1],[67,1],
            [81,.75],[81,.25],[79,.5],[76,.5],[72,1],[76,1],   [77,.5],[81,.5],[79,.5],[77,.5],[76,1],[74,1],
            [71,.5],[74,.5],[79,.5],[83,.5],[86,1],[83,1],     [84,1],[79,.5],[76,.5],[72,2]];
-  var MELODY = A.concat(B);
-  var CH = { C: [60,64,67], F: [60,65,69], G: [59,62,67], Am: [57,60,64] };
-  var BASS = { C: 36, F: 41, G: 43, Am: 33 };
-  var BARS = ['C','G','F','G','C','F','G','C','Am','F','C','G','Am','F','G','C'];
-  var LOOP = BARS.length * 4 * BEAT;
+  /* Jingle Bells (traditional, 1857) */
+  var JA = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
+           [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
+  var JB = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
+           [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+  var TRACKS = [
+    { name: 'Bananas!', short: 'Bananas!', bpm: 130, dnb: false, melody: A.concat(B),
+      ch: { C: [60,64,67], F: [60,65,69], G: [59,62,67], Am: [57,60,64] }, bass: { C: 36, F: 41, G: 43, Am: 33 },
+      bars: ['C','G','F','G','C','F','G','C','Am','F','C','G','Am','F','G','C'] },
+    { name: 'Jingle Bells DnB', short: 'Jingle DnB', bpm: 184, dnb: true, melody: JA.concat(JB),
+      ch: { C: [60,64,67], F: [60,65,69], G: [59,62,67], D: [62,66,69] }, bass: { C: 36, F: 41, G: 43, D: 38 },
+      bars: ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'] }
+  ];
+  var cur = 0, T, BEAT, LOOP;
+  function useTrack(i) { cur = (i + TRACKS.length) % TRACKS.length; T = TRACKS[cur]; BEAT = 60 / T.bpm; LOOP = T.bars.length * 4 * BEAT; }
 
-  var ctx = null, master = null, on = false, timer = null, nextLoop = 0, noiseBuf = null, live = [];
+  var ctx = null, master = null, on = false, pass = 0, timer = null, nextLoop = 0, noiseBuf = null, live = [];
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
   function voice(type, level) {
@@ -46,7 +57,7 @@
   function kick(t) {
     var o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(36, t + 0.14);
-    g.gain.setValueAtTime(1.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    g.gain.setValueAtTime(T.dnb ? 1.5 : 1.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + (T.dnb ? 0.42 : 0.3));
     o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.45);
   }
   function snare(t, level) {
@@ -59,25 +70,26 @@
   /* rolling reese-style bass: two detuned saws through a moving low-pass filter */
   function bassNote(t, m, len) {
     var f = ctx.createBiquadFilter(), g = ctx.createGain();
-    f.type = 'lowpass'; f.Q.value = 4;
-    f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(700, t + len * 0.3); f.frequency.linearRampToValueAtTime(260, t + len);
+    f.type = 'lowpass';
+    if (T.dnb) { f.Q.value = 9; f.frequency.setValueAtTime(140, t); f.frequency.linearRampToValueAtTime(950, t + len * 0.45); f.frequency.linearRampToValueAtTime(180, t + len); }
+    else { f.Q.value = 4; f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(700, t + len * 0.3); f.frequency.linearRampToValueAtTime(260, t + len); }
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.7, t + 0.01); g.gain.setValueAtTime(0.7, t + len * 0.85); g.gain.linearRampToValueAtTime(0.0001, t + len);
-    [-6, 6].forEach(function (cents) {
+    (T.dnb ? [-14, 0, 14] : [-6, 6]).forEach(function (cents) {
       var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
       o.connect(f); o.start(t); o.stop(t + len + 0.02);
     });
-    var sub = ctx.createOscillator(), sg = ctx.createGain(); sub.type = 'sine'; sub.frequency.value = hz(m);
-    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(0.6, t + 0.01); sg.gain.setValueAtTime(0.6, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
+    var sub = ctx.createOscillator(), sg = ctx.createGain(), sl = T.dnb ? 0.85 : 0.6; sub.type = 'sine'; sub.frequency.value = hz(m);
+    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(sl, t + 0.01); sg.gain.setValueAtTime(sl, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
     sub.connect(sg); sg.connect(master); sub.start(t); sub.stop(t + len + 0.02);
     f.connect(g); g.connect(master);
   }
 
-  function scheduleLoop(t0, pass) {
+  function bananasLoop(t0, pass) {
     var S = BEAT / 4; /* a sixteenth */
     var t = t0;
-    MELODY.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.16); t += len; });
-    BARS.forEach(function (c, i) {
-      var bt = t0 + i * 4 * BEAT, chord = CH[c], root = BASS[c], fill = i % 8 === 7;
+    T.melody.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.16); t += len; });
+    T.bars.forEach(function (c, i) {
+      var bt = t0 + i * 4 * BEAT, chord = T.ch[c], root = T.bass[c], fill = i % 8 === 7;
       /* bouncy beat: kick on 1 and 3 with a skip, snare on 2 and 4, open off-beat hats */
       kick(bt); kick(bt + 8 * S); if (i % 2) kick(bt + 14 * S);
       for (var k = 0; k < 16; k++) {
@@ -99,9 +111,39 @@
     });
   }
 
+  function dnbLoop(t0, pass) {
+    var S = BEAT / 4, t = t0;
+    T.melody.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.18); t += len; });
+    T.bars.forEach(function (c, bar) {
+      var bt = t0 + bar * 4 * BEAT, chord = T.ch[c], root = T.bass[c];
+      /* two-step break: kick on 1 and the "and" of 3, snare on 2 and 4 */
+      kick(bt); kick(bt + 10 * S);
+      if (bar % 4 === 3) kick(bt + 14 * S);
+      var roll = bar % 8 === 7;
+      for (var k = 0; k < 16; k++) {
+        var st = bt + k * S;
+        if (k === 4 || k === 12) snare(st, 1);
+        else if (roll && k >= 8) snare(st, 0.35 + (k - 8) * 0.08);
+        else if (k === 7 || k === 15) snare(st, 0.22);
+        if (k % 2 === 0) hit(st, 0.03, k % 4 === 2 ? 0.12 : 0.07, 8000);
+        else hit(st, 0.02, 0.035, 9000);
+      }
+      /* rolling bass line */
+      [[0, 2, 0], [2, 2, 0], [4, 2, 12], [6, 2, 0], [8, 2, -12], [10, 3, 0], [13, 1, 12], [14, 2, 7]].forEach(function (b) { bassNote(bt + b[0] * S, root + b[2], b[1] * S); });
+      /* AY chip stabs: the 50 Hz arpeggio, gated on the off-beats */
+      var up = pass % 2 ? 12 : 0;
+      [2, 3, 8, 9, 14].forEach(function (k) {
+        var st = bt + k * S;
+        arp.g.gain.setValueAtTime(arp.level, st); arp.g.gain.setValueAtTime(0, st + S * 0.9);
+        for (var a = 0, at = st; at < st + S; a++, at += 1 / 50) arp.o.frequency.setValueAtTime(hz(chord[a % 3] + up), at);
+      });
+    });
+  }
+  function scheduleLoop(t0, pass) { if (T.dnb) dnbLoop(t0, pass); else bananasLoop(t0, pass); }
+
   function pump() {
     if (!on) return;
-    while (nextLoop < ctx.currentTime + 2) { scheduleLoop(nextLoop, Math.round(nextLoop / LOOP)); nextLoop += LOOP; }
+    while (nextLoop < ctx.currentTime + 2) { scheduleLoop(nextLoop, pass++); nextLoop += LOOP; }
     timer = setTimeout(pump, 500);
   }
 
@@ -117,7 +159,7 @@
     var low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 140; low.gain.value = 7; low.connect(comp);
     master = ctx.createGain(); master.gain.value = 0.16; master.connect(low);
     lead = voice('square', 0.42); arp = voice('square', 0.2);
-    on = true; nextLoop = ctx.currentTime + 0.1; pump();
+    on = true; pass = 0; nextLoop = ctx.currentTime + 0.1; pump();
     unlock();
   }
   function stop() {
@@ -140,6 +182,8 @@
   var store = { get: function () { try { return localStorage.getItem('rplTune'); } catch (e) { return null; } },
                 set: function (v) { try { localStorage.setItem('rplTune', v); } catch (e) {} } };
   var wanted = store.get() !== 'off';
+  var saved = 0; try { saved = parseInt(localStorage.getItem('rplTrack'), 10) || 0; } catch (e) {}
+  useTrack(saved);
 
   /* Speaker icon in the menu */
   var css = document.createElement('style');
@@ -147,7 +191,9 @@
     '.tune:hover{opacity:1}.tune:focus-visible{outline:3px solid #13a9e0;outline-offset:-2px}.tune svg{width:22px;height:22px}' +
     '.tune.wait .w{animation:tw 1.2s steps(2) infinite}@keyframes tw{50%{opacity:.25}}' +
     '@media (prefers-reduced-motion:reduce){.tune.wait .w{animation:none}}' +
-    '.top{position:relative}@media(max-width:700px){.top .tune{position:absolute;top:-6px;right:-8px;margin:0}.top .logo{padding-right:40px}}';
+    '.trk{display:inline-flex;align-items:center;gap:6px;height:30px;margin:-4px 2px -4px 4px;padding:0 10px;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.85;white-space:nowrap;flex:none}' +
+    '.trk:hover{opacity:1}.trk:focus-visible{outline:3px solid #13a9e0;outline-offset:2px}.trk svg{width:14px;height:14px}.trk .s{display:none}' +
+    '.top{position:relative}@media(max-width:700px){.top .tune{position:absolute;top:-6px;right:-8px;margin:0}.top .trk .l{display:none}.top .trk .s{display:inline}.top .trk{position:absolute;top:1px;right:38px;margin:0;height:30px;padding:0 8px;font-size:12px}.top .logo{padding-right:40px}.top .nav{padding-right:0}.top{padding-bottom:0}}';
   document.head.appendChild(css);
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'tune';
@@ -169,15 +215,33 @@
     if (wanted) start(); else stop();
     paint();
   });
+  /* Track button: tap to switch between the tunes */
+  var trk = document.createElement('button');
+  trk.type = 'button'; trk.className = 'trk';
+  function paintTrack() {
+    var next = TRACKS[(cur + 1) % TRACKS.length].name;
+    trk.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M5 1h8v9a2 2 0 1 1-2-2h0V4H7v8a2 2 0 1 1-2-2z"/></svg><span class="l">' + T.name + '</span><span class="s">' + T.short + '</span>';
+    trk.setAttribute('aria-label', 'Track: ' + T.name + '. Switch to ' + next);
+    trk.title = 'Now: ' + T.name + ' \u00b7 tap for ' + next;
+  }
+  trk.addEventListener('click', function (e) {
+    e.stopPropagation();
+    useTrack(cur + 1);
+    try { localStorage.setItem('rplTrack', String(cur)); } catch (err) {}
+    paintTrack();
+    if (!wanted) { wanted = true; store.set('on'); }
+    if (on) stop();
+    start(); paint();
+  });
   var nav = document.querySelector('.nav');
   if (!nav) return;
-  nav.appendChild(btn);
-  paint();
+  nav.appendChild(trk); nav.appendChild(btn);
+  paintTrack(); paint();
 
   /* Try to start straight away; if the browser blocks it, start on the first tap, click or key */
   if (wanted) { try { start(); } catch (e) {} }
   var gesture = function (e) {
-    if (e && e.target && e.target.closest && e.target.closest('.tune')) return;
+    if (e && e.target && e.target.closest && e.target.closest('.tune, .trk')) return;
     if (wanted) { if (!on) start(); else unlock(); }
     if (running()) ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (t) { removeEventListener(t, gesture, true); });
   };

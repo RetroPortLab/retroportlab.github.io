@@ -107,7 +107,7 @@ a{color:inherit}
 <main id="cores" class="band">
  <div class="wrap">
   <div class="intro"><h2>KS3 Cores</h2>
-   <div class="sorter"><p>Latest releases as of 10 December 2026</p>
+   <div class="sorter"><p>Latest releases as of 11 December 2026</p>
     <div class="seg" role="group" aria-label="Sort cores by"><span>Sort by</span><button type="button" data-sort="date" aria-pressed="true">Latest update</button><button type="button" data-sort="name" aria-pressed="false">Name</button></div>
    </div></div>
   <div class="grid" id="grid"></div>
@@ -157,10 +157,10 @@ const cores=[
  {name:"NEXTMTX",sys:"Memotech MTX500 / MTX512 · KS3",k:"var(--r)",ver:null,url:null,all:null,
   notes:["Z80A at 4 MHz up to 8.33 MHz, 64K or 320K RAM",".mtx tapes load instantly, .wav tapes play in real time","SDX disc system, 80 columns and CP/M 2.2, plus Andy Key's MFX card"],dl:[]},
  {name:"NEXTMacPlus",sys:"Apple Macintosh Plus, SE, 128K, 512K and 512Ke · KS3",k:"var(--y)",
-  ver:"v0.7.7",title:"NEXTMacPlus 0.7.7",date:"10 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-MacPlus/releases/tag/v0.7.7",all:"https://github.com/RetroPortLab/ZXNEXT-MacPlus/releases",
-  notes:["First public release, tested booting System 6.0.8 and 7.5.5 from a hard disk with 4 MB","Up to 4 MB of memory, with the 68000 at the real 8 MHz or 16 MHz for a faster Mac","Two instant-load floppy drives, two SCSI hard disks and an HD20; FAT32 and exFAT cards","HDMI at 720p or 480p with VGA, white, amber, green or paper screen; the Mac's clock set from the Next"],
-  dl:["ZXNEXT-MacPlus.v0.7.7.zip"]},
+  ver:"v0.7.10",title:"NEXTMacPlus 0.7.10",date:"11 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-MacPlus/releases/tag/v0.7.10",all:"https://github.com/RetroPortLab/ZXNEXT-MacPlus/releases",
+  notes:["New: 15 kHz RGB for CRT TVs and RGB monitors, with deflicker for a steady interlaced picture","Up to 4 MB of memory, with the 68000 at the real 8 MHz or 16 MHz; boots System 6 and 7","Two instant-load floppy drives, two SCSI hard disks and an HD20; FAT32 and exFAT cards","HDMI at 720p or 480p with VGA, white, amber, green or paper screen; the Mac's clock set from the Next"],
+  dl:["ZXNEXT-MacPlus.v0.7.10.zip"]},
  {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",
   ver:"v0.68",title:"NEXTMegaCD v0.68",date:"10 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-MegaCD/releases/tag/v0.68",all:"https://github.com/RetroPortLab/ZXNEXT-MegaCD/releases",
@@ -189,7 +189,7 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
  </article>`;
-const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.68":"2026-12-10T17:47:09Z","NEXTMacPlus 0.7.7":"2026-12-10T16:38:44Z"};
+const ISO={"AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.68":"2026-12-10T17:47:09Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};

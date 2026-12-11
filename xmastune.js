@@ -1,20 +1,24 @@
-/* Christmas tune: Jingle Bells (traditional, 1857) as drum & bass at 184 BPM, with an AY-chip square-wave lead and 50 Hz arpeggio stabs.
-   Adds a "Christmas tune" on/off button. To remove it, take out the <script src="xmastune.js"> line. */
+/* "Bananas!": an original bouncy chip tune for Retro Port Lab, 130 BPM, with an AY-chip square-wave lead and 50 Hz arpeggio chords.
+   Plays from the speaker icon in the menu. To remove it, take out the <script src="xmastune.js"> line. */
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 
-  var BEAT = 60 / 184; /* drum & bass tempo: 184 BPM, melody at full speed */
-  /* Melody: [midi note or 0 for rest, length in beats] */
-  var A = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
-           [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
-  var B = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
-           [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+  var BEAT = 60 / 130; /* a bouncy 130 BPM */
+  /* "Bananas!", an original tune for Retro Port Lab. [midi note or 0 for rest, length in beats] */
+  var A = [[76,.5],[76,.5],[79,1],[76,.5],[72,.5],[74,1],   [74,.5],[74,.5],[77,1],[74,.5],[71,.5],[72,1],
+           [69,.5],[72,.5],[77,1],[76,.5],[74,.5],[72,1],   [74,1],[76,.5],[74,.5],[71,1],[67,1],
+           [76,.5],[76,.5],[79,1],[81,.5],[79,.5],[76,1],   [77,.5],[77,.5],[81,1],[79,.5],[77,.5],[76,1],
+           [74,.5],[76,.5],[77,.5],[79,.5],[81,.5],[79,.5],[77,.5],[74,.5],   [72,1.5],[67,.5],[72,2]];
+  var B = [[81,.75],[81,.25],[79,.5],[76,.5],[72,1],[76,1],   [77,.75],[77,.25],[76,.5],[74,.5],[72,1],[69,1],
+           [79,.5],[84,.5],[83,.5],[81,.5],[79,1],[76,1],      [74,.5],[79,.5],[77,.5],[74,.5],[71,1],[67,1],
+           [81,.75],[81,.25],[79,.5],[76,.5],[72,1],[76,1],   [77,.5],[81,.5],[79,.5],[77,.5],[76,1],[74,1],
+           [71,.5],[74,.5],[79,.5],[83,.5],[86,1],[83,1],     [84,1],[79,.5],[76,.5],[72,2]];
   var MELODY = A.concat(B);
-  var CH = { C: [60,64,67], F: [60,65,69], G: [59,62,67], D: [62,66,69] };
-  var BASS = { C: 36, F: 41, G: 43, D: 38 };
-  var BARS = ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
-  var LOOP = BARS.length * 4 * BEAT; /* one drum bar per melody bar */
+  var CH = { C: [60,64,67], F: [60,65,69], G: [59,62,67], Am: [57,60,64] };
+  var BASS = { C: 36, F: 41, G: 43, Am: 33 };
+  var BARS = ['C','G','F','G','C','F','G','C','Am','F','C','G','Am','F','G','C'];
+  var LOOP = BARS.length * 4 * BEAT;
 
   var ctx = null, master = null, on = false, timer = null, nextLoop = 0, noiseBuf = null, live = [];
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
@@ -42,7 +46,7 @@
   function kick(t) {
     var o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(36, t + 0.14);
-    g.gain.setValueAtTime(1.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    g.gain.setValueAtTime(1.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.45);
   }
   function snare(t, level) {
@@ -55,49 +59,43 @@
   /* rolling reese-style bass: two detuned saws through a moving low-pass filter */
   function bassNote(t, m, len) {
     var f = ctx.createBiquadFilter(), g = ctx.createGain();
-    f.type = 'lowpass'; f.Q.value = 9;
-    f.frequency.setValueAtTime(140, t); f.frequency.linearRampToValueAtTime(950, t + len * 0.45); f.frequency.linearRampToValueAtTime(180, t + len);
+    f.type = 'lowpass'; f.Q.value = 4;
+    f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(700, t + len * 0.3); f.frequency.linearRampToValueAtTime(260, t + len);
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.7, t + 0.01); g.gain.setValueAtTime(0.7, t + len * 0.85); g.gain.linearRampToValueAtTime(0.0001, t + len);
-    [-14, 0, 14].forEach(function (cents) {
+    [-6, 6].forEach(function (cents) {
       var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
       o.connect(f); o.start(t); o.stop(t + len + 0.02);
     });
     var sub = ctx.createOscillator(), sg = ctx.createGain(); sub.type = 'sine'; sub.frequency.value = hz(m);
-    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(0.85, t + 0.01); sg.gain.setValueAtTime(0.85, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
+    sg.gain.setValueAtTime(0.0001, t); sg.gain.linearRampToValueAtTime(0.6, t + 0.01); sg.gain.setValueAtTime(0.6, t + len * 0.85); sg.gain.linearRampToValueAtTime(0.0001, t + len);
     sub.connect(sg); sg.connect(master); sub.start(t); sub.stop(t + len + 0.02);
     f.connect(g); g.connect(master);
   }
 
   function scheduleLoop(t0, pass) {
     var S = BEAT / 4; /* a sixteenth */
-    /* lead: Jingle Bells at full speed over the breaks */
     var t = t0;
-    MELODY.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.18); t += len; });
+    MELODY.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.16); t += len; });
     BARS.forEach(function (c, i) {
-      for (var half = 0; half < 1; half++) {
-        var bar = i + pass * 16, bt = t0 + bar * 4 * BEAT, chord = CH[c], root = BASS[c];
-        /* two-step break: kick on 1 and the "and" of 3, snare on 2 and 4 */
-        kick(bt); kick(bt + 10 * S);
-        if (bar % 4 === 3) kick(bt + 14 * S);
-        var roll = bar % 8 === 7;
-        for (var k = 0; k < 16; k++) {
-          var st = bt + k * S;
-          if (k === 4 || k === 12) snare(st, 1);
-          else if (roll && k >= 8) snare(st, 0.35 + (k - 8) * 0.08);
-          else if (k === 7 || k === 15) snare(st, 0.22);
-          if (k % 2 === 0) hit(st, 0.03, k % 4 === 2 ? 0.12 : 0.07, 8000);
-          else hit(st, 0.02, 0.035, 9000);
-        }
-        /* rolling bass line */
-        [[0, 2, 0], [2, 2, 0], [4, 2, 12], [6, 2, 0], [8, 2, -12], [10, 3, 0], [13, 1, 12], [14, 2, 7]].forEach(function (b) { bassNote(bt + b[0] * S, root + b[2], b[1] * S); });
-        /* AY chip stabs: the 50 Hz arpeggio, gated on the off-beats */
-        var up = pass % 2 ? 12 : 0;
-        [2, 3, 8, 9, 14].forEach(function (k) {
-          var st = bt + k * S;
-          arp.g.gain.setValueAtTime(arp.level, st); arp.g.gain.setValueAtTime(0, st + S * 0.9);
-          for (var a = 0, at = st; at < st + S; a++, at += 1 / 50) arp.o.frequency.setValueAtTime(hz(chord[a % 3] + up), at);
-        });
+      var bt = t0 + i * 4 * BEAT, chord = CH[c], root = BASS[c], fill = i % 8 === 7;
+      /* bouncy beat: kick on 1 and 3 with a skip, snare on 2 and 4, open off-beat hats */
+      kick(bt); kick(bt + 8 * S); if (i % 2) kick(bt + 14 * S);
+      for (var k = 0; k < 16; k++) {
+        var st = bt + k * S;
+        if (k === 4 || k === 12) snare(st, 0.9);
+        else if (fill && k >= 12) snare(st, 0.4 + (k - 12) * 0.12);
+        if (k % 4 === 2) hit(st, 0.07, 0.13, 6500);        /* off-beat hat */
+        else if (k % 2 === 1) hit(st, 0.02, 0.04, 9000);   /* little ticks */
       }
+      /* bouncing octave bass */
+      for (var q = 0; q < 8; q++) bassNote(bt + q * 2 * S, root + (q % 2 ? 12 : 0), 1.6 * S);
+      /* AY chip chords: the 50 Hz arpeggio on the skank off-beats */
+      var up = pass % 2 ? 12 : 0;
+      [2, 6, 10, 14].forEach(function (k) {
+        var st = bt + k * S;
+        arp.g.gain.setValueAtTime(arp.level, st); arp.g.gain.setValueAtTime(0, st + S * 1.6);
+        for (var a = 0, at = st; at < st + S * 1.6; a++, at += 1 / 50) arp.o.frequency.setValueAtTime(hz(chord[a % 3] + up), at);
+      });
     });
   }
 
@@ -158,8 +156,8 @@
     var playing = running(), wait = wanted && !playing;
     btn.classList.toggle('wait', wait);
     btn.setAttribute('aria-pressed', String(wanted));
-    btn.setAttribute('aria-label', wanted ? 'Mute the Christmas tune' : 'Play the Christmas tune');
-    btn.title = wanted ? (wait ? 'Christmas tune: tap anywhere to start' : 'Mute the Christmas tune') : 'Play the Christmas tune';
+    btn.setAttribute('aria-label', wanted ? 'Mute the music' : 'Play the music');
+    btn.title = wanted ? (wait ? 'Music: tap anywhere to start' : 'Mute the music') : 'Play the music';
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SPK +
       (wanted ? '<g class="w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></g>'
               : '<path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 9.5l5 5M20 9.5l-5 5"/>') + '</svg>';

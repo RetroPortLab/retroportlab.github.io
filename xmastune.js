@@ -1,5 +1,6 @@
 /* Site music: two tracks with an AY-chip square-wave lead and 50 Hz arpeggio chords.
-   "Bananas!" (an original tune, 130 BPM) and Jingle Bells (traditional, 1857) as drum & bass at 184 BPM.
+   "Bananas!" (an original tune, 130 BPM), Jingle Bells (traditional, 1857) as drum & bass at 184 BPM,
+   and "Steel Patrol" (an original tune in the style of 128K Spectrum game music, 140 BPM).
    The track button switches tunes and the speaker icon mutes. To remove it, take out the <script src="xmastune.js"> line. */
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext;
@@ -20,13 +21,25 @@
            [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
   var JB = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
            [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+  /* "Steel Patrol", an original tune in the style of 1980s 128K Spectrum game music */
+  var SP = [[74,.75],[74,.25],[77,.5],[81,1],[79,.5],[77,.5],[76,.5],   [74,2],[69,1],[72,.5],[74,.5],
+            [77,.75],[77,.25],[74,.5],[70,1],[72,.5],[74,.5],[77,.5],   [76,1.5],[72,.5],[79,1],[76,1],
+            [81,.75],[81,.25],[79,.5],[77,.5],[81,1],[86,1],            [84,.5],[81,.5],[77,.5],[74,.5],[77,1],[81,1],
+            [82,1],[81,.5],[77,.5],[79,1],[77,.5],[74,.5],              [73,1.5],[76,.5],[81,2],
+            [79,.75],[79,.25],[82,.5],[86,1],[84,.5],[82,.5],[81,.5],   [79,2],[74,1],[77,.5],[79,.5],
+            [81,.75],[81,.25],[77,.5],[74,1],[77,.5],[81,.5],[84,.5],   [86,3],[0,.5],[81,.5],
+            [82,.5],[81,.5],[79,.5],[77,.5],[79,1],[82,1],              [84,.5],[82,.5],[81,.5],[79,.5],[76,1],[79,1],
+            [81,.5],[85,.5],[88,1],[85,.5],[81,.5],[76,1],              [73,.5],[76,.5],[81,.5],[85,.5],[88,2]];
   var TRACKS = [
     { name: 'Bananas!', short: 'Bananas!', bpm: 130, dnb: false, melody: A.concat(B),
       ch: { C: [60,64,67], F: [60,65,69], G: [59,62,67], Am: [57,60,64] }, bass: { C: 36, F: 41, G: 43, Am: 33 },
       bars: ['C','G','F','G','C','F','G','C','Am','F','C','G','Am','F','G','C'] },
     { name: 'Jingle Bells DnB', short: 'Jingle DnB', bpm: 184, dnb: true, melody: JA.concat(JB),
       ch: { C: [60,64,67], F: [60,65,69], G: [59,62,67], D: [62,66,69] }, bass: { C: 36, F: 41, G: 43, D: 38 },
-      bars: ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'] }
+      bars: ['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'] },
+    { name: 'Steel Patrol', short: 'Steel', bpm: 140, dnb: false, robo: true, melody: SP,
+      ch: { Dm: [62,65,69], Bb: [58,62,65], C: [60,64,67], A: [57,61,64], Gm: [55,58,62] }, bass: { Dm: 38, Bb: 34, C: 36, A: 33, Gm: 31 },
+      bars: ['Dm','Dm','Bb','C','Dm','Dm','Bb','A','Gm','Gm','Dm','Dm','Bb','C','A','A'] }
   ];
   var cur = 0, T, BEAT, LOOP;
   function useTrack(i) { cur = (i + TRACKS.length) % TRACKS.length; T = TRACKS[cur]; BEAT = 60 / T.bpm; LOOP = T.bars.length * 4 * BEAT; }
@@ -72,6 +85,7 @@
     var f = ctx.createBiquadFilter(), g = ctx.createGain();
     f.type = 'lowpass';
     if (T.dnb) { f.Q.value = 9; f.frequency.setValueAtTime(140, t); f.frequency.linearRampToValueAtTime(950, t + len * 0.45); f.frequency.linearRampToValueAtTime(180, t + len); }
+    else if (T.robo) { f.Q.value = 3; f.frequency.setValueAtTime(1400, t); f.frequency.linearRampToValueAtTime(500, t + len); }
     else { f.Q.value = 4; f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(700, t + len * 0.3); f.frequency.linearRampToValueAtTime(260, t + len); }
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.7, t + 0.01); g.gain.setValueAtTime(0.7, t + len * 0.85); g.gain.linearRampToValueAtTime(0.0001, t + len);
     (T.dnb ? [-14, 0, 14] : [-6, 6]).forEach(function (cents) {
@@ -139,7 +153,31 @@
       });
     });
   }
-  function scheduleLoop(t0, pass) { if (T.dnb) dnbLoop(t0, pass); else bananasLoop(t0, pass); }
+  function roboLoop(t0, pass) {
+    var S = BEAT / 4, t = t0;
+    T.melody.forEach(function (n) { var len = n[1] * BEAT; if (n[0]) note(lead, t, n[0], len, 0.2); t += len; });
+    T.bars.forEach(function (c, bar) {
+      var bt = t0 + bar * 4 * BEAT, chord = T.ch[c], root = T.bass[c], fill = bar % 8 === 7;
+      /* AY-style drums: noise snare, a punchy kick */
+      kick(bt); kick(bt + 8 * S); if (bar % 2) kick(bt + 10 * S);
+      for (var k = 0; k < 16; k++) {
+        var st = bt + k * S;
+        if (fill && k >= 8) snare(st, 0.35 + (k - 8) * 0.08);
+        else if (k === 4 || k === 12) snare(st, 0.9);
+        hit(st, 0.02, k % 4 === 0 ? 0.06 : 0.035, 9000);
+      }
+      /* the classic octave-jumping sixteenth bass */
+      for (var q = 0; q < 16; q++) bassNote(bt + q * S, root + (q % 2 ? 12 : 0), S * 0.85);
+      /* constant 50 Hz chord arpeggio, gated on each eighth, up an octave on the second time round */
+      var up = pass % 2 ? 12 : 0;
+      for (var e = 0; e < 8; e++) {
+        var st2 = bt + e * 2 * S;
+        arp.g.gain.setValueAtTime(arp.level, st2); arp.g.gain.setValueAtTime(0, st2 + S * 1.7);
+        for (var a = 0, at = st2; at < st2 + S * 1.7; a++, at += 1 / 50) arp.o.frequency.setValueAtTime(hz(chord[a % 3] + up), at);
+      }
+    });
+  }
+  function scheduleLoop(t0, pass) { if (T.robo) roboLoop(t0, pass); else if (T.dnb) dnbLoop(t0, pass); else bananasLoop(t0, pass); }
 
   function pump() {
     if (!on) return;

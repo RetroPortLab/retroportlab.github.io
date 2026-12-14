@@ -199,6 +199,7 @@
     lead = voice('square', 0.42); arp = voice('square', 0.2);
     on = true; pass = 0; nextLoop = ctx.currentTime + 0.1; pump();
     unlock();
+    try { window.dispatchEvent(new Event('rplmusic-on')); } catch (e) {}
   }
   function stop() {
     on = false; clearTimeout(timer);
@@ -220,6 +221,9 @@
   var store = { get: function () { try { return localStorage.getItem('rplTune'); } catch (e) { return null; } },
                 set: function (v) { try { localStorage.setItem('rplTune', v); } catch (e) {} } };
   var wanted = store.get() !== 'off';
+  /* On pages with the RPL TV, the TV has the sound: the music waits until someone turns it on */
+  if (document.querySelector('.rpltv')) wanted = false;
+  window.RPLMusic = { quiet: function () { if (!wanted && !on) return; wanted = false; if (on) stop(); paint(); } };
   var saved = 0; try { saved = parseInt(localStorage.getItem('rplTrack'), 10) || 0; } catch (e) {}
   useTrack(saved);
 

@@ -1,0 +1,192 @@
+/* Soundtrack for the Ludicrous launch show: original music and sound effects, all synthesised with Web Audio and timed to
+   the show's clock (64.6 s). LudAudio.play(ms) starts from that point in the show; LudAudio.stop() silences it. */
+window.LudAudio = (function () {
+  var ctx = null, out = null, noise = null, T0 = 0, P = 0, live = [];
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function init() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  function bus() {
+    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(ctx.destination);
+    var g = ctx.createGain(); g.gain.value = 0.55; g.connect(comp); return g;
+  }
+  /* show ms -> audio time; returns null for cues already passed */
+  function at(ms) { return ms < P ? null : T0 + (ms - P) / 1000; }
+  function keep(n) { live.push(n); return n; }
+
+  function tone(type, m, ms, dur, vol, slideTo, attack) {
+    var t = at(ms); if (t === null) return;
+    var o = keep(ctx.createOscillator()), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(typeof m === 'number' && m < 200 ? hz(m) : m, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + (attack || 0.005));
+    g.gain.setValueAtTime(vol, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function bell(m, ms, dur, vol) { tone('sine', m, ms, dur, vol); tone('sine', m + 12, ms, dur * 0.6, vol * 0.35); tone('triangle', m + 19, ms, dur * 0.3, vol * 0.12); }
+  function nz(ms, dur, vol, ftype, f0, f1, q) {
+    var t = at(ms); if (t === null) return;
+    var s = keep(ctx.createBufferSource()), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; s.loop = true;
+    f.type = ftype || 'lowpass'; f.Q.value = q || 0.7; f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+  }
+  /* a bed that may already be under way when playback starts part-way through */
+  function bed(startMs, endMs, vol, ftype, f0, f1, q) {
+    if (endMs <= P) return; var s0 = Math.max(startMs, P), t = at(s0), t1 = at(endMs), fade = Math.min(1.5, (endMs - s0) / 2000);
+    var s = keep(ctx.createBufferSource()), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; s.loop = true;
+    f.type = ftype; f.Q.value = q || 0.7; var k0 = (s0 - startMs) / (endMs - startMs);
+    f.frequency.setValueAtTime(f0 + (f1 - f0) * k0, t); f.frequency.linearRampToValueAtTime(f1, t1);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(1.5, fade)); g.gain.setValueAtTime(vol, t1 - fade); g.gain.linearRampToValueAtTime(0.0001, t1);
+    s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t1 + 0.05);
+  }
+  function drone(startMs, endMs, m, vol, c0, c1) {
+    if (endMs <= P) return; var s0 = Math.max(startMs, P), t = at(s0), t1 = at(endMs), k0 = (s0 - startMs) / (endMs - startMs);
+    var o = keep(ctx.createOscillator()), o2 = keep(ctx.createOscillator()), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o2.type = 'sawtooth'; o.frequency.value = hz(m); o2.frequency.value = hz(m) * 1.006; f.type = 'lowpass'; f.Q.value = 4;
+    f.frequency.setValueAtTime(c0 + (c1 - c0) * k0, t); f.frequency.linearRampToValueAtTime(c1, t1);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 1); g.gain.setValueAtTime(vol, t1 - 0.2); g.gain.linearRampToValueAtTime(0.0001, t1);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t1 + 0.05); o2.stop(t1 + 0.05);
+  }
+  function thunder(ms, big) { nz(ms, 0.25, big ? 0.9 : 0.5, 'highpass', 2500); nz(ms + 60, big ? 3.2 : 2.2, big ? 1.0 : 0.6, 'lowpass', 380, 45); if (big) tone('sine', 50, ms, 1.4, 0.7, 28); }
+  function kick(ms, v) { var t = at(ms); if (t === null) return; v = (v || 0.8) * 0.8;
+    var o = keep(ctx.createOscillator()), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.05);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.13);
+    nz(ms, 0.03, v * 0.25, 'lowpass', 900); }
+  function snare(ms, v) { nz(ms, 0.14, v || 0.4, 'highpass', 1500); tone('triangle', 190, ms, 0.08, (v || 0.4) * 0.6); }
+  function hat(ms, v) { nz(ms, 0.04, v || 0.1, 'highpass', 8000); }
+  function crash(ms) { nz(ms, 1.6, 0.35, 'highpass', 5000); }
+  function arp(ms, chord, dur, vol) { for (var a = 0, k = 0; a < dur; a += 20, k++) tone('square', chord[k % 3], ms + a, 0.022, vol); }
+
+  /* a simple step sequencer for the music cues: notes are [midi, beats] */
+  function brass(m, ms, dur, vol) { var t = at(ms); if (t === null) return; var f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.Q.value = 1;
+    f.frequency.setValueAtTime(600, t); f.frequency.linearRampToValueAtTime(2200, t + 0.06); f.frequency.linearRampToValueAtTime(1400, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.03); g.gain.setValueAtTime(vol, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    [-6, 6].forEach(function (c) { var o = keep(ctx.createOscillator()); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = c; o.connect(f); o.start(t); o.stop(t + dur + 0.05); });
+    f.connect(g); g.connect(out); }
+  function melody(startMs, bpm, notes, type, vol, endMs) { var b = 60000 / bpm, ms = startMs;
+    notes.forEach(function (n) { if (endMs && ms >= endMs) return; if (n[0]) brass(n[0], ms, n[1] * b / 1000 * 0.92, vol); ms += n[1] * b; }); return ms; }
+
+  function schedule() {
+    /* channel changes into each segment */
+    [0, 57600, 63600].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
+    /* ---- HQ, 0 to 6 s ---- */
+    bed(1200, 24400, 0.16, 'bandpass', 2600, 3400, 0.6);                    /* rain, until the reveal */
+    [[69, 0, 600], [72, 600, 600], [76, 1200, 600], [74, 1800, 400], [72, 2200, 400], [71, 2600, 800], [67, 3400, 400], [69, 3800, 1400]]
+      .forEach(function (n) { bell(n[0] + 12, n[1], n[2] / 1000 * 1.6, 0.09); });
+    [[45, 0, 2600], [41, 2600, 1200], [40, 3800, 1800]].forEach(function (n) { tone('triangle', n[0], n[1], n[2] / 1000, 0.12, null, 0.2); });
+    for (var j = 0; j < 4; j++) bell(88 + (j % 2) * 3, 500 + j * 1300, 0.5, 0.025);                 /* twinkles for the tree lights */
+    thunder(4300, false);
+    /* ---- storm on the hill, 6 to 24.4 s ---- */
+    var S = 6000;
+    bed(S + 4000, S + 18400, 0.14, 'bandpass', 300, 900, 3);                /* wind */
+    drone(S, S + 12300, 33, 0.09, 180, 900);
+    thunder(S + 3800, false); thunder(S + 6100, false);
+    nz(S + 6500, 1.4, 0.25, 'bandpass', 600, 2400, 2);                       /* the sign blowing away */
+    thunder(S + 12300, true); nz(S + 12300, 1.2, 0.18, 'highpass', 3000);    /* the strike and a fizzing Pi */
+    tone('square', 300, S + 13200, 0.35, 0.12, 900);                         /* boing as the banana peeks out */
+    nz(S + 14400, 0.9, 0.3, 'bandpass', 400, 2500, 1.5); tone('sawtooth', 110, S + 14400, 0.9, 0.08, 440);   /* rocket lift */
+    nz(S + 15200, 3.2, 0.35, 'bandpass', 300, 6000, 1.2); tone('sawtooth', 80, S + 15200, 3.2, 0.12, 1200); tone('square', 160, S + 15200, 3.2, 0.05, 2400);   /* zoom riser */
+    /* ---- Introducing Ludicrous Mode, 24.4 to 33 s ---- */
+    var R = 24400; crash(R); kick(R, 1); nz(R, 1.6, 0.4, 'lowpass', 1200, 200);      /* impact into the smoke */
+    var fan = [[67, .5], [72, .5], [76, 1], [79, 2], [81, .5], [79, .5], [76, 1], [79, 2], [77, .5], [76, .5], [74, 1], [72, 2], [74, .5], [76, .5], [79, 1], [84, 2]];
+    var b120 = 500, chords = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], basses = [36, 33, 41, 43];
+    melody(R + 700, 120, fan, 'brass', 0.09); melody(R + 700, 120, fan.map(function (n) { return [n[0] - 12, n[1]]; }), 'brass', 0.04);
+    for (var bar = 0; bar < 4; bar++) { var bm = R + 700 + bar * 4 * b120;
+      for (var q = 0; q < 8; q++) { tone('triangle', basses[bar], bm + q * b120 / 2, 0.22, 0.2); hat(bm + q * b120 / 2 + b120 / 4, 0.06); }
+      for (var k2 = 0; k2 < 4; k2++) { kick(bm + k2 * b120, 0.5); if (k2 % 2) snare(bm + k2 * b120, 0.3); }
+      chords[bar].forEach(function (m) { tone('sawtooth', m, bm, 4 * b120 / 1000 * 0.95, 0.025, null, 0.08); }); }   /* soft held chords instead of the arpeggio */
+    /* ---- channel flip, 33 to 36.6 s ---- */
+    var C = 33000;
+    [[0, 350], [1150, 1450], [2250, 2550], [3350, 3600]].forEach(function (w) { nz(C + w[0], (w[1] - w[0]) / 1000, 0.3, 'highpass', 1200); tone('square', 2400, C + w[0], 0.02, 0.15); });
+    tone('sine', 1000, C + 350, 0.8, 0.12);                                   /* test card tone */
+    tone('sawtooth', 50, C + 1450, 0.8, 0.05);                                /* no-signal hum */
+    for (var tp = C + 2550; tp < C + 3350; tp += 60) tone('square', Math.random() < .5 ? 807 : 1600, tp, 0.05, 0.05);   /* tape squeal */
+    /* ---- the drag race, 36.6 to 57.6 s ---- */
+    var D = 36600;
+    tone('square', 523, D + 200, 0.12, 0.1); tone('square', 659, D + 340, 0.12, 0.1); tone('square', 784, D + 480, 0.25, 0.1);   /* RPL RACE ident */
+    for (var rv = D + 2800; rv < D + 5400; rv += 180) tone('sawtooth', 55 + Math.random() * 6, rv, 0.17, 0.05);   /* engines idling */
+    tone('square', 440, D + 3450, 0.22, 0.14); tone('square', 440, D + 4100, 0.22, 0.14); tone('square', 880, D + 4750, 0.6, 0.16);   /* lights */
+    var G = D + 5400;
+    nz(G, 1.4, 0.5, 'bandpass', 500, 4000, 1); tone('sawtooth', 70, G, 1.3, 0.14, 600);            /* Ludicrous whoosh */
+    for (var pp = G; pp < G + 2600; pp += 140) tone('square', 70, pp, 0.06, 0.06);                  /* old banana putt-putt */
+    var b150 = 400, rc = [[62, 65, 69], [62, 65, 69], [58, 62, 65], [60, 64, 67]], rb = [38, 38, 34, 36], end = 57600;
+    var riff = [[74, .5], [77, .5], [81, .5], [77, .5], [79, 1], [77, .5], [76, .5], [74, 1], [69, 1], [74, 1], [77, 1], [82, .5], [81, .5], [79, .5], [77, .5], [79, 1], [77, 1], [76, 1], [79, 1], [84, 2]];
+    melody(G, 150, riff.concat(riff, riff), 'brass', 0.08, end);
+    for (var rbar = 0; G + rbar * 4 * b150 < end; rbar++) { var rm = G + rbar * 4 * b150, c4 = rbar % 4;
+      for (var s16 = 0; s16 < 16; s16++) { var sm = rm + s16 * b150 / 4; if (sm >= end) break; if (s16 % 2 === 0) tone('triangle', rb[c4], sm, 0.16, 0.2); hat(sm, s16 % 4 === 2 ? 0.08 : 0.04);
+        if (s16 === 0 || s16 === 8 || s16 === 10) kick(sm, 0.6); if (s16 === 4 || s16 === 12) snare(sm, 0.35); }
+      rc[c4].forEach(function (m) { tone('sawtooth', m, rm, Math.min(4 * b150, end - rm) / 1000 * 0.95, 0.02, null, 0.05); }); }
+    var X = 44600; crash(X);                                                  /* the 46X sting */ kick(X, 1); [60, 64, 67, 72].forEach(function (m) { tone('sawtooth', m, X, 0.6, 0.06); });
+    tone('square', 1568, X + 650, 0.12, 0.08); tone('square', 2093, X + 780, 0.3, 0.08);
+    /* ---- also coming soon, 54.6 to 64.6 s ---- */
+    /* ---- caffeine supporter ad, 57.6 to 63.6 s ---- */
+    var K = 57600;
+    nz(K + 600, 1.0, 0.12, 'bandpass', 500, 900, 4); nz(K + 700, 0.8, 0.08, 'bandpass', 1200, 700, 6);   /* a coffee pour */
+    var cosy = [[65, .5], [69, .5], [72, 1], [70, .5], [69, .5], [67, 1], [65, .5], [67, .5], [69, .5], [72, .5], [74, 1.5], [72, .5]];
+    cosy.reduce(function (ms, n) { bell(n[0] + 12, ms, n[1] * 0.6 * 1.5, 0.07); return ms + n[1] * 600; }, K + 1200);
+    [[41, 0], [46, 2400], [48, 4200]].forEach(function (n) { tone('triangle', n[0], K + 1200 + n[1], 1.8, 0.12, null, 0.05); });
+    bell(96, K + 3300, 0.6, 0.05);                                             /* a little ding for the heart */
+    /* ---- also coming soon, 63.6 to 73.6 s ---- */
+    comingSoon(63600, 3500);
+    /* PC Engine and Oric on the end of Also coming soon */
+    var E = 63600 + 11500;
+    nz(E, 0.25, 0.2, 'bandpass', 900, 300, 3); tone('square', 1200, E + 700, 0.04, 0.08);                 /* whoosh, then the HuCard clicks in */
+    tone('sine', 200, E + 200, 3.6, 0.03, 300);                                                         /* CD spinning */
+    [[64, 0], [67, 1], [71, 2], [76, 3]].forEach(function (n) { bell(n[0] + 12, E + 1200 + n[1] * 220, 0.5, 0.06); });
+    var O = 63600 + 15500;
+    nz(O, 0.25, 0.2, 'bandpass', 900, 300, 3);
+    for (var ok = 0; ok < 5; ok++) tone('square', 2200, O + 600 + ok * 160, 0.015, 0.05);             /* key clicks */
+    [[72, 0], [76, 1], [79, 2], [84, 3], [79, 4], [84, 5]].forEach(function (n) { tone('square', n[0], O + 1500 + n[1] * 180, 0.14, 0.05); });   /* a little 8-bit beeper tune */
+    [[48, 0], [53, 2000], [55, 4000], [48, 6000]].forEach(function (n) { tone('triangle', n[0], E + n[1], 1.9, 0.1, null, 0.05); });
+  }
+
+  function comingSoon(A, intro) { var I = (intro || 2000) - 2000;
+    var jing = [[72, .5], [76, .5], [79, .5], [84, .5], [83, 1], [79, 1], [77, .5], [81, .5], [84, .5], [81, .5], [79, 2], [76, .5], [79, .5], [84, .5], [88, .5], [86, 1], [84, 1], [83, .5], [86, .5], [79, .5], [83, .5], [84, 2]];
+    jing.reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.5 * 1.4, 0.07); return ms + n[1] * 500; }, A + 300);
+    [[48, 0], [53, 2000], [48, 4000], [55, 6000]].forEach(function (n) { tone('triangle', n[0], A + 300 + n[1], 1.9, 0.12, null, 0.05); });
+    tone('sine', 220, A + 2000 + I, 4, 0.03, 330);                                /* CD spinning up */
+    for (var kc = 0; kc < 12; kc++) nz(A + 6000 + I + kc * 120, 0.03, 0.25, 'bandpass', 2500, null, 3);   /* DOS keyboard */
+  }
+  /* ---- the Bananas launch show (CH 3), 40 s ---- */
+  function bananas() {
+    [[76, .5], [76, .5], [79, 1], [76, .5], [72, .5], [74, 1]].reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.46 * 1.4, 0.08); return ms + n[1] * 460; }, 200);
+    for (var k = 0; k < 5; k++) { tone('square', 60 + k * 2, 2500 + k * 1100, 0.18, 0.1); }          /* 5, 4, 3, 2, 1 */
+    bed(2500, 8000, 0.08, 'lowpass', 200, 700, 1);                                                     /* engines warming up */
+    nz(8000, 4.5, 0.5, 'lowpass', 2500, 120, 0.7); tone('sawtooth', 55, 8000, 4.5, 0.12, 30); kick(8000, 1);   /* lift off */
+    var A = [[76,.5],[76,.5],[79,1],[76,.5],[72,.5],[74,1],[74,.5],[74,.5],[77,1],[74,.5],[71,.5],[72,1],[69,.5],[72,.5],[77,1],[76,.5],[74,.5],[72,1],[74,1],[76,.5],[74,.5],[71,1],[67,1]];
+    var S = 13000, b = 60000 / 130; melody(S, 130, A, 'brass', 0.07, 23000);
+    var bars = [[48, [60, 64, 67]], [43, [59, 62, 67]], [41, [60, 65, 69]], [43, [59, 62, 67]], [48, [60, 64, 67]]];
+    bars.forEach(function (br, i) { var bm = S + i * 4 * b; if (bm >= 23000) return;
+      for (var q = 0; q < 8; q++) { var sm = bm + q * b / 2; if (sm < 23000) { if (q % 2 === 0) tone('triangle', br[0], sm, 0.22, 0.18); hat(sm + b / 4, 0.05); } }
+      for (var k2 = 0; k2 < 4; k2++) { var km = bm + k2 * b; if (km < 23000) { kick(km, 0.45); if (k2 % 2) snare(km, 0.25); } }
+      br[1].forEach(function (m) { tone('sawtooth', m, bm, Math.min(4 * b, 23000 - bm) / 1000 * 0.95, 0.018, null, 0.05); }); });
+    crash(23000); [60, 64, 67, 72].forEach(function (m) { tone('sawtooth', m, 23000, 1.2, 0.05); });  /* fireworks */
+    for (var f = 0; f < 14; f++) { var fm = 23300 + f * 470 + (f * 137 % 200); nz(fm, 0.35, 0.3, 'lowpass', 1800, 300); nz(fm + 90, 0.5, 0.08, 'highpass', 4000); }
+    comingSoon(30000);
+  }
+  /* ---- Bug Hunt (CH 5): effects played as they happen ---- */
+  var gameBus = null, waka = 0;
+  function now(fn) { init(); if (ctx.state === 'suspended') ctx.resume(); if (!gameBus) gameBus = bus(); var keepOut = out, keepP = P, keepT = T0; out = gameBus; P = 0; T0 = ctx.currentTime + 0.01; fn(); out = keepOut; P = keepP; T0 = keepT; }
+  function sfx(name, player) {
+    now(function () {
+      var v = player ? 1 : 0.4;
+      if (name === 'dot') { waka = 1 - waka; tone('triangle', waka ? 520 : 390, 0, 0.06, 0.08 * v); }
+      else if (name === 'power') { tone('square', 200, 0, 0.35, 0.08 * v, 900); tone('triangle', 300, 0, 0.35, 0.08 * v, 1200); }
+      else if (name === 'eat') { tone('square', 300, 0, 0.12, 0.09 * v, 1400); tone('square', 1400, 120, 0.15, 0.07 * v, 500); }
+      else if (name === 'die') { for (var i = 0; i < 8; i++) tone('triangle', 700 - i * 70, i * 120, 0.12, 0.1 * v, 600 - i * 70); }
+      else if (name === 'clear') { [72, 76, 79, 84, 88].forEach(function (m, i) { bell(m, i * 110, 0.3, 0.08 * v); }); }
+      else if (name === 'go') { [67, 72, 76].forEach(function (m, i) { tone('triangle', m, i * 90, 0.12, 0.09 * v); }); }
+    });
+  }
+  return {
+    LENGTH: 83100,
+    sfx: sfx,
+    playBananas: function (fromMs) { init(); if (ctx.state === 'suspended') ctx.resume(); this.stop(); out = bus(); P = Math.max(0, fromMs || 0); T0 = ctx.currentTime + 0.05; bananas(); },
+    resume: function () { init(); if (ctx.state === 'suspended') ctx.resume(); },
+    play: function (fromMs) { init(); if (ctx.state === 'suspended') ctx.resume(); this.stop(); out = bus(); P = Math.max(0, fromMs || 0); T0 = ctx.currentTime + 0.05; schedule(); },
+    stop: function () { live.forEach(function (n) { try { n.stop(); } catch (e) {} }); live = []; if (out) { try { out.disconnect(); } catch (e) {} out = null; } }
+  };
+})();

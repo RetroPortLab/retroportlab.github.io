@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPL TV – Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* RPL TV: the Retro Port Lab channels on an old wooden TV, with sound, Bug Hunt and full screen. */
+:root{color-scheme:dark;--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0c0e;color:#f2f1ee;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-size:clamp(30px,4.4vw,48px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px;flex:none}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:20px max(5vw,16px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover,.nav a[aria-current]{opacity:1;text-decoration:underline}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html" aria-current="page">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+</header>
+
+<style>
+.thanks{padding:clamp(20px,3vw,36px) max(5vw,16px)}
+.thanks .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.thanks p{margin:12px 0 0;color:#c9c8c4;max-width:62ch;font-size:17px}
+.thanks p.sign{margin-top:6px;font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--y);font-size:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:var(--y);color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#f2f1ee;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<style>
+.thanks{padding:clamp(20px,3vw,36px) max(5vw,16px)}
+.thanks .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.thanks p{margin:12px 0 0;color:#c9c8c4;max-width:62ch;font-size:17px}
+.thanks p.sign{margin-top:6px;font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--y);font-size:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:var(--y);color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#f2f1ee;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<section class="thanks">
+ <div class="wrap">
+  <div>
+   <h1>RPL TV</h1>
+   <p>Flick through the Retro Port Lab channels: the Ludicrous launch, the Bananas show, what's coming soon, the RPL Race and a game of Bug Hunt. Turn the Channel knob or pick a channel below, and turn the Volume knob for sound.</p>
+  </div>
+  <div class="acts">
+   <a class="btn" href="index.html#cores">Get the cores</a>
+  </div>
+ </div>
+</section>
+<style>.tvstage{flex:1;padding:0 max(5vw,16px) clamp(24px,4vw,48px)}</style>
+<main class="tvstage"><div class="wrap"><div class="rpltv" data-size="full" role="region" aria-label="RPL TV with six channels"></div></div></main>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<script src="tv/ludicrous.js"></script>
+<script src="tv/bananas.js"></script>
+<script src="tv/bughunt.js"></script>
+<script src="tv/ludaudio.js"></script>
+<script src="tv/rpltv.js"></script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

@@ -183,17 +183,17 @@ window.LudicrousShow = (function () {
   function osd(s) { raw(s, 15, 83, '#000000', 2); raw(s, 14, 82, '#20ff60', 2); }   /* every channel number: big, green, bottom left */
   var CHAN = 3600;
   function channels(c) {
-    if (c < 350 || (c > 1150 && c < 1450) || (c > 2250 && c < 2550) || c > 3350) { staticNoise(); if (c > 3350) osd('CH 8'); return; }
+    if (c < 350 || (c > 1150 && c < 1450) || (c > 2250 && c < 2550) || c > 3350) { staticNoise(); if (c > 3350) osd('CH 5'); return; }
     if (c < 1150) {                                   /* test card */
       var bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
       bars.forEach(function (b, i) { x.fillStyle = b; x.fillRect(Math.floor(i * W / 7), 0, Math.ceil(W / 7), 70); });
       x.fillStyle = '#101010'; x.fillRect(0, 70, W, 30); x.fillStyle = '#ffffff'; x.fillRect(20, 78, 30, 14); x.fillStyle = '#3a0060'; x.fillRect(60, 78, 30, 14);
-      osd('CH 3'); return; }
+      osd('CH 1'); return; }
     if (c < 2250) {                                   /* no signal */
-      x.fillStyle = '#1d3fd1'; x.fillRect(0, 0, W, H); ct('NO SIGNAL', 44, '#ffffff', 2); osd('CH 5'); return; }
+      x.fillStyle = '#1d3fd1'; x.fillRect(0, 0, W, H); ct('NO SIGNAL', 44, '#ffffff', 2); osd('CH 6'); return; }
     /* a Spectrum loading screen */
     var on = Math.random() < .5, y = 0; while (y < H) { var h = 1 + Math.random() * 4; x.fillStyle = on ? '#1d3fd1' : '#f6c415'; x.fillRect(0, y, W, h + 1); y += h; on = !on; }
-    x.fillStyle = '#d7d7d7'; x.fillRect(16, 12, 128, 76); raw('PROGRAM: TAPE', 24, 20, '#000000', 1); osd('CH 6');
+    x.fillStyle = '#d7d7d7'; x.fillRect(16, 12, 128, 76); raw('PROGRAM: TAPE', 24, 20, '#000000', 1); osd('CH 9');
   }
   function race(r) {
     if (r < CHAN) { channels(r); return; }
@@ -212,7 +212,7 @@ window.LudicrousShow = (function () {
     x.restore();
     if (r > 2800 && r < 13000) { x.fillStyle = '#e5231b'; x.fillRect(118, 2, 40, 9); raw('RPL RACE', 122, 4, '#ffffff', 1); if (Math.floor(r / 500) % 2) { x.fillStyle = '#ffffff'; x.fillRect(119, 5, 2, 2); } }
     if (r < 2800) { band(0, 36); ct('DRAG RACE', 4, '#ffffff', 3); ct('BANANAS VS LUDICROUS', 26, '#2fc0ff', 1); }
-    if (r < 1200) osd('CH 8');
+    if (r < 1200) osd('CH 5');
     else if (r < 5400) { var n = Math.floor((r - 2800) / 650); x.fillStyle = '#2a2a30'; x.fillRect(56, 4, 48, 16);
       for (var l = 0; l < 3; l++) { x.fillStyle = n >= 3 ? '#20a64a' : (n > l ? '#e5231b' : '#4a1010'); x.fillRect(60 + l * 12, 8, 8, 8); }
       ct(n >= 3 ? 'GO!' : 'READY', 24, n >= 3 ? '#20a64a' : '#f6c415', 2); }

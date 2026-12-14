@@ -207,8 +207,11 @@ window.LudicrousShow = (function () {
     if (g > 0 && newX < 180) { flame(newX, 81, 40, 28); for (var i = 0; i < 3; i++) dust.push({ x: newX - 4, y: 82 + Math.random() * 3, l: 1 }); }
     dust.forEach(function (d) { d.x -= 0.6; d.l -= 0.03; x.fillStyle = d.l > .5 ? '#9a9aa6' : '#55556a'; x.fillRect(Math.round(d.x), Math.round(d.y), 1, 1); });
     dust = dust.filter(function (d) { return d.l > 0; });
-    if (newX < W + 20) ban(newX, 68, true);
-    if (r >= 13000) { var back = Math.min(1, (r - 13000) / 600); ban(176 - back * 52, 68, true); }   /* Ludicrous comes back to park by the finish */
+    if (newX < W + 20 && r < 8000) ban(newX, 68, true);
+    if (r >= 8000) {                                   /* the winner comes back and jumps for joy */
+      var back = Math.min(1, (r - 8000) / 600), hop = back < 1 ? 0 : Math.abs(Math.sin((r - 8600) / 170)) * 14;
+      x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(Math.round(176 - back * 52) + 2, 82, 12 - Math.round(hop / 3), 2);
+      ban(176 - back * 52, 68 - hop, true); }
     x.restore();
     if (r > 2800 && r < 13000) { x.fillStyle = '#e5231b'; x.fillRect(118, 2, 40, 9); raw('RPL RACE', 122, 4, '#ffffff', 1); if (Math.floor(r / 500) % 2) { x.fillStyle = '#ffffff'; x.fillRect(119, 5, 2, 2); } }
     if (r < 2800) { band(0, 36); ct('DRAG RACE', 4, '#ffffff', 3); ct('BANANAS VS LUDICROUS', 26, '#2fc0ff', 1); }

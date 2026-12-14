@@ -209,7 +209,7 @@ const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
  const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
  while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
 const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};
-const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),tapeEl=document.querySelector('.tape'),BH=window.BananaLaunch;
+const HOLD=1500,GAME=80000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),tapeEl=document.querySelector('.tape'),BH=window.BananaLaunch;
 let last=0,gameOn=false,shown=false,wantPlay=false,looping=false;
 const endGame=ts=>{gameOn=false;BH.stop();gameEl.style.display='none';paperEl.style.visibility='visible';tapeEl.classList.remove('playing');start=ts;shown=false;show(0);bar.style.width='0%'};
 const tick=ts=>{if(start===null){start=ts;last=ts}const dt=ts-last;last=ts;

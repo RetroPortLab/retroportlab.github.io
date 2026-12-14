@@ -13,7 +13,7 @@ window.BananaLaunch = (function () {
     S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',
     Y:'101101010010010',Z:'111001010100111','0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111',
     '4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',
-    '.':'000000000000010','!':'010010010000010','*':'000101010101000',':':'000010000010000','-':'000000111000000',' ':'000000000000000'
+    '.':'000000000000010','!':'010010010000010','*':'000101010101000',':':'000010000010000','>':'100010001010100','\\':'100100010001001','_':'000000000000111','-':'000000111000000',' ':'000000000000000'
   };
   function txt(s, x, y, col, k) {
     k = k || 1; ctx.fillStyle = col;
@@ -40,7 +40,14 @@ window.BananaLaunch = (function () {
       ctx.fillStyle = s.c; ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, speed > 0.05 ? s.s + 2 : s.s); });
   }
   var MARQ = 'OUT NOW * NEXTAMIGA 0.12.80 * THE BANANAS BUILD * BANANAS: 64 MB OF PI MEMORY * ABOUT 6X A STOCK A1200 * BANANA SPLIT * BABY BANANAS * YANKEE 60HZ * FORCE PAL * RETROPORTLAB.GITHUB.IO * ';
-  var LOOP = 30000;
+  var LOOP = 40000;
+  function disc(cx, cy, r, ang) {                     /* a pixel CD with a turning rainbow sheen */
+    for (var y = -r; y <= r; y++) for (var x = -r; x <= r; x++) { var d = Math.sqrt(x * x + y * y); if (d > r + 0.3) continue;
+      var col = '#c9ccd6';
+      if (d < 3) col = '#0b0b20'; else if (d < 6) col = '#8a8d99'; else if (d > r - 0.9) col = '#8a8d99';
+      else { var a = (Math.atan2(y, x) - ang + 12.566) % 6.283; if (a < 0.5) col = RAIN[0]; else if (a < 1) col = RAIN[1]; else if (a < 1.5) col = RAIN[2]; else if (a < 2) col = RAIN[3]; else if (a > 3.14 && a < 3.5) col = '#ffffff'; }
+      ctx.fillStyle = col; ctx.fillRect(cx + x, cy + y, 1, 1); }
+  }
   function draw(dt) {
     var s = t % LOOP;
     ctx.fillStyle = '#0b0b20'; ctx.fillRect(0, 0, W, H);
@@ -76,6 +83,32 @@ window.BananaLaunch = (function () {
       var off = (s - 13000) * 0.04, mw = MARQ.length * 4 * 2;
       ctx.fillStyle = '#000'; ctx.fillRect(0, 84, W, 14);
       txt(MARQ + MARQ, W - (off % mw), 86, '#13a9e0', 2);
+    } else if (s >= 30000) {                          /* coming soon */
+      var c = s - 30000;
+      drawStars(0.02, dt);
+      if (c < 2000) {
+        ctxt('COMING SOON', 30, Math.floor(s / 250) % 2 ? '#f6c415' : '#ffffff', 3);
+        banana(72, 54 + Math.round(Math.sin(c / 150) * 2), 1);
+        ctxt('TO A NEXT NEAR YOU', 74, '#13a9e0', 1);
+      } else {
+        ctxt('COMING SOON', 4, Math.floor(s / 400) % 2 ? '#f6c415' : '#ffffff', 2);
+        RAIN.forEach(function (rc, i) { ctx.fillStyle = rc; ctx.fillRect(20, 17 + i, 120, 1); });
+        if (c < 6000) {                                /* CD-I */
+          var k = c - 2000, slide = Math.max(0, 1 - k / 500);
+          disc(42 - Math.round(slide * 80), 56, 20, k / 180);
+          txt('CD-I', 76 + Math.round(slide * 90), 40, '#ffffff', 5);
+          txt('DISCS ON YOUR NEXT', 74 + Math.round(slide * 90), 74, '#13a9e0', 1);
+        } else {                                       /* DOSGAMEVAULT */
+          var k2 = c - 6000, word = 'DOSGAMEVAULT', n = Math.min(word.length, Math.floor(k2 / 120));
+          ctx.fillStyle = '#c9ccd6'; ctx.fillRect(14, 28, 132, 52); ctx.fillStyle = '#000000'; ctx.fillRect(16, 30, 128, 48);
+          txt('C:\\>' + word.slice(0, n) + (Math.floor(s / 300) % 2 ? '_' : ' '), 20, 36, '#c9ccd6', 1);
+          if (n === word.length) {
+            txt(word, 80 - 47, 50, Math.floor(s / 200) % 2 ? '#f6c415' : '#ffffff', 2);
+            txt('PC GAMES ON YOUR NEXT', 80 - 41, 66, '#13a9e0', 1);
+          }
+          banana(132, 82, 1);
+        }
+      }
     } else {                                          /* fireworks finale */
       drawStars(0, dt);
       if (rnd() < 0.06 || sparks.length === 0) { var fx = 20 + rnd() * 120, fy = 15 + rnd() * 45, col = RAIN[Math.floor(rnd() * 4)];

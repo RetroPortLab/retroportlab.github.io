@@ -1,4 +1,4 @@
-/* Christmas snow (and a few falling pixel bananas) for Retro Port Lab. To turn it off, remove the <script src="snow.js"> line from each page. */
+/* Christmas snow (and falling pixel bananas, CDs and floppy disks) for Retro Port Lab. To turn it off, remove the <script src="snow.js"> line from each page. */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -47,12 +47,29 @@
   /* 8-bit banana sprite */
   var BAN = ["...........KK", "..........YK.", ".........YYY.", "........YYYO.", "......YYYYO..", "K..YYYYYYO...", ".YYYYYYOO....", "..OOOOO......"];
   var PAL = { Y: '#f6c415', O: '#c9950c', K: '#5a3d0a' };
-  var spr = document.createElement('canvas'); spr.width = 13; spr.height = 8;
-  (function () { var c = spr.getContext('2d'); BAN.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (PAL[row[x]]) { c.fillStyle = PAL[row[x]]; c.fillRect(x, y, 1, 1); } }); })();
+  function sprite(rows, pal) {
+    var c = document.createElement('canvas'); c.width = rows[0].length; c.height = rows.length; var g = c.getContext('2d');
+    rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (pal[row[x]]) { g.fillStyle = pal[row[x]]; g.fillRect(x, y, 1, 1); } });
+    return c;
+  }
+  /* a pixel CD (for CD-i): silver with a rainbow sheen and a hole in the middle */
+  var CD = [];
+  for (var cy = 0; cy < 11; cy++) { var row = '';
+    for (var cx = 0; cx < 11; cx++) { var dx = cx - 5, dy = cy - 5, dd = Math.sqrt(dx * dx + dy * dy), an = Math.atan2(dy, dx);
+      row += dd > 5.4 ? '.' : dd < 1.1 ? '.' : dd < 2.2 || dd > 4.6 ? 'G' : an > -2.4 && an < -1.9 ? 'R' : an > -1.9 && an < -1.4 ? 'Y' : an > -1.4 && an < -0.9 ? 'N' : an > -0.9 && an < -0.4 ? 'C' : an > 1.2 && an < 1.6 ? 'W' : 'S'; }
+    CD.push(row); }
+  /* a 3.5-inch floppy disk (for DOSGAMEVAULT) */
+  var FLOP = ['BBBBBBBBB.', 'BBSSSSSBBB', 'BBSSKSSBBB', 'BBSSSSSBBB', 'BBBBBBBBBB', 'BWWWWWWWWB', 'BWRRRRRRWB', 'BWWWWWWWWB', 'BWWWWWWWWB', 'BBBBBBBBBB'];
+  var SPRITES = [
+    sprite(BAN, PAL), sprite(BAN, PAL),
+    sprite(CD, { G: '#8a8d99', S: '#c9ccd6', W: '#ffffff', R: '#e5231b', Y: '#f6c415', N: '#20a64a', C: '#13a9e0' }),
+    sprite(FLOP, { B: '#1d3fd1', S: '#c9ccd6', K: '#2a2a30', W: '#f4f4f4', R: '#e5231b' })
+  ];
   function banana(anyY) {
     var k = Math.random() < 0.5 ? 3 : 4;
     return { x: Math.random() * W, y: anyY ? Math.random() * H : -40, k: k, v: 0.5 + Math.random() * 0.5,
-             a: Math.random() * 6.28, va: (Math.random() < 0.5 ? -1 : 1) * (0.01 + Math.random() * 0.02), ph: Math.random() * 6.3 };
+             a: Math.random() * 6.28, va: (Math.random() < 0.5 ? -1 : 1) * (0.01 + Math.random() * 0.02), ph: Math.random() * 6.3,
+             spr: SPRITES[Math.floor(Math.random() * SPRITES.length)] };
   }
 
   function make(anyY) {
@@ -68,7 +85,7 @@
     var want = Math.round(Math.min(160, W * H / 9000));
     while (flakes.length < want) flakes.push(make(true));
     flakes.length = want;
-    var bw = Math.max(3, Math.min(9, Math.round(W * H / 140000)));
+    var bw = Math.max(4, Math.min(12, Math.round(W * H / 110000)));
     while (bananas.length < bw) bananas.push(banana(true));
     bananas.length = bw;
   }
@@ -85,7 +102,7 @@
     for (var j = 0; j < bananas.length; j++) {
       var b = bananas[j];
       ctx.save(); ctx.translate(Math.round(b.x), Math.round(b.y)); ctx.rotate(Math.round(b.a / (Math.PI / 8)) * (Math.PI / 8));
-      ctx.drawImage(spr, -6.5 * b.k, -4 * b.k, 13 * b.k, 8 * b.k); ctx.restore();
+      var im = b.spr; ctx.drawImage(im, -im.width / 2 * b.k, -im.height / 2 * b.k, im.width * b.k, im.height * b.k); ctx.restore();
     }
   }
   var last = 0;

@@ -1,5 +1,5 @@
 /* Ludicrous launch show for the homepage TV: Retro Port Lab HQ in a storm, a Pi Zero struck by lightning, the Ludicrous
-   banana, a drag race against Bananas, then the CD-i and DOSGAMEVAULT coming-soon scene. All original pixel art. */
+   banana, a drag race against Bananas, then the TV flicks to the RPL Race channel, then the CD-i and DOSGAMEVAULT also-coming-soon scene. All original pixel art. */
 window.BananaLaunch = (function () {
   var W = 160, H = 100, cv = null, x = null, t = 0;
   var F = {
@@ -87,6 +87,25 @@ window.BananaLaunch = (function () {
     x.fillStyle = '#4a3020'; x.fillRect(99, 77, 20, 1);
     /* door */
     x.fillStyle = '#2a1a10'; x.fillRect(73, 66, 14, 20); x.fillStyle = '#f6c415'; x.fillRect(84, 76, 1, 1);
+    /* snow on the roof and Christmas lights along the eaves */
+    x.fillStyle = '#ffffff'; x.fillRect(34, 36, 92, 2); x.fillRect(30, 41, 100, 1); x.fillRect(31, 40, 4, 1); x.fillRect(60, 40, 6, 1); x.fillRect(96, 40, 5, 1);
+    x.fillStyle = '#2a2a30'; x.fillRect(30, 44, 100, 1);
+    var XL = ['#e5231b', '#20a64a', '#f6c415', '#13a9e0'];
+    for (var li = 0; li < 17; li++) { x.fillStyle = (li + Math.floor(s / 400)) % 2 ? XL[li % 4] : '#3a3a48'; x.fillRect(32 + li * 6, 45 + (li % 2), 2, 2); }
+    /* Christmas tree */
+    x.fillStyle = '#4a3020'; x.fillRect(15, 80, 4, 6);
+    x.fillStyle = lit ? '#2f8a45' : '#1a5a2c';
+    for (var tr = 0; tr < 3; tr++) for (var ty = 0; ty < 10; ty++) { var tw = 2 + ty + tr * 2; x.fillRect(17 - tw, 52 + tr * 9 + ty, tw * 2, 1); }
+    x.fillStyle = '#ffffff'; for (tr = 0; tr < 3; tr++) { var tw2 = 11 + tr * 2; x.fillRect(17 - tw2, 61 + tr * 9, 3, 1); x.fillRect(17 + tw2 - 3, 61 + tr * 9, 3, 1); } x.fillRect(16, 52, 2, 1);
+    x.fillStyle = Math.floor(s / 300) % 2 ? '#fff4a0' : '#f6c415'; x.fillRect(16, 49, 2, 2); x.fillRect(15, 50, 4, 1);
+    [[12, 58, 0], [20, 60, 1], [9, 67, 2], [23, 69, 3], [14, 72, 1], [6, 77, 0], [19, 78, 2], [27, 76, 3]].forEach(function (b, i) {
+      x.fillStyle = (i + Math.floor(s / 350)) % 3 ? XL[b[2]] : '#ffffff'; x.fillRect(b[0], b[1], 2, 2); });
+    /* a black cat strolling past */
+    var cxp = -12 + (s / 6000) * 190, step = Math.floor(s / 160) % 2;
+    x.fillStyle = '#000000'; x.fillRect(cxp, 80, 9, 4); x.fillRect(cxp + 8, 77, 4, 4); x.fillRect(cxp + 8, 76, 1, 1); x.fillRect(cxp + 11, 76, 1, 1);
+    x.fillRect(cxp - 2, 77 + step, 2, 1); x.fillRect(cxp - 3, 76 + step, 1, 2);
+    x.fillRect(cxp + (step ? 1 : 0), 84, 1, 2); x.fillRect(cxp + (step ? 3 : 4), 84, 1, 2); x.fillRect(cxp + (step ? 6 : 5), 84, 1, 2); x.fillRect(cxp + (step ? 8 : 7), 84, 1, 2);
+    x.fillStyle = '#9ad94a'; x.fillRect(cxp + 9, 78, 1, 1); x.fillRect(cxp + 11, 78, 1, 1);
     if (s > 4300 && s < 4500) bolt(70, 0, 108, 27);
     if (lit) { x.fillStyle = 'rgba(255,255,255,0.5)'; x.fillRect(0, 0, W, H); }
     band(2, 26); ct('MEANWHILE, AT', 5, '#ffffff', 1); ct('RETRO PORT LAB HQ', 13, '#f6c415', 2);
@@ -159,7 +178,27 @@ window.BananaLaunch = (function () {
   function track() { x.fillStyle = '#2a2a30'; x.fillRect(0, 40, W, 48); x.fillStyle = '#55556a'; for (var i = 0; i < W; i += 8) x.fillRect(i, 65, 4, 1);
     for (var r = 0; r < 12; r++) { x.fillStyle = (r % 2) ? '#fff' : '#000'; x.fillRect(146, 40 + r * 4, 2, 4); x.fillStyle = (r % 2) ? '#000' : '#fff'; x.fillRect(148, 40 + r * 4, 2, 4); }
     RAIN.forEach(function (c, i) { x.fillStyle = c; x.fillRect(0, 88 + i, W, 1); }); }
-  function race(r) { x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H);
+  function staticNoise() { for (var y = 0; y < H; y += 2) for (var xx = 0; xx < W; xx += 2) { var v = Math.random() * 255 | 0; x.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; x.fillRect(xx, y, 2, 2); }
+    x.fillStyle = 'rgba(255,255,255,0.25)'; x.fillRect(0, (t / 4) % H, W, 6); }
+  function osd(s) { raw(s, 7, 7, '#000000', 2); raw(s, 6, 6, '#20ff60', 2); }
+  var CHAN = 3600;
+  function channels(c) {
+    if (c < 350 || (c > 1150 && c < 1450) || (c > 2250 && c < 2550) || c > 3350) { staticNoise(); if (c > 3350) osd('CH 8'); return; }
+    if (c < 1150) {                                   /* test card */
+      var bars = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'];
+      bars.forEach(function (b, i) { x.fillStyle = b; x.fillRect(Math.floor(i * W / 7), 0, Math.ceil(W / 7), 70); });
+      x.fillStyle = '#101010'; x.fillRect(0, 70, W, 30); x.fillStyle = '#ffffff'; x.fillRect(20, 78, 30, 14); x.fillStyle = '#3a0060'; x.fillRect(60, 78, 30, 14);
+      osd('CH 3'); return; }
+    if (c < 2250) {                                   /* no signal */
+      x.fillStyle = '#1d3fd1'; x.fillRect(0, 0, W, H); ct('NO SIGNAL', 44, '#ffffff', 2); osd('CH 5'); return; }
+    /* a Spectrum loading screen */
+    var on = Math.random() < .5, y = 0; while (y < H) { var h = 1 + Math.random() * 4; x.fillStyle = on ? '#1d3fd1' : '#f6c415'; x.fillRect(0, y, W, h + 1); y += h; on = !on; }
+    x.fillStyle = '#d7d7d7'; x.fillRect(16, 12, 128, 76); raw('PROGRAM: TAPE', 24, 20, '#000000', 1); osd('CH 6');
+  }
+  function race(r) {
+    if (r < CHAN) { channels(r); return; }
+    r -= CHAN;
+    x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H);
     var oldX = 8, newX = 8, shake = 0, g = r - 5400;
     if (g > 0) { oldX = 8 + Math.min(g * 0.011, 140); newX = 8 + Math.min(g * g * 0.0004, 200); }
     if (g > 0 && g < 1200) shake = (Math.random() - .5) * 2;
@@ -169,7 +208,9 @@ window.BananaLaunch = (function () {
     dust.forEach(function (d) { d.x -= 0.6; d.l -= 0.03; x.fillStyle = d.l > .5 ? '#9a9aa6' : '#55556a'; x.fillRect(Math.round(d.x), Math.round(d.y), 1, 1); });
     dust = dust.filter(function (d) { return d.l > 0; });
     if (newX < W + 20) ban(newX, 68, true); x.restore();
-    if (r < 2800) { ct('DRAG RACE', 4, '#ffffff', 3); ct('BANANAS VS LUDICROUS', 26, '#2fc0ff', 1); }
+    if (r > 2800) { x.fillStyle = '#e5231b'; x.fillRect(118, 2, 40, 9); raw('RPL RACE', 122, 4, '#ffffff', 1); if (Math.floor(r / 500) % 2) { x.fillStyle = '#ffffff'; x.fillRect(119, 5, 2, 2); } }
+    if (r < 1200) osd('CH 8');
+    if (r < 2800) { band(0, 36); ct('RPL RACE', 4, '#e5231b', 2); ct('DRAG RACE', 16, '#ffffff', 2); ct('BANANAS VS LUDICROUS', 29, '#2fc0ff', 1); }
     else if (r < 5400) { var n = Math.floor((r - 2800) / 650); x.fillStyle = '#2a2a30'; x.fillRect(56, 4, 48, 16);
       for (var l = 0; l < 3; l++) { x.fillStyle = n >= 3 ? '#20a64a' : (n > l ? '#e5231b' : '#4a1010'); x.fillRect(60 + l * 12, 8, 8, 8); }
       ct(n >= 3 ? 'GO!' : 'READY', 24, n >= 3 ? '#20a64a' : '#f6c415', 2); }
@@ -185,8 +226,8 @@ window.BananaLaunch = (function () {
       else { var a = (Math.atan2(y, xx) - ang + 12.566) % 6.283; if (a < 0.5) col = RAIN[0]; else if (a < 1) col = RAIN[1]; else if (a < 1.5) col = RAIN[2]; else if (a < 2) col = RAIN[3]; else if (a > 3.14 && a < 3.5) col = '#ffffff'; }
       x.fillStyle = col; x.fillRect(cx + xx, cy + y, 1, 1); } }
   function coming(c, s) { x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H); stars();
-    if (c < 2000) { ct('COMING SOON', 30, Math.floor(s / 400) % 2 ? '#f6c415' : '#ffffff', 3); banK(72, 54 + Math.round(Math.sin(c / 150) * 2), 1, false); ct('TO A NEXT NEAR YOU', 74, '#13a9e0', 1); return; }
-    ct('COMING SOON', 4, Math.floor(s / 500) % 2 ? '#f6c415' : '#ffffff', 2);
+    if (c < 2000) { ct('ALSO', 14, '#ffffff', 3); ct('COMING SOON', 32, Math.floor(s / 400) % 2 ? '#f6c415' : '#ffffff', 3); banK(72, 56 + Math.round(Math.sin(c / 150) * 2), 1, false); ct('TO A NEXT NEAR YOU', 78, '#13a9e0', 1); return; }
+    ct('ALSO COMING SOON', 4, Math.floor(s / 500) % 2 ? '#f6c415' : '#ffffff', 2);
     RAIN.forEach(function (rc, i) { x.fillStyle = rc; x.fillRect(20, 17 + i, 120, 1); });
     if (c < 6000) { var k = c - 2000, slide = Math.max(0, 1 - k / 500);
       disc(42 - Math.round(slide * 80), 56, 20, k / 180);
@@ -197,7 +238,7 @@ window.BananaLaunch = (function () {
       if (n === word.length) { txt(word, 80 - 47, 50, Math.floor(s / 400) % 2 ? '#f6c415' : '#ffffff', 2); txt('PC GAMES ON YOUR NEXT', 80 - 41, 66, '#13a9e0', 1); }
       banK(132, 82, 1, false); } }
 
-  var HQ = 6000, STORM = 27000, RACE = 18000, SOON = 10000, LOOP = HQ + STORM + RACE + SOON;
+  var HQ = 6000, STORM = 27000, RACE = 18000 + 3600, SOON = 10000, LOOP = HQ + STORM + RACE + SOON;
   function draw() { var s = t % LOOP;
     if (s < 30) { smoke = []; dust = []; puffs = []; splash = []; }
     if (s < HQ) hq(s);

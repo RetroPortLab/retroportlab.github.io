@@ -180,7 +180,7 @@ window.LudicrousShow = (function () {
     RAIN.forEach(function (c, i) { x.fillStyle = c; x.fillRect(0, 88 + i, W, 1); }); }
   function staticNoise() { for (var y = 0; y < H; y += 2) for (var xx = 0; xx < W; xx += 2) { var v = Math.random() * 255 | 0; x.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; x.fillRect(xx, y, 2, 2); }
     x.fillStyle = 'rgba(255,255,255,0.25)'; x.fillRect(0, (t / 4) % H, W, 6); }
-  function osd(s) { raw(s, 17, 11, '#000000', 2); raw(s, 16, 10, '#20ff60', 2); }
+  function osd(s) { raw(s, 15, 83, '#000000', 2); raw(s, 14, 82, '#20ff60', 2); }   /* every channel number: big, green, bottom left */
   var CHAN = 3600;
   function channels(c) {
     if (c < 350 || (c > 1150 && c < 1450) || (c > 2250 && c < 2550) || c > 3350) { staticNoise(); if (c > 3350) osd('CH 8'); return; }
@@ -212,7 +212,7 @@ window.LudicrousShow = (function () {
     x.restore();
     if (r > 2800 && r < 13000) { x.fillStyle = '#e5231b'; x.fillRect(118, 2, 40, 9); raw('RPL RACE', 122, 4, '#ffffff', 1); if (Math.floor(r / 500) % 2) { x.fillStyle = '#ffffff'; x.fillRect(119, 5, 2, 2); } }
     if (r < 2800) { band(0, 36); ct('DRAG RACE', 4, '#ffffff', 3); ct('BANANAS VS LUDICROUS', 26, '#2fc0ff', 1); }
-    if (r < 1200) { raw('CH 8', 15, 10, '#000000', 1); raw('CH 8', 14, 9, '#20ff60', 1); }
+    if (r < 1200) osd('CH 8');
     else if (r < 5400) { var n = Math.floor((r - 2800) / 650); x.fillStyle = '#2a2a30'; x.fillRect(56, 4, 48, 16);
       for (var l = 0; l < 3; l++) { x.fillStyle = n >= 3 ? '#20a64a' : (n > l ? '#e5231b' : '#4a1010'); x.fillRect(60 + l * 12, 8, 8, 8); }
       ct(n >= 3 ? 'GO!' : 'READY', 24, n >= 3 ? '#20a64a' : '#f6c415', 2); }
@@ -306,11 +306,11 @@ window.LudicrousShow = (function () {
     else coming(s - HQ - STORM - RACE - CAFE, s);
     /* channel changes into each ad */
     var ca = s - HQ - STORM - RACE, cs = ca - CAFE;
-    function small(str, y) { raw(str, 15, y + 1, '#000000', 1); raw(str, 14, y, '#20ff60', 1); }
+    function small(str) { osd(str); }
     if (s < 450 || (ca >= 0 && ca < 450) || (cs >= 0 && cs < 450)) staticNoise();
-    else if (s < 1800) small('CH 2', 30);
-    else if (ca >= 450 && ca < 1800) small('CH 7', 9);
-    else if (cs >= 450 && cs < 1800) small('CH 4', 9); }
+    else if (s < 1800) small('CH 2');
+    else if (ca >= 450 && ca < 1800) small('CH 7');
+    else if (cs >= 450 && cs < 1800) small('CH 4'); }
   return {
     W: W, H: H, LENGTH: LOOP,
     start: function (canvas) { cv = canvas; cv.width = W; cv.height = H; x = cv.getContext('2d'); t = 0; draw(); },

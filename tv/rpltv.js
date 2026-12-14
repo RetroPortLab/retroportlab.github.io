@@ -68,8 +68,8 @@
   ];
   var cur = 0, pos = 0, last = 0, sound = true, flip = 0, osdT = 0, knob = -40;
   var F = { A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'111101101101111',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','7':'111001001001001','8':'111101111101111',' ':'000000000000000' };
-  function otext(s, x, y, c) { for (var i = 0; i < s.length; i++) { var g = F[s[i]] || F[' '];
-    for (var j = 0; j < 15; j++) if (g[j] === '1') { ox.fillStyle = '#000'; ox.fillRect(x + (i * 4 + j % 3) + 1, y + Math.floor(j / 3) + 1, 1, 1); ox.fillStyle = c; ox.fillRect(x + (i * 4 + j % 3), y + Math.floor(j / 3), 1, 1); } } }
+  function otext(s, x, y, c, k) { k = k || 1; for (var i = 0; i < s.length; i++) { var g = F[s[i]] || F[' '];
+    for (var j = 0; j < 15; j++) if (g[j] === '1') { var px = x + (i * 4 + j % 3) * k, py = y + Math.floor(j / 3) * k; ox.fillStyle = '#000'; ox.fillRect(px + 1, py + 1, k, k); ox.fillStyle = c; ox.fillRect(px, py, k, k); } } }
 
   function music() { return window.RPLMusic; }
   function audioFor(c, from) { if (!sound || document.hidden) return; if (music()) music().quiet();
@@ -140,7 +140,7 @@
 
   function overlay(dt) { ox.clearRect(0, 0, 160, 100);
     if (flip > 0) { flip -= dt; for (var y = 0; y < 100; y += 2) for (var x = 0; x < 160; x += 2) { var v = Math.random() * 255 | 0; ox.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ox.fillRect(x, y, 2, 2); } }
-    if (osdT > 0 && !CH[cur].own) { osdT -= dt; var c = CH[cur], s = 'CH ' + c.n + ' ' + c.name; otext(s, 146 - (s.length * 4 - 1), 86, '#20ff60'); } }
+    if (osdT > 0 && !CH[cur].own) { osdT -= dt; otext('CH ' + CH[cur].n, 14, 82, '#20ff60', 2); } }
 
   tune(0);
   function frame(n) { var dt = last ? Math.min(n - last, 100) : 16; last = n; var c = CH[cur];

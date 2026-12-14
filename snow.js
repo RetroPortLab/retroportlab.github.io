@@ -1,4 +1,4 @@
-/* Christmas snow (and falling pixel bananas, CDs and floppy disks) for Retro Port Lab. To turn it off, remove the <script src="snow.js"> line from each page. */
+/* Christmas snow for Retro Port Lab (falling bananas, CDs and floppies are in here too, switched off). To turn it off, remove the <script src="snow.js"> line from each page. */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -9,8 +9,17 @@
     '<path fill="#fff" d="M2 4h6v2H2zM12 4h10v3H12zM14 7h6v2h-6zM26 4h4v2h-4zM34 4h10v2H34zM36 6h6v2h-6z"/>' +
     '<path fill="#dfe9f5" d="M0 3h48v1H0zM13 6h8v1h-8zM35 5h8v1h-8z"/>' +
     '</svg>');
+  /* a heaped pile for the top of the RPL TV cabinet */
+  var pile = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" shape-rendering="crispEdges">' +
+    '<path fill="#fff" d="M0 7h64v5H0zM2 5h10v2H2zM4 4h6v1H4zM16 3h16v4H16zM19 1h10v2H19zM36 5h8v2h-8zM48 4h14v3H48zM51 2h8v2h-8z"/>' +
+    '<path fill="#fff" d="M6 12h4v2H6zM7 14h2v1H7zM25 12h6v2h-6zM27 14h2v2h-2zM44 12h3v2h-3zM56 12h5v1h-5z"/>' +
+    '<path fill="#dfe9f5" d="M0 11h64v1H0zM17 6h14v1H17zM49 6h12v1H49zM3 6h8v1H3z"/>' +
+    '</svg>');
   var css = document.createElement('style');
   css.textContent =
+    '.rpltv .tv::after{left:clamp(10px,3.2%,26px)!important;right:clamp(10px,3.2%,26px)!important;top:-8px!important;height:16px!important;' +
+    'background:url("' + pile + '") repeat-x!important;background-size:64px 16px!important;border-radius:10px 10px 0 0}' +
     '.core::after,.tv::after,.tape::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;' +
     'background:url("' + cap + '") repeat-x;background-size:48px 10px;pointer-events:none;z-index:2}' +
     '#snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}';
@@ -85,7 +94,7 @@
     var want = Math.round(Math.min(160, W * H / 9000));
     while (flakes.length < want) flakes.push(make(true));
     flakes.length = want;
-    var bw = Math.max(4, Math.min(12, Math.round(W * H / 110000)));
+    var bw = 0;   /* falling bananas, CDs and floppies are switched off: set this back to Math.max(4, Math.min(12, Math.round(W * H / 110000))) to bring them back */
     while (bananas.length < bw) bananas.push(banana(true));
     bananas.length = bw;
   }

@@ -143,7 +143,8 @@
     if (flip > 0) { flip -= dt; for (var y = 0; y < 100; y += 2) for (var x = 0; x < 160; x += 2) { var v = Math.random() * 255 | 0; ox.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ox.fillRect(x, y, 2, 2); } }
     if (osdT > 0 && !CH[cur].own) { osdT -= dt; otext('CH ' + CH[cur].n, 14, 82, '#20ff60', 2); } }
 
-  tune(0);
+  /* switch on at the Oric out now channel */
+  tune(Math.max(0, CH.findIndex(function (c) { return c.n === 6; })));
   function frame(n) { var dt = last ? Math.min(n - last, 100) : 16; last = n; var c = CH[cur];
     if (c.game) { G.step(dt); if (G.finished()) G.start(cv); }
     else { pos += dt; if (pos >= c.r[1]) { pos = c.r[0]; c.mod.seek(pos); audioFor(c, pos); } else c.mod.step(dt); }

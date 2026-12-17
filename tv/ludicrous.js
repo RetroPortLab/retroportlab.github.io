@@ -344,7 +344,7 @@ window.LudicrousShow = (function () {
     }
     var m = c - 10400;                                /* more to come */
     x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H); stars();
-    ct('MORE GAMES', 12, '#ffffff', 3); ct('COMING SOON', 32, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 3);
+    ct('MORE GAMES', 10, '#ffffff', 3); ct('ADDED EVERY WEEK', 32, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
     for (var fl = 0; fl < 5; fl++) { var fx = 18 + fl * 30, fy = ((m / 12) + fl * 23) % 60 + 48; x.fillStyle = '#1d3fd1'; x.fillRect(fx, fy, 10, 10); x.fillStyle = '#c9ccd6'; x.fillRect(fx + 2, fy, 5, 4); x.fillStyle = '#f4f4f4'; x.fillRect(fx + 1, fy + 6, 8, 3); }
     banK(72, 60 + Math.round(Math.sin(m / 150) * 2), 1, false);
     x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 89, W, 9); ct('RETROPORTLAB.GITHUB.IO', 91, '#ffffff', 1);

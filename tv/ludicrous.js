@@ -302,8 +302,20 @@ window.LudicrousShow = (function () {
   function nextBox(px, py, lit) { x.fillStyle = '#1c1c22'; x.fillRect(px, py, 20, 9); x.fillStyle = '#3a3a44'; x.fillRect(px, py + 9, 20, 2);
     RAIN.forEach(function (c, i) { x.fillStyle = c; x.fillRect(px + 12 + i * 2, py + 2, 2, 5); });
     x.fillStyle = '#9a9aa6'; for (var k = 0; k < 4; k++) x.fillRect(px + 2 + k * 2, py + 3, 1, 1); x.fillStyle = lit ? '#20ff60' : '#0f4020'; x.fillRect(px + 2, py + 6, 2, 1); }
+  var dvLogo = new Image(); dvLogo.src = 'tv/dosvault-logo.png';
   function dosAd(c, s) {
     x.fillStyle = '#000000'; x.fillRect(0, 0, W, H);
+    if (c < 2500) {                                   /* the NEXTDOSVault logo from the cores screen */
+      x.fillStyle = '#24246d'; x.fillRect(0, 0, W, 72); x.fillStyle = '#000048'; x.fillRect(0, 72, W, 28);
+      txt('RETRO PORT LAB PRESENTS', 80 - 45, 5, '#ffffff', 1);
+      var z = Math.min(1, c / 600), ez = 1 - Math.pow(1 - z, 3), lw = Math.round(160 * (0.3 + 0.7 * ez)), lh = Math.round(67 * (0.3 + 0.7 * ez));
+      if (dvLogo.complete && dvLogo.naturalWidth) x.drawImage(dvLogo, Math.round(80 - lw / 2), Math.round(47 - lh / 2), lw, lh);
+      if (c > 900 && c < 1500) { var gx2 = Math.round(-20 + (c - 900) / 600 * 200); x.fillStyle = 'rgba(255,255,255,0.35)';
+        for (var gy2 = 14; gy2 < 81; gy2++) x.fillRect(gx2 + Math.round((gy2 - 14) * 0.3), gy2, 4, 1); }
+      if (c > 1800) ct('CLASSIC PC GAMES ON YOUR NEXT', 88, '#f6c415', 1);
+      return;
+    }
+    c -= 2500;
     if (c < 2500) {                                   /* a DOS prompt starting the vault */
       var cmd = 'DOSVAULT', n = Math.min(cmd.length, Math.floor(Math.max(0, c - 300) / 130));
       raw('NEXTDOS 6.22', 6, 6, '#c9ccd6', 1); raw('C:\\>' + cmd.slice(0, n), 6, 18, '#c9ccd6', 1);
@@ -373,7 +385,7 @@ window.LudicrousShow = (function () {
       txt('PC-ENGINE', tx2, 34, '#ffffff', 2); txt('ONE CORE FOR', tx2, 49, '#ffffff', 1); txt('HU-CARDS', tx2, 57, '#2fc0ff', 1); txt('SUPERGRAFX', tx2, 64, '#2fc0ff', 1); txt('AND SUPER CDS', tx2, 71, '#f6c415', 1); }
   }
 
-  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 13000, SOON = 11000, LOOP = HQ + STORM + RACE + CAFE + ORIC + DOSV + SOON;
+  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, SOON = 11000, LOOP = HQ + STORM + RACE + CAFE + ORIC + DOSV + SOON;
   function draw() { var s = t % LOOP;
     if (s < 30) { smoke = []; dust = []; puffs = []; splash = []; }
     if (s < HQ) hq(s);

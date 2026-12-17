@@ -165,7 +165,7 @@ const cores=[
   url:"https://github.com/RetroPortLab/ZXNEXT-Oric/releases/tag/v0.4",all:"https://github.com/RetroPortLab/ZXNEXT-Oric/releases",
   notes:["First release: Oric Atmos, Oric-1 and Pravetz 8D with 64 KB, using your own BASIC ROMs",".tap tapes in a moment or in real time, with CLOAD typed for you","Microdisc drives A and B for .dsk disks, .sna snapshots and four save states per game","HDMI at 720p or 480p, VGA, or 15 kHz RGB; Next keyboard, PS/2, Atari joysticks or Mega Drive pads"],
   dl:["ZXNEXT-Oric.v0.4.zip"]},
- {name:"NEXTDOSVault",sys:"Classic DOS games whose source code is out · KS3",k:"var(--r)",ver:null,url:null,all:null,
+ {name:"NEXTDOSVault",readme:"dosvault.html",sys:"Classic DOS games whose source code is out · KS3",k:"var(--r)",ver:null,url:null,all:null,
   notes:["Doom, Heretic, Hexen, Strife, Wolfenstein 3D, Spear of Destiny, Duke Nukem 3D, Theme Park and Quake, using your own game files","Internet games of Doom, Heretic, Hexen and Strife over the Next's WiFi, for up to eight players","AdLib or General MIDI music from a SoundFont, with reverb, chorus, bass and treble","HDMI at 720p or 480p, VGA, or 15 kHz RGB; Mega Drive pads, a mouse and your own button layout for each game"],dl:[]}
 ];
 const ks2=[
@@ -188,7 +188,7 @@ const card=c=>`
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
-  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>${c.readme?`<a class="btn alt" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
+  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>${c.readme?`<a class="btn alt" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:c.readme?`<div class="btns"><a class="btn alt" href="${c.readme}">Read me</a></div>`:''}
  </article>`;
 const ISO={"NEXTAmiga 0.12.80, the Bananas build":"2026-12-11T16:00:36Z","AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.69":"2026-12-12T15:50:18Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z","NEXT-Oric v0.4":"2026-12-17T12:13:09Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;

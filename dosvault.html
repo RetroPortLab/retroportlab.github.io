@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTDOSVault read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTDOSVault read me</p>
+  <h1>ZXNEXT-DOSVAULT v0.40</h1>
+  <div class="intro"><p>A machine for the classic DOS games whose source code has been released, for the ZX Spectrum Next (KS3, board Issue 5). So far: Doom, Heretic, Hexen, Strife, Wolfenstein 3D, Spear of Destiny, Duke Nukem 3D, Theme Park and Quake.</p></div>
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-DOSVault/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-DOSVault">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#general-midi-music" data-id="general-midi-music">General MIDI music</a></li><li><a href="#playing-over-the-internet" data-id="playing-over-the-internet">Playing over the internet</a></li><li><a href="#opening-the-menu" data-id="opening-the-menu">Opening the menu</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#pad-buttons" data-id="pad-buttons">Pad buttons</a></li><li><a href="#game-controls" data-id="game-controls">Game controls</a></li><li><a href="#the-next-s-keyboard-and-buttons" data-id="the-next-s-keyboard-and-buttons">The Next&#x27;s keyboard and buttons</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+<li>Copy the <code>machines</code> and <code>NEXTDOSVault</code> folders from this zip to the root of your Next's SD card.</li>
+<li>Each game has its own folder inside <code>NEXTDOSVault</code>. Put your Doom WAD files in the <code>doom</code> folder, with their usual names: <code>doom1.wad</code> (shareware), <code>doom.wad</code>, <code>doom2.wad</code>, <code>tnt.wad</code>, <code>plutonia.wad</code>, <code>freedoom1.wad</code>, <code>freedoom2.wad</code>. Heretic's (<code>heretic.wad</code>, or <code>heretic1.wad</code> for the shareware) goes in the <code>heretic</code> folder, and Hexen's (<code>hexen.wad</code>) in the <code>hexen</code> folder. Strife's two files (<code>strife1.wad</code>, and <code>voices.wad</code> for the speech) go in the <code>strife</code> folder. Wolfenstein 3D's files go in the <code>wolf3d</code> folder: all the ones ending in <code>.wl6</code> (or <code>.wl1</code> for the shareware), and Spear of Destiny's ending in <code>.sod</code>, <code>.sd1</code>, <code>.sd2</code> or <code>.sd3</code>. Duke Nukem 3D's file, <code>duke3d.grp</code>, goes in the <code>duke3d</code> folder. Theme Park's files go in the <code>themepark</code> folder: copy everything that is inside the game's <code>GAME</code> folder, so that <code>main.exe</code> and the <code>DATA</code> folder are in <code>themepark</code>. Quake's files go in the <code>quake</code> folder, inside a folder named <code>id1</code>: <code>id1/pak0.pak</code> (the shareware's or the full game's) and <code>id1/pak1.pak</code> (the full game's). Add-ons go with their game, or in folders inside its folder.</li>
+<li>Choose <strong>NEXTDOSVAULT</strong> from the Next's cores menu.</li>
+</ol>
+<p>If you use two SD cards, the <code>machines</code> folder goes on the card your Next starts from, and the <code>NEXTDOSVault</code> folder can be on either card. Saved games and settings are kept in it.</p>
+<p>SD cards can be FAT32 or exFAT. No game files come with this core. Freedoom is a free set of levels from <a href="https://freedoom.github.io">freedoom.github.io</a>.</p></section><section class="pg" id="general-midi-music" data-title="General MIDI music"><h2>General MIDI music</h2><p>The instruments come from a General MIDI SoundFont, a <code>.sf2</code> file such as TimGM6mb.</p>
+<ol>
+<li>Copy the file to the <code>NEXTDOSVault</code> folder on your SD card.</li>
+<li>On the Next, open the menu, then <strong>Sound</strong>, and set <strong>Music</strong> to <strong>General MIDI</strong>.</li>
+<li>If you have copied more than one SoundFont, choose one at <strong>Instruments</strong>.</li>
+<li>Start the game again: the choice counts from a game's next start.</li>
+</ol>
+<p>If the file isn't there, the menu says so and the music stays AdLib. A few very large levels need all the memory for themselves: the AdLib plays the music in those.</p></section><section class="pg" id="playing-over-the-internet" data-title="Playing over the internet"><h2>Playing over the internet</h2><p>For Doom, Doom II, Final Doom, Freedoom and the others in the <code>doom</code> folder, and for Heretic, Hexen and Strife. Doom and Heretic are for up to four players, Hexen and Strife for up to eight.</p>
+<p><strong>Once:</strong> join your WiFi network in NextZXOS, with its WiFi setup. The Next's WiFi module remembers the network, and this core uses it. The core never asks for your WiFi password.</p>
+<p><strong>To play:</strong>
+1. Every player needs the same game file, the same version of it, and the same add-ons.
+2. Choose the game in <strong>Game</strong>, then open the menu and go to <strong>Internet game</strong>.
+3. <strong>Server</strong> is the game server's address, filled in already. To use another one, press Enter on it, type the address, and press Enter. Give <strong>Your name</strong> the same way (up to 12 letters): the others see it in the waiting room, in the game's messages and over your head (<strong>Names over heads</strong> turns that off). With a pad, up and down change the last letter, left takes it out and right adds one.
+4. Choose <strong>Join the game</strong>. A list shows the server's rooms: go to one with up and down, and go in with Fire or Enter. Right looks again. It starts you on a room where others wait to play the same game, or else on an empty one. To play with friends, agree on a room's number first.
+   If you always use the same room, set <strong>Room</strong> to its number and the list is left out.
+   The next screen shows who is there.
+5. The first player in a room is player 1, and starts the game with Fire or Enter when everybody is there. Player 1's <strong>Game</strong> (co-operative, deathmatch, or deathmatch 2, where things you take come back), <strong>Skill</strong> and <strong>Level</strong> count for everybody.</p>
+<p><strong>In Hexen,</strong> each player also chooses a <strong>Hexen class</strong>. It needs version 1.1 of <code>hexen.wad</code>, as it does for one player.</p>
+<p><strong>Strife</strong> is always a deathmatch with others, as it was on the PC.</p>
+<p><strong>Heretic and Hexen</strong> have one kind of deathmatch, so deathmatch 2 is the same there.</p>
+<p><strong>Chat:</strong> press T, type a message and press Enter: everyone sees it with your name in front.</p>
+<p>Esc, or Start on the pad, leaves the waiting screen. The core's menu doesn't pause an internet game, as the others play on.</p>
+<p>Each room has one game at a time, and nobody can join once it has started. If you reset the Next or choose another game while playing, the server takes up to half a minute to notice: wait that long before you join again.</p>
+<p><strong>On a PC:</strong> Chocolate Doom 3.1, started with <code>-connect 149.248.206.177</code> and the same game file. That is room 1; room 2 is <code>149.248.206.177:2344</code>, room 3 is <code>:2346</code>, and so on up to room 8 at <code>:2356</code>. Heretic, Hexen and Strife have their own programs in it: Chocolate Heretic, Chocolate Hexen and Chocolate Strife.</p>
+<p><strong>If it doesn't work,</strong> the menu's bottom line says why:
+- "The WiFi module doesn't answer": switch the Next off and on, and try again.
+- "No WiFi: set it up in NextZXOS": the module isn't on a network.
+- "Can't find the server" or "No response from server": check the address in <strong>Server</strong>.
+- "A game is on there: try later": others are playing, or your own last game hasn't ended there yet.</p></section><section class="pg" id="opening-the-menu" data-title="Opening the menu"><h2>Opening the menu</h2><p>F12 on a PS/2 keyboard, EXTEND + ENTER on the Next's keyboard, Start + Z on a Mega Drive pad, or the Drive button. A running game pauses while the menu is open, unless others are playing in it.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
+<li><strong>Game:</strong> the games found on your SD card. Enter starts one.</li>
+<li><strong>Add-on 1, Add-on 2:</strong> extra levels for the game (<code>.wad</code> or <code>.deh</code> files). Press left to take one out.</li>
+<li><strong>Start the game</strong></li>
+<li><strong>Game options:</strong> always run, screen size and detail.</li>
+<li><strong>Controls:</strong> Mega Drive pads on or off, which port is player 1, and <strong>Buttons</strong>, the pad's buttons for the chosen game. Mouse on or off, and its speed.</li>
+<li><strong>Picture:</strong> HDMI at 720p or 480p, 4:3 or square pixels, scanlines, brightness from -4 to +4, vsync (stops the picture tearing, and can slow busy scenes a little), the VGA connector (as the Next is set up, 31 kHz, or 15 kHz RGB), and the frame rate.</li>
+<li><strong>Sound:</strong> the music as AdLib or General MIDI, and its instruments, music and effects volume, then the sound's colour. <strong>AdLib</strong> is wide stereo, or as it was on one chip. <strong>Reverb</strong> and <strong>Chorus</strong> are off, light, medium or strong: set both to off for the dry sound of the old cards. <strong>Bass</strong> and <strong>Treble</strong> go from -8 to +8 dB. Below them are a low-pass filter for a softer sound, stereo or mono, and HDMI sound on or off.</li>
+<li><strong>Internet game:</strong> play Doom, Heretic, Hexen or Strife with others: see "Playing over the internet" above.</li>
+<li><strong>At start:</strong> the last game, or this menu.</li>
+</ul>
+<p>Brightness, the volumes, AdLib or General MIDI, add-ons, the mouse and everything in Game options and Buttons are kept separately for each game. The rest is shared by all of them.</p></section><section class="pg" id="pad-buttons" data-title="Pad buttons"><h2>Pad buttons</h2><p><strong>Choosing the pad's buttons:</strong>
+1. Choose the game in <strong>Game</strong>, then open the menu again and go to <strong>Controls</strong>, then <strong>Buttons</strong>. It lists everything that game can do.
+2. Go to an action, press Enter, then press the pad button you want. If another action had that button, the two change places.
+3. For two buttons together, hold the Strafe button and press the other one. The list shows it as, for example, Y+X.
+4. Left takes the button off an action. <strong>Default buttons</strong>, at the end of the list, puts them all back for this game.</p>
+<p><strong>The pad, unless you change it:</strong> B fires, C opens doors, A runs, Y strafes, X and Z change weapon, Mode shows the map, Start opens the game's own menu.</p>
+<p><strong>In the games' own menus:</strong> up and down choose, Fire or Enter accepts (and means yes to a question), the Use button goes back (and means no), Start or Esc closes. Saving with the pad names the saved game after its level.</p></section><section class="pg" id="game-controls" data-title="Game controls"><h2>Game controls</h2><p><strong>Doom, with a keyboard and mouse:</strong> the cursor keys or W A S D move, Ctrl fires, Space or E opens doors, Shift runs, Alt strafes, 1 to 7 choose a weapon, Tab shows the map. The left mouse button fires.</p>
+<p><strong>Heretic:</strong> the same, and for the things you carry: ; and ' choose one and Enter uses it. On the pad, hold Strafe (Y) and press X or Z to choose, and C to use. Page Up and Insert fly up and down, Page Down and Delete look up and down, and Home and End level out again.</p>
+<p><strong>Hexen:</strong> the same as Heretic, and / jumps. On the pad, X jumps and Z goes to the next weapon. Deathkings of the Dark Citadel (<code>hexdd.wad</code>) goes in the <code>hexen</code> folder: choose Hexen as the game and <code>hexdd.wad</code> as an add-on.</p>
+<p><strong>Strife:</strong> Space or E talks to people, and up, down and Enter choose what to say. / jumps, ; and ' choose a thing you carry, Enter uses it and Backspace drops it. O shows your mission, Z what you carry and K your keys. On the pad, X jumps, Z goes to the next weapon and C talks; hold Strafe (Y) and press X or Z to choose a thing you carry, C to use it, or Mode to see your mission. A new game asks for a name: Fire takes the one offered.</p>
+<p><strong>Wolfenstein 3D and Spear of Destiny:</strong> the cursor keys or W A S D move, Ctrl fires, Space or E opens doors and pushes walls, Shift runs, Alt strafes, 1 to 4 or [ and ] choose a weapon. F2 saves, F3 loads. On the pad the buttons are the same as in Doom; in these games' own menus Fire or the Use button accepts, and Start goes back. Their music is always AdLib. Their own Sound menu can switch the effects to the PC speaker.</p>
+<p><strong>Duke Nukem 3D:</strong> the cursor keys or W A S D move, Ctrl fires, Space or E opens doors and presses switches, Shift runs, Alt strafes, / or Q jumps, Z crouches, 1 to 0 choose a weapon, and P and ] go to the one before and after. ; and ' choose a thing you carry and Enter uses it. Page Up and Page Down look up and down, Tab shows the map, F2 saves and F3 loads. The mouse fires with the left button, jumps with the right one and opens with the middle one. On the pad, X jumps and Z goes to the next weapon; hold Strafe (Y) and press X to crouch for as long as you hold them, Z to choose a thing you carry, or C to use it.</p>
+<p><strong>Theme Park:</strong> a mouse is best, but a pad is enough. On the pad, the directions move the pointer (faster the longer you hold them), B is the left mouse button, C the right one, A cancels, Start is Enter, Z opens and closes the park, and Y and X make time go slower and faster. On the keyboard, the cursor keys move the view, the keypad's 0 and full stop are the mouse's buttons, O opens and closes the park, P pauses, + and - change the speed, and F5, F6 and F7 list the shops, rides and staff. Click at the very top of the screen for the game's own menu, which has ten places for saved games, or use Alt + S to save and Alt + L to load. At the fastest speed a full park is drawn less smoothly.</p>
+<p><strong>Quake:</strong> the cursor keys move, Ctrl fires, Space jumps, Shift runs, Alt strafes, , and . step sideways, A and Z look up and down, D and C swim up and down, 1 to 8 choose a weapon, / and [ go to the next and the one before. The mouse looks around, fires with the left button and walks forward with the right one. - and = make the view smaller and bigger: smaller is quicker. Esc opens the game's own menu; F6 saves and F9 loads quickly; ` (EXTEND + C on the Next's keyboard) opens the console. On the pad, B fires, C jumps, A runs, Y strafes, Z goes to the next weapon and X to the one before.</p></section><section class="pg" id="the-next-s-keyboard-and-buttons" data-title="The Next&#x27;s keyboard and buttons"><h2>The Next&#x27;s keyboard and buttons</h2><p><strong>The Next's keyboard:</strong> CAPS SHIFT is Shift, SYMBOL SHIFT is Ctrl, GRAPH is Alt, CAPS LOCK is Tab, EDIT and BREAK are Esc. EXTEND with a number is F1 to F10. EXTEND with V, B, N and M gives / \ [ and ], and EXTEND with C gives ` (which opens Quake's console).</p>
+<p><strong>The Next's buttons:</strong> Drive opens the menu, NMI is Esc, Reset starts the game again (hold it for two seconds to go back to the Next).</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<li>Made for the ZX Spectrum Next by <strong>Tyke</strong> (Retro Port Lab)</li>
+<li>Doom by id Software, who released its source code</li>
+<li>Heretic and Hexen by Raven Software, who released their source code</li>
+<li>Strife by Rogue Entertainment; its program was rebuilt for Chocolate Doom by James Haley and Samuel Villarreal</li>
+<li>Wolfenstein 3D and Spear of Destiny by id Software, who released their source code</li>
+<li>Wolf4SDL by Moritz "Ripper" Kroll, and its continuation Intenseflow by Fabian Greffrath and others: the version of Wolfenstein 3D and Spear of Destiny this core runs</li>
+<li>Duke Nukem 3D by 3D Realms, who released its source code</li>
+<li>Chocolate Duke3D by Fabien Sanglard, and the people whose work it is built on: the version of Duke Nukem 3D this core runs</li>
+<li>"Build Engine &amp; Tools" Copyright (c) 1993-1997 Ken Silverman. Ken Silverman's official web site: http://www.advsys.net/ken. See the included license file BUILDLIC.TXT for license info. Duke Nukem 3D runs on a modified version of this engine</li>
+<li>Theme Park by Bullfrog Productions</li>
+<li>OpenTP by arthurbleme34: the new program for Theme Park's files that this core runs</li>
+<li>Quake by id Software, who released its source code (WinQuake, GPL v2): the version of Quake this core runs</li>
+<li>Chocolate Doom by Simon Howard and others: the version of Doom, Heretic, Hexen and Strife this core runs</li>
+<li>VexRiscv processor by Charles Papon (SpinalHDL)</li>
+<li>JTOPL music chip by Jose Tejada (jotego)</li>
+<li>PicoRV32 by Claire Xenia Wolf</li>
+<li>FatFs by ChaN</li>
+<li>HDMI transmitter from hdl-util/hdmi by Sameer Puri</li>
+<li>On-screen menu from the MiSTer project</li>
+<li>Pi link: the Pi start-up and pin layout of NEXTAmiga (Retro Port Lab)</li>
+<li>Cores-screen picture: drawn for this core, with the Retro Port Lab logo</li>
+</ul>
+<p>Licence: GPL v3. The Doom, Heretic, Hexen, Strife and Wolfenstein 3D programs: GPL v2 or later. The Duke Nukem 3D program: GPL v2 or later for the game, and Ken Silverman's licence (BUILDLIC.TXT) for its engine, which allows it to be given away over the internet only, free of charge. The Theme Park program: GPL v3. The Quake program: GPL v2.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

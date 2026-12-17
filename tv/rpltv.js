@@ -146,9 +146,15 @@
 
   /* switch on at the Oric out now channel */
   tune(Math.max(0, CH.findIndex(function (c) { return c.n === 6; })));
+  /* the TV changes channel by itself when a show ends; Bug Hunt gets a while in demo mode, and stays while someone plays */
+  var onFor = 0, DEMO = 40000;
+  var _tune = tune; tune = function (i) { onFor = 0; _tune(i); };
   function frame(n) { var dt = last ? Math.min(n - last, 100) : 16; last = n; var c = CH[cur];
-    if (c.game) { G.step(dt); if (G.finished()) G.start(cv); }
-    else { pos += dt; if (pos >= c.r[1]) { pos = c.r[0]; c.mod.seek(pos); audioFor(c, pos); } else c.mod.step(dt); }
+    if (c.game) { G.step(dt); onFor += dt;
+      if (G.playing()) onFor = 0;
+      if (G.finished()) { G.start(cv); }
+      if (onFor > DEMO) tune(cur + 1); }
+    else { pos += dt; if (pos >= c.r[1]) { tune(cur + 1); } else c.mod.step(dt); }
     overlay(dt); requestAnimationFrame(frame); }
   requestAnimationFrame(frame);
 })();

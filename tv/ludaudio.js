@@ -71,7 +71,7 @@ window.LudAudio = (function () {
 
   function schedule() {
     /* channel changes into each segment */
-    [0, 57600, 63600, 70600].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
+    [0, 57600, 63600, 70600, 83600].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
     /* ---- HQ, 0 to 6 s ---- */
     bed(1200, 24400, 0.16, 'bandpass', 2600, 3400, 0.6);                    /* rain, until the reveal */
     [[69, 0, 600], [72, 600, 600], [76, 1200, 600], [74, 1800, 400], [72, 2200, 400], [71, 2600, 800], [67, 3400, 400], [69, 3800, 1400]]
@@ -139,9 +139,25 @@ window.LudAudio = (function () {
     [[48, 0], [53, 1680], [55, 2520], [48, 3360]].forEach(function (n) { tone('triangle', n[0], Q + 2700 + n[1], 1.6, 0.14, null, 0.05); });
     for (var bq = 0; bq < 10; bq++) { kick(Q + 2700 + bq * 420, 0.45); if (bq % 2) snare(Q + 2700 + bq * 420, 0.25); hat(Q + 2910 + bq * 420, 0.05); }
     bell(96, Q + 4400, 0.5, 0.05);
-    comingSoon(70600, 3500);
+    /* ---- NEXTDOSVault out now, 70.6 to 83.6 s ---- */
+    var V = 70600;
+    for (var t3 = 0; t3 < 8; t3++) nz(V + 300 + t3 * 130, 0.03, 0.22, 'bandpass', 2600, null, 3);            /* typing DOSVAULT */
+    for (var sk = 0; sk < 6; sk++) nz(V + 1600 + sk * 140, 0.08, 0.2, 'bandpass', 300 + sk * 40, null, 5);       /* the hard disk seeking */
+    crash(V + 2500); kick(V + 2500, 1);
+    var vb = 60000 / 140, riffV = [[64, .5], [64, .5], [67, .5], [69, .5], [71, 1], [69, .5], [67, .5], [64, 1], [62, 1], [64, 2]];
+    melody(V + 2500, 140, riffV.concat(riffV), 'brass', 0.075, V + 6200);
+    for (var bb = 0; V + 2500 + bb * vb / 2 < V + 10400; bb++) { var bm2 = V + 2500 + bb * vb / 2; tone('triangle', [40, 40, 43, 38][Math.floor(bb / 8) % 4], bm2, 0.16, 0.18);
+      if (bb % 2 === 0) kick(bm2, 0.5); if (bb % 4 === 2) snare(bm2, 0.3); hat(bm2 + vb / 4, 0.05); }
+    for (var md = 0; md < 8; md++) tone('sine', 1200 + (md % 3) * 400, V + 6200 + md * 70, 0.06, 0.03);            /* online: the modem says hello */
+    crash(V + 6200); [64, 67, 71, 76].forEach(function (m2) { tone('sawtooth', m2, V + 6200, 0.8, 0.05); });
+    var big = [[76, 1], [74, .5], [71, .5], [76, 1], [79, 1], [81, 2], [79, 1], [76, 1]];
+    melody(V + 6900, 140, big.concat(big), 'brass', 0.09, V + 10400);
+    for (var pg = 0; pg < 8; pg++) bell(88 + (pg % 4) * 2, V + 7000 + pg * 420, 0.2, 0.03);                    /* packets */
+    [[72, .5], [76, .5], [79, .5], [84, 1.5], [83, .5], [79, 1]].reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.5 * 1.4, 0.08); return ms + n[1] * 500; }, V + 10500);
+    tone('triangle', 48, V + 10500, 2.4, 0.12, null, 0.05);
+    comingSoon(83600, 3500);
     /* PC Engine and Oric on the end of Also coming soon */
-    var E = 70600 + 11500;
+    var E = 83600 + 7000;
     nz(E, 0.25, 0.2, 'bandpass', 900, 300, 3); tone('square', 1200, E + 700, 0.04, 0.08);                 /* whoosh, then the HuCard clicks in */
     tone('sine', 200, E + 200, 3.6, 0.03, 300);                                                         /* CD spinning */
     [[64, 0], [67, 1], [71, 2], [76, 3]].forEach(function (n) { bell(n[0] + 12, E + 1200 + n[1] * 220, 0.5, 0.06); });
@@ -153,7 +169,7 @@ window.LudAudio = (function () {
     jing.reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.5 * 1.4, 0.07); return ms + n[1] * 500; }, A + 300);
     [[48, 0], [53, 2000], [48, 4000], [55, 6000]].forEach(function (n) { tone('triangle', n[0], A + 300 + n[1], 1.9, 0.12, null, 0.05); });
     tone('sine', 220, A + 2000 + I, 4, 0.03, 330);                                /* CD spinning up */
-    for (var kc = 0; kc < 12; kc++) nz(A + 6000 + I + kc * 120, 0.03, 0.25, 'bandpass', 2500, null, 3);   /* DOS keyboard */
+    if (!intro) for (var kc = 0; kc < 12; kc++) nz(A + 6000 + I + kc * 120, 0.03, 0.25, 'bandpass', 2500, null, 3);   /* DOS keyboard (Bananas show only) */
   }
   /* ---- the Bananas launch show (CH 3), 40 s ---- */
   function bananas() {
@@ -187,7 +203,7 @@ window.LudAudio = (function () {
     });
   }
   return {
-    LENGTH: 86100,
+    LENGTH: 94600,
     sfx: sfx,
     playBananas: function (fromMs) { init(); if (ctx.state === 'suspended') ctx.resume(); this.stop(); out = bus(); P = Math.max(0, fromMs || 0); T0 = ctx.currentTime + 0.05; bananas(); },
     resume: function () { init(); if (ctx.state === 'suspended') ctx.resume(); },

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTOric read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTOric read me</p>
+  <h1>ZXNEXT-Oric v0.4</h1>
+  <div class="intro"><p>An Oric Atmos and Oric-1 (and the Pravetz 8D) for the ZX Spectrum Next (KS3, board Issue 5).</p></div>
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-Oric/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-Oric">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#overview" data-id="overview">Overview</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#opening-the-menu" data-id="opening-the-menu">Opening the menu</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#keys-and-buttons" data-id="keys-and-buttons">Keys and buttons</a></li><li><a href="#what-s-new-in-v0-4" data-id="what-s-new-in-v0-4">What&#x27;s new in v0.4</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="overview" data-title="Overview"><h2>Overview</h2><ul>
+<li><strong>Machines:</strong> Oric Atmos (BASIC 1.1), Oric-1 (BASIC 1.0) and Pravetz 8D, each with 64 KB of memory.</li>
+<li><strong>Tapes (<code>.tap</code>):</strong> loaded in a moment (fast or ultra fast), or in real time as from a cassette. <code>CLOAD""</code> is typed for you, and you can hear the tape if you like.</li>
+<li><strong>Disks (<code>.dsk</code>):</strong> the Microdisc drive, with drives A and B. Both kinds of Oric disk image load as they are, including 80-track double-sided disks, and disks can be written to.</li>
+<li><strong>Snapshots and save states:</strong> load <code>.sna</code> snapshots, and keep four save states for each game on the SD card.</li>
+<li><strong>Picture:</strong> HDMI at 720p or 480p (TV 4:3 shape or sharp square pixels, with scanlines if you like), VGA, or 15 kHz RGB for a TV.</li>
+<li><strong>Sound:</strong> mono or stereo, a low-pass filter for a softer sound, over HDMI and the Next's audio out.</li>
+<li><strong>Controls:</strong> the Next's keyboard or a PS/2 keyboard; Atari joysticks or Mega Drive pads, working as the IJK or PASE joystick interface, with any pad button able to press a key.</li>
+<li><strong>Menu:</strong> pick tapes, disks and snapshots from both SD cards, from folders of any size. Your settings and your last game are remembered.</li>
+</ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+<li>Copy the <code>machines</code> folder from this zip to the root of your Next's SD card, and make an <code>oric</code> folder there too.</li>
+<li>Put the Oric's BASIC ROMs in the <code>oric</code> folder, each a 16 KB file: <code>atmos.rom</code> (Oric Atmos, BASIC 1.1), <code>oric1.rom</code> (Oric-1, BASIC 1.0) and <code>pravetz8d.rom</code> (Pravetz 8D). They aren't included. You only need the ones for the models you use; the menu says which file is missing.</li>
+<li>Put your tapes, disks and snapshots anywhere on the card (an <code>oric</code> folder is a good place).</li>
+<li>Choose <strong>Oric</strong> from the Next's cores menu.</li>
+</ol>
+<p>SD cards can be FAT32 or exFAT. The menu's file list shows both cards, and any extra partitions on the first card, at the top of each card.</p>
+<p>Both kinds of Oric <code>.dsk</code> file work: the newer ones (EDSK, the same as the MiSTer Oric core uses) and the older ones made for Oric emulators (MFM_DISK). Formatting a disk from the Oric isn't supported, so to make a new disk, copy an existing <code>.dsk</code> file.</p>
+<p>Some disks don't hold the disk system (Sedoric) themselves, and starting from one shows <code>DOS is altered</code>. Start from a Sedoric disk in drive A and put the other disk in drive B, then use <code>DIR B</code> to see what is on it.</p></section><section class="pg" id="opening-the-menu" data-title="Opening the menu"><h2>Opening the menu</h2><p>F12 on a PS/2 keyboard, EXTEND + ENTER on the Next's keyboard, Start + Z on a Mega Drive pad, or the Drive button.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
+<li><strong>Tape:</strong> choose a <code>.tap</code> file. The Oric resets and loads it. Press left to take the tape out.</li>
+<li><strong>Disk A, Disk B:</strong> choose a <code>.dsk</code> image. A disk in drive A starts the Oric again so it boots from it. Press left to eject.</li>
+<li><strong>Snapshot:</strong> choose a <code>.sna</code> file to carry on from where it was saved.</li>
+<li><strong>Save state / Load state:</strong> left and right choose the slot (1 to 4), Enter saves or loads it. A tape, disk or snapshot must be loaded first. The save states are kept in <code>\oric\saves</code> on the SD card.</li>
+<li><strong>Reset the Oric</strong></li>
+<li><strong>Machine:</strong> the model (Oric Atmos, Oric-1, Pravetz 8D), how tapes load (fast, ultra fast or real time), tape autorun, the tape's sound, rewind the tape (the Oric-1 looks for a named program forwards only, so rewind first if it is earlier on the tape), the disk controller (automatic, off or on), and whether disks can be written to.</li>
+<li><strong>Controls:</strong> the joystick interface (IJK, PASE or none), Mega Drive pads on or off, which port is player 1, the Fire button (press Enter, then the pad button you want), and a key for each other pad button (press Enter, then the key; left clears it). Default buttons puts them back: B is Fire, C is Space, A is Return.</li>
+<li><strong>Picture:</strong> HDMI at 720p or 480p, the picture's shape at 720p (TV 4:3 or sharp, square pixels), scanlines, and the VGA connector (as the Next is set up, 31 kHz, or 15 kHz RGB).</li>
+<li><strong>Sound:</strong> mono or stereo (ABC or ACB, how the three sound channels are spread), a low-pass filter for a softer sound, and HDMI sound on or off.</li>
+<li><strong>At start:</strong> the last game (the core loads your last tape or snapshot, and your disks, when it starts) or BASIC.</li>
+</ul>
+<p>The core remembers your settings, tapes and disks for next time.</p></section><section class="pg" id="keys-and-buttons" data-title="Keys and buttons"><h2>Keys and buttons</h2><p><strong>Keys on the Next's keyboard:</strong>
+- CAPS SHIFT is SHIFT, SYMBOL SHIFT is CTRL, GRAPH is FUNCT, EDIT is ESC, BREAK is the Oric's break (NMI).
+- INV VIDEO is <code>-</code> and TRUE VIDEO is <code>=</code>.
+- EXTEND + V, B, N, M give <code>/</code>, <code>\</code>, <code>[</code> and <code>]</code>.</p>
+<p><strong>On a PS/2 keyboard:</strong> Alt is FUNCT, F10 is break (NMI), F11 resets the Oric. F1 to F4 save a state in slots 1 to 4 and F5 to F8 load it.</p>
+<p><strong>The Next's buttons:</strong> Drive opens the menu, NMI is the Oric's break, Reset resets the Oric (hold it for two seconds to go back to the Next).</p></section><section class="pg" id="what-s-new-in-v0-4" data-title="What&#x27;s new in v0.4"><h2>What&#x27;s new in v0.4</h2><ul>
+<li>The Oric's BASIC ROMs are no longer included. Supply your own: <code>atmos.rom</code>, <code>oric1.rom</code> and <code>pravetz8d.rom</code>, each a 16 KB file, in the <code>oric</code> folder on your SD card (see Installing).</li>
+<li>First public release of the Oric Atmos, Oric-1 and Pravetz 8D core for the ZX Spectrum Next KS3.</li>
+</ul></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<li>Ported to the ZX Spectrum Next by <strong>Tyke</strong> (Retro Port Lab)</li>
+<li>Oric core for MiSTer by rampa, ported to MiSTer by Sorgelig, with tape, snapshot and save state work by the Oric_MiSTer team (Ron Rodritty, Fernando Mosquera, Subcritical, ManuFerHi, Chema Enguita, SiliceBit, ZXMarce, Ramon Martinez, Slingshot)</li>
+<li>6502 CPU (T65) by Daniel Wallner and others</li>
+<li>FatFs by ChaN</li>
+<li>PicoRV32 by Claire Xenia Wolf</li>
+<li>HDMI transmitter from hdl-util/hdmi by Sameer Puri</li>
+<li>Cores-screen picture from a photo of a real Oric-1 supplied by Tyke</li>
+</ul>
+<p>Licence: GPL v3.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

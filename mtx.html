@@ -48,60 +48,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTMTX read me</p>
   <h1>NEXTMTX: Memotech MTX500/512 for the ZX Spectrum Next KS3</h1>
-  <div class="intro"><p>NEXTMTX turns a ZX Spectrum Next KS3 (board Issue 5) into a Memotech MTX512.
-It is a port of MiSTer's <a href="https://github.com/MiSTer-devel/Memotech_MiSTer">Memotech_MiSTer</a>
-core (based on Andy Key's REMEMOTECH), by Mike Cottrell. This is version 0.2.</p>
-<p><strong>New in 0.2:</strong> fussy SD cards (retries, a CRC check on what is read, and an
-automatic slower clock for a card that fails); <strong>Start + Z</strong> on a 6-button Mega Drive
-pad opens and closes the menu; "Mega Drive pads" is on by default, so wireless
-receivers such as the 8BitDo M30 2.4G work as plugged in; long file names scroll on
-the selected line; and the Next's cores screen shows the version after the core's name. The HDMI
-output also takes a new line length only when two lines in a row agree, so a mode change
-can no longer leave it without sound.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Machine</td>
-<td>Z80A at 4 MHz (or 5, 6.25, 8.33 MHz), Z80 CTC, TMS9929A video, SN76489A sound, 64K or 320K RAM</td>
-</tr>
-<tr>
-<td>ROMs</td>
-<td>OS, BASIC, ASSEM, ROM 2 (HiSoft Pascal and others), from the SD card (<strong>not included</strong>)</td>
-</tr>
-<tr>
-<td>Tapes</td>
-<td><code>.mtx</code> (instant load) and <code>.wav</code> (played in real time); SAVE to a 64 KB <code>.mtx</code> save tape</td>
-</tr>
-<tr>
-<td>Discs</td>
-<td>The SDX disc system (FDC 05, WD1793), two drives, <code>.mfl</code> / <code>.dsk</code> / <code>.mfloppy</code> images, read and write</td>
-</tr>
-<tr>
-<td>80 columns</td>
-<td>The 80 column board and <strong>CP/M 2.2</strong> from the SDX, as on MiSTer</td>
-</tr>
-<tr>
-<td>MFX</td>
-<td>Andy Key's <strong>MFX</strong> card (as MEMU has it): 80 column VGA screen with its own font and palette, an SD card for CP/M drives (an image file), 512K more RAM, the clock and the maths accelerator</td>
-</tr>
-<tr>
-<td>Video</td>
-<td>HDMI 640 x 480 at 60 Hz (or 50 Hz), with sound; the same picture on VGA; scanlines; normal or Marat palette</td>
-</tr>
-<tr>
-<td>Controls</td>
-<td>Next keyboard, PS/2 keyboard, two joysticks (Atari 2-button or Mega Drive pads)</td>
-</tr>
-</tbody>
-</table>
-<p>Not on the Next: the Communications board's serial port (DART), and the
-Speculator (switched off in MiSTer's public build too).</p></div>
+  
   <div class="links"><a class="btn alt" href="https://github.com/RetroPortLab">Retro Port Lab on GitHub</a></div>
  </div>
 </header>
@@ -153,8 +100,54 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#install" data-id="install">Install</a></li><li><a href="#the-mfx-card" data-id="the-mfx-card">The MFX card</a></li><li><a href="#keys" data-id="keys">Keys</a></li><li><a href="#menu" data-id="menu">Menu</a></li><li><a href="#building-windows" data-id="building-windows">Building (Windows)</a></li><li><a href="#for-developers" data-id="for-developers">For developers</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#install" data-id="install">Install</a></li><li><a href="#the-mfx-card" data-id="the-mfx-card">The MFX card</a></li><li><a href="#keys" data-id="keys">Keys</a></li><li><a href="#menu" data-id="menu">Menu</a></li><li><a href="#building-windows" data-id="building-windows">Building (Windows)</a></li><li><a href="#for-developers" data-id="for-developers">For developers</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTMTX turns a ZX Spectrum Next KS3 (board Issue 5) into a Memotech MTX512.
+It is a port of MiSTer's <a href="https://github.com/MiSTer-devel/Memotech_MiSTer">Memotech_MiSTer</a>
+core (based on Andy Key's REMEMOTECH), by Mike Cottrell. This is version 0.2.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine</td>
+<td>Z80A at 4 MHz (or 5, 6.25, 8.33 MHz), Z80 CTC, TMS9929A video, SN76489A sound, 64K or 320K RAM</td>
+</tr>
+<tr>
+<td>ROMs</td>
+<td>OS, BASIC, ASSEM, ROM 2 (HiSoft Pascal and others), from the SD card (<strong>not included</strong>)</td>
+</tr>
+<tr>
+<td>Tapes</td>
+<td><code>.mtx</code> (instant load) and <code>.wav</code> (played in real time); SAVE to a 64 KB <code>.mtx</code> save tape</td>
+</tr>
+<tr>
+<td>Discs</td>
+<td>The SDX disc system (FDC 05, WD1793), two drives, <code>.mfl</code> / <code>.dsk</code> / <code>.mfloppy</code> images, read and write</td>
+</tr>
+<tr>
+<td>80 columns</td>
+<td>The 80 column board and <strong>CP/M 2.2</strong> from the SDX, as on MiSTer</td>
+</tr>
+<tr>
+<td>MFX</td>
+<td>Andy Key's <strong>MFX</strong> card (as MEMU has it): 80 column VGA screen with its own font and palette, an SD card for CP/M drives (an image file), 512K more RAM, the clock and the maths accelerator</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>HDMI 640 x 480 at 60 Hz (or 50 Hz), with sound; the same picture on VGA; scanlines; normal or Marat palette</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Next keyboard, PS/2 keyboard, two joysticks (Atari 2-button or Mega Drive pads)</td>
+</tr>
+</tbody>
+</table>
+<p>Not on the Next: the Communications board's serial port (DART), and the
+Speculator (switched off in MiSTer's public build too).</p></section><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
 <li>Copy <code>sdcard/machines/memotech</code> (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code>) to <code>/machines/</code> on the Next's SD card. <code>build_all.bat</code> does this for you when it finds the card.</li>
 <li>Make a folder <code>/mtx</code> on the card and put your own Memotech ROMs in it, as on MiSTer (<code>games/MTX512</code>):</li>
 </ol>

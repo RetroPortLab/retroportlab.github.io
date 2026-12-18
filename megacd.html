@@ -48,22 +48,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTMegaCD read me</p>
   <h1>NEXTMegaCD: Mega Drive + Mega CD for the ZX Spectrum Next KS3</h1>
-  <div class="intro"><p>NEXTMegaCD turns a ZX Spectrum Next KS3 (board Issue 5) into a Mega Drive with
-a Mega CD attached. It runs as a core of its own, started from the Next's
-"Select Core" screen, with its own on-screen menu for choosing discs and
-settings. It is a port of MiSTer's MegaCD core (by srg320, on the Genesis
-core by Gregory Estrade and Sorgelig) to the Next, by Tyke (Retro Port
-Lab).</p>
-<p><img alt="NEXTMegaCD" src="https://raw.githubusercontent.com/RetroPortLab/ZXNEXT-MegaCD/main/assets/core_megacd.png" /></p>
-<blockquote>
-<p><strong>0.68:</strong> each game keeps its own saves, as on MiSTer (0.66), and the
-buttons can be remapped to any key or pad button from the menu (Controls &gt;
-Remap buttons). Played on a real KS3 since 0.65: Mega CD games from
-<code>.cue</code> / <code>.bin</code> or <code>.chd</code> (decoded on the Next's Pi accelerator, with
-smooth CD audio and FMV), and Mega Drive cartridges with their save RAM.
-Coming from a test build? Delete <code>\megacd\nextmegacd.cfg</code> first: see
-<a href="#installing">Installing</a>.</p>
-</blockquote></div>
+  
   <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-MegaCD/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-MegaCD">Source on GitHub</a></div>
  </div>
 </header>
@@ -115,8 +100,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#what-it-does" data-id="what-it-does">What it does</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#chd-discs" data-id="chd-discs">CHD discs</a></li><li><a href="#fitting-the-fpga" data-id="fitting-the-fpga">Fitting the FPGA</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="what-it-does" data-title="What it does"><h2>What it does</h2><ul>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#chd-discs" data-id="chd-discs">CHD discs</a></li><li><a href="#fitting-the-fpga" data-id="fitting-the-fpga">Fitting the FPGA</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTMegaCD turns a ZX Spectrum Next KS3 (board Issue 5) into a Mega Drive with
+a Mega CD attached. It runs as a core of its own, started from the Next's
+"Select Core" screen, with its own on-screen menu for choosing discs and
+settings. It is a port of MiSTer's MegaCD core (by srg320, on the Genesis
+core by Gregory Estrade and Sorgelig) to the Next, by Tyke (Retro Port
+Lab).</p>
+<p><img alt="NEXTMegaCD" src="https://raw.githubusercontent.com/RetroPortLab/ZXNEXT-MegaCD/main/assets/core_megacd.png" /></p>
+<ul>
 <li>The Mega Drive: 68000, Z80, VDP, YM2612 and PSG, from MiSTer's core.</li>
 <li>The Mega CD: the sub 68000, the gate array with its graphics engine
   (rotation and scaling), the CD controller, the RF5C164 PCM sound, and CD

@@ -48,7 +48,60 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTPCEngine read me</p>
   <h1>PCENext: PC Engine / TurboGrafx-16 for the ZX Spectrum Next KS3</h1>
-  <div class="intro"><p>PCENext turns a ZX Spectrum Next KS3 (board Issue 5) into a PC Engine. It is
+  
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-PCEngine">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#install" data-id="install">Install</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#menu" data-id="menu">Menu</a></li><li><a href="#building-windows" data-id="building-windows">Building (Windows)</a></li><li><a href="#for-developers" data-id="for-developers">For developers</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>PCENext turns a ZX Spectrum Next KS3 (board Issue 5) into a PC Engine. It is
 a port of MiSTer's TurboGrafx16 core (Gregory Estrade's FPGAPCE, rewritten by
 srg320), by Mike Cottrell. This is version 0.3: <strong>HuCards, CD-ROM² and SuperGrafx</strong>.</p>
 <p>There are two cores, because one FPGA can't hold the CD unit and the
@@ -105,60 +158,7 @@ SuperGrafx's second video chip at once:</p>
 </tbody>
 </table>
 <p>Not yet: <code>.chd</code> CD images (convert them with
-<code>chdman extractcd -i game.chd -o game.cue</code>).</p></div>
-  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-PCEngine">Source on GitHub</a></div>
- </div>
-</header>
-<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-<style>
-.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.toc{position:sticky;top:20px;font-size:15px}
-.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
-.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
-.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
-.toc a:hover{background:var(--card)}
-.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
-.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
-.pg.on{display:block}
-.pg .lead{font-size:18px}
-.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
-.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
-.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
-.pg .jokes li{margin:8px 0}
-.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
-.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
-.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
-.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
-.pg .bnote ul{margin:0 0 12px;padding-left:20px}
-.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
-.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
-.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
-.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
-.pg h3{font-size:22px;margin:28px 0 10px}
-.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
-.pg li{margin:4px 0}
-.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
-.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
-.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
-.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.pg th{background:var(--code);font-weight:600}
-.pg img{max-width:100%;height:auto}
-.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
-.pager a small{color:var(--mute);font-size:13px}
-.pager a.next{margin-left:auto;text-align:right}
-.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
-@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
-</style>
-<main class="doc">
- <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#install" data-id="install">Install</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#menu" data-id="menu">Menu</a></li><li><a href="#building-windows" data-id="building-windows">Building (Windows)</a></li><li><a href="#for-developers" data-id="for-developers">For developers</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
+<code>chdman extractcd -i game.chd -o game.cue</code>).</p></section><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
 <li>Copy the <code>machines/pcengine</code> and <code>machines/supergrafx</code> folders (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code> in each) to <code>/machines/</code> on the Next's SD card. The picture is the original white PC Engine; for a PC Engine Duo instead, rename <code>core_duo.nxi</code> to <code>core.nxi</code>.</li>
 <li>Put your HuCard images in <code>/pce/</code> (subfolders are fine).</li>
 <li>For CD games: put a System Card in <code>/pce/</code> as <code>syscard3.pce</code> or <code>cd_bios.rom</code>

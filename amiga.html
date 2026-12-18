@@ -102,8 +102,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#download" data-id="download">Download</a></li><li><a href="#quick-start" data-id="quick-start">Quick start</a></li><li><a href="#help-me" data-id="help-me">Help me</a></li><li><a href="#what-s-new" data-id="what-s-new">What&#x27;s new</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#building-the-cores-windows" data-id="building-the-cores-windows">Building the cores (Windows)</a></li><li><a href="#installing-on-the-next" data-id="installing-on-the-next">Installing on the Next</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#floppies-hard-disks-and-kickstarts" data-id="floppies-hard-disks-and-kickstarts">Floppies, hard disks and Kickstarts</a></li><li><a href="#cd32-aga-core" data-id="cd32-aga-core">CD32 (AGA core)</a></li><li><a href="#video-options" data-id="video-options">Video options</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#limits-and-coming-soon" data-id="limits-and-coming-soon">Limits and coming soon</a></li><li><a href="#thank-you" data-id="thank-you">Thank you</a></li></ol><p class="grp">For developers</p><ol><li><a href="#core-pictures-core-nxi" data-id="core-pictures-core-nxi">Core pictures (core.nxi)</a></li><li><a href="#simulation-linux" data-id="simulation-linux">Simulation (Linux)</a></li><li><a href="#pi-memory" data-id="pi-memory">Pi memory</a></li><li><a href="#how-it-is-put-together" data-id="how-it-is-put-together">How it is put together</a></li><li><a href="#licences" data-id="licences">Licences</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="download" data-title="Download"><svg class="banana" viewBox="0 0 13 8" shape-rendering="crispEdges" role="img" aria-label="A pixel banana"><path fill="#f6c415" d="M10 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#c9950c" d="M11 3h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#5a3d0a" d="M11 0h1v1h-1zM12 0h1v1h-1zM11 1h1v1h-1zM0 5h1v1h-1z"/></svg><div class="bnote"><p class="bkick">Out now · 0.12.80</p><h3>The Bananas build</h3><p>Three new machines for the AGA core, picked from <b>Machine</b> in the menu:</p><ul><li><b>Bananas</b>: around <b>6&times; the speed of a stock A1200</b>. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and a <b>64 MB Zorro III</b> memory board at $40000000 on the Next&rsquo;s Pi: about 65 MB of fast RAM in all, everything at its fastest. Made for AmigaVision and big WHDLoad collections on a Next with the Pi fitted.</li><li><b>Banana Split</b>: the same machine at normal speed, with a <b>4 MB Zorro II</b> Pi memory board at $600000, for games that misbehave or run too fast on Bananas.</li><li><b>Baby Bananas</b>: Bananas with 1 MB slow RAM and no Pi memory, for a Next without a Pi.</li></ul><h3 class="also">Also new since 0.12.15</h3><ul><li><b>Pi memory:</b> the Next&rsquo;s Pi Zero becomes fast RAM for the AGA core, as a 4 MB Zorro II or 64 MB Zorro III board, set up by itself with AlpineNext or NextPi.</li><li><b>Faster 68020 turbo:</b> a 4096-word cache that reads ahead, with quicker fast RAM and Kickstart reads.</li><li><b>HDMI:</b> NTSC (60 Hz) screens, steady interlaced screens such as AmigaVision&rsquo;s menu, DblPAL and Multiscan modes, a choice of HDMI timings for fussy screens and <b>Force PAL</b>.</li><li><b>Sound:</b> cleaner 48 kHz HDMI audio, the Amiga&rsquo;s LED filter, a quieter audio jack, a stereo mix for headphones, and optional floppy drive sounds.</li><li><b>Disks and cards:</b> exFAT cards, every partition on a card, hard disk images over 4 GB, and folders of any size.</li><li><b>Controls:</b> remap pad buttons by pressing them, put Amiga keys on pad buttons, and Extend + a letter on the Next keyboard.</li></ul><p><a href="#help-me">Which machine to choose, and setting up AmigaVision</a> &middot; <a href="#what-s-new">Full list of changes</a></p><p class="tybtn"><a href="#thank-you"><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><span>Thank you to my testers</span><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg></a></p></div><h2>Download</h2><p>Get the newest <strong><code>NEXTAmiga</code></strong> zip from the <a href="https://github.com/RetroPortLab/ZXNEXT-Amiga/releases">Releases page</a>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#download" data-id="download">Download</a></li><li><a href="#quick-start" data-id="quick-start">Quick start</a></li><li><a href="#help-me" data-id="help-me">Help me</a></li><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#building-the-cores-windows" data-id="building-the-cores-windows">Building the cores (Windows)</a></li><li><a href="#installing-on-the-next" data-id="installing-on-the-next">Installing on the Next</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#floppies-hard-disks-and-kickstarts" data-id="floppies-hard-disks-and-kickstarts">Floppies, hard disks and Kickstarts</a></li><li><a href="#cd32-aga-core" data-id="cd32-aga-core">CD32 (AGA core)</a></li><li><a href="#video-options" data-id="video-options">Video options</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#limits-and-coming-soon" data-id="limits-and-coming-soon">Limits and coming soon</a></li><li><a href="#thank-you" data-id="thank-you">Thank you</a></li></ol><p class="grp">For developers</p><ol><li><a href="#core-pictures-core-nxi" data-id="core-pictures-core-nxi">Core pictures (core.nxi)</a></li><li><a href="#simulation-linux" data-id="simulation-linux">Simulation (Linux)</a></li><li><a href="#pi-memory" data-id="pi-memory">Pi memory</a></li><li><a href="#how-it-is-put-together" data-id="how-it-is-put-together">How it is put together</a></li><li><a href="#licences" data-id="licences">Licences</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="download" data-title="Download"><svg class="banana" viewBox="0 0 13 8" shape-rendering="crispEdges" role="img" aria-label="A pixel banana"><path fill="#f6c415" d="M10 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#c9950c" d="M11 3h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#5a3d0a" d="M11 0h1v1h-1zM12 0h1v1h-1zM11 1h1v1h-1zM0 5h1v1h-1z"/></svg><div class="bnote"><p class="bkick">Out now · 0.12.80</p><h3>The Bananas build</h3><p>Three new machines for the AGA core, picked from <b>Machine</b> in the menu:</p><ul><li><b>Bananas</b>: around <b>6&times; the speed of a stock A1200</b>. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and a <b>64 MB Zorro III</b> memory board at $40000000 on the Next&rsquo;s Pi: about 65 MB of fast RAM in all, everything at its fastest. Made for AmigaVision and big WHDLoad collections on a Next with the Pi fitted.</li><li><b>Banana Split</b>: the same machine at normal speed, with a <b>4 MB Zorro II</b> Pi memory board at $600000, for games that misbehave or run too fast on Bananas.</li><li><b>Baby Bananas</b>: Bananas with 1 MB slow RAM and no Pi memory, for a Next without a Pi.</li></ul><h3 class="also">Also new since 0.12.15</h3><ul><li><b>Pi memory:</b> the Next&rsquo;s Pi Zero becomes fast RAM for the AGA core, as a 4 MB Zorro II or 64 MB Zorro III board, set up by itself with AlpineNext or NextPi.</li><li><b>Faster 68020 turbo:</b> a 4096-word cache that reads ahead, with quicker fast RAM and Kickstart reads.</li><li><b>HDMI:</b> NTSC (60 Hz) screens, steady interlaced screens such as AmigaVision&rsquo;s menu, DblPAL and Multiscan modes, a choice of HDMI timings for fussy screens and <b>Force PAL</b>.</li><li><b>Sound:</b> cleaner 48 kHz HDMI audio, the Amiga&rsquo;s LED filter, a quieter audio jack, a stereo mix for headphones, and optional floppy drive sounds.</li><li><b>Disks and cards:</b> exFAT cards, every partition on a card, hard disk images over 4 GB, and folders of any size.</li><li><b>Controls:</b> remap pad buttons by pressing them, put Amiga keys on pad buttons, and Extend + a letter on the Next keyboard.</li></ul><p><a href="#help-me">Which machine to choose, and setting up AmigaVision</a> &middot; <a href="#about">All the features</a></p><p class="tybtn"><a href="#thank-you"><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><span>Thank you to my testers</span><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg></a></p></div><h2>Download</h2><p>Get the newest <strong><code>NEXTAmiga</code></strong> zip from the <a href="https://github.com/RetroPortLab/ZXNEXT-Amiga/releases">Releases page</a>
 (the source here is 0.12.80; a release zip may be a version or two behind it).
 It holds two ready-built core folders, <code>Amiga</code> and <code>Amiga AGA</code>. Copy both into
 <code>/machines/</code> on the Next's SD card, add your Kickstarts and disks to <code>/amiga/</code>
@@ -327,341 +327,61 @@ for the AGA core. Add or change these lines, one per line:</p>
 starts: Kickstart's Early Startup screen appears, a plain screen from which you can boot
 without the startup-sequence.</p>
 <p>For anything else (no sound, a floppy that won't boot, joysticks, CD32), see
-<a href="#troubleshooting">Troubleshooting</a>.</p></section><section class="pg" id="what-s-new" data-title="What&#x27;s new"><h2>What&#x27;s new</h2><p><strong>New in 0.12.80:</strong> A tidier start: the start-up screen now shows a banana while the Pi memory
-loads, in place of the test read-outs, and the core starts sooner. The HDMI read-out has gone
-from the Video page. The 68020's <strong>Cache test</strong> setting is now remembered, and a new card starts
-with it at <em>no chip RAM</em>.</p>
-<p><strong>New in 0.12.79:</strong> <strong>Force PAL</strong> on the System page. When it is on, the Amiga always runs PAL
-frames, even when a program asks for NTSC, so HDMI stays at 720 x 576, 50 Hz and never changes mode.
-NTSC software then runs about a sixth slower, as it did on a PAL Amiga. It is off unless you turn it on.</p>
-<p><strong>New in 0.12.78:</strong> A fourth <strong>HDMI timing</strong> choice, <strong>exact</strong> (experimental). It sends every
-frame and every line at exactly the standard length, by keeping the HDMI clock in step with the
-Amiga. It is for screens that reject the other three. It covers normal and interlaced screens, PAL
-and NTSC (NTSC needs <strong>NTSC clock</strong> set to NTSC); anything else is sent as <em>progressive</em> sends it.
-The picture blinks when a program turns interlace on or off.</p>
-<p><strong>New in 0.12.77:</strong> A guide for showing AmigaVision on a screen that stays blank (now in
-"Help me"). The menu computer now does its
-divisions in software, which frees room in the AGA core; nothing changes in use.</p>
-<p><strong>New in 0.12.76:</strong> The Pi memory now starts the careful way. The core talks to the Pi and listens to
-its answers: it waits for a Pi that is still starting up, logs in if it has to, checks the memory
-program arrived whole, and says which step failed if one does (hold any key to carry on without it).
-It only does this when a Pi is fitted and the machine uses its memory (Bananas, Banana Split, or
-Extra RAM set to 1M fast); otherwise the Pi is left alone. Choosing such a machine in the menu starts
-the Pi memory when you apply it.</p>
-<p><strong>New in 0.12.75:</strong> Four tuned machines on the AGA core's Machine line: <strong>Bananas</strong> (everything at its
-fastest, with the Pi memory: the one for AmigaVision), <strong>Banana Split</strong> (the same machine at normal
-speed, for games Bananas upsets), <strong>Baby Bananas</strong> (Bananas for a Next with no Pi) and <strong>Yankee</strong>
-(an American A1200 at 60 Hz). A new install now starts with no HDMI gap and classic HDMI timing,
-the settings that showed a picture on every screen tried.</p>
-<p><strong>New in 0.12.74:</strong> After the core starts or changes screen mode, the HDMI picture now comes back in a
-third of a second (it was two and a half), with the sound silent a little longer. Screens that gave
-up during the long gap and showed "no signal" now get a picture. <code>hdmimute=0</code> in the settings file
-still removes the gap completely.</p>
-<p><strong>New in 0.12.72:</strong> Two settings for screens that show no HDMI picture at all, set by editing the
-settings file on the SD card: <code>hdmimute=0</code> and <code>hdmiinfo=1</code>. Try one at a time.</p>
-<p><strong>New in 0.12.71:</strong> NTSC screens over HDMI, interlaced ones especially, now keep almost exactly to the
-standard timing, so fussier monitors and TVs show them.</p>
-<p><strong>New in 0.12.70:</strong> The core waits a little longer before switching between its PAL and NTSC clocks,
-so a screen that briefly flicks between the two no longer blanks HDMI. The Video page also shows
-more about the HDMI picture (its size and how often HDMI has restarted).</p>
-<p><strong>New in 0.12.68:</strong> NTSC screens over HDMI now keep much closer to the standard 480p timing,
-so monitors that showed nothing for AmigaVision's menu (and other NTSC screens) show them.
-Interlaced NTSC screens are now recognised too, for <strong>HDMI timing</strong> <em>interlaced</em> (480i).</p>
-<p><strong>New in 0.12.67:</strong> the Video page shows what the HDMI output is doing (<strong>HDMI seen</strong>): the
-mode it sends now, the Amiga's line length and frame lengths, and how often the mode has
-changed (Enter on the line starts counting again). If a screen stays blank, open the menu on
-the VGA output and send a photo of the Video page.</p>
-<p><strong>New in 0.12.66:</strong> HDMI goes quiet for about two and a half seconds whenever the picture
-changes mode (PAL to NTSC, normal to interlaced, and so on), so every screen locks on to the
-new mode afresh. Some monitors stayed blank after AmigaVision switched to its NTSC menu.</p>
-<p><strong>New in 0.12.65:</strong> a picture on every screen. <strong>HDMI timing</strong> on the Video page now has
-three settings:
-- <strong>progressive</strong> (the default): everything as 576p or 480p, which every TV and monitor
-  shows. Interlaced screens such as AmigaVision's menu are shown steady, the second field
-  placed between the lines of the first.
-- <strong>interlaced</strong>: interlaced screens as 576i or 480i, the sharpest on a TV; many PC
-  monitors show no picture with it.
-- <strong>classic</strong>: the timing of 0.12.61 and before.</p>
-<p><strong>New in 0.12.64:</strong> steadier Pi memory with AlpineNext (AGA core). The Pi program now runs
-ahead of everything else on the Pi, so AlpineNext's own services no longer hold it up, and it
-keeps its pins set as they should be. AlpineNext's tape player is stopped while the Amiga uses
-the Pi; switch the Next off and on to have it back.</p>
-<p><strong>New in 0.12.63:</strong> interlaced screens (AmigaVision's menu, Workbench in interlace) are now
-sent as real interlaced HDMI, 576i or 480i. The TV or monitor puts the two fields
-together, so the picture is sharp and steady instead of soft and flickering, and TVs that
-check the timing accept it. Other screens stay 576p or 480p. If a screen will not show
-576i or 480i, set <strong>HDMI timing</strong> on the Video page to <em>classic</em>.</p>
-<p><strong>New in 0.12.62:</strong> HDMI now keeps to the exact standard 576p and 480p timing (625 and 525
-lines in every frame), including for interlaced screens such as AmigaVision's NTSC menu.
-TVs that check the timing strictly and showed no picture should now show it. If a screen
-that worked before does not, set <strong>HDMI timing</strong> on the Video page to <em>classic</em>.</p>
-<p><strong>New in 0.12.61:</strong> back to 0.12.56, as it was. The HDMI changes made after it are taken out.</p>
-<p><strong>New in 0.12.56:</strong> NTSC screens over HDMI work on more TVs and monitors. When the Amiga
-shows an NTSC screen (NTSC games, AmigaVision's menu), it now runs from a true NTSC clock, as a
-real NTSC Amiga does, so the 720x480 picture is at the standard rate. Before, some screens
-stayed black (the sound still played on the audio jack). NTSC games also run at their proper
-60 Hz speed. If a screen worked before and not now, set <strong>NTSC clock</strong> to <em>PAL</em> on the
-Drives and system page to go back to the old behaviour.</p>
-<p><strong>New in 0.12.55:</strong> fixed a solid block (a sprite) showing in some games, such as
-Turrican II, on the AGA core with 68020 turbo and fast chip RAM. The 68020's cache now
-keeps only the program from chip RAM, not its data, as on a real A1200.</p>
-<p><strong>New in 0.12.54:</strong> the cores screen shows photos of a real Amiga 500 and Amiga 1200 instead of drawings.</p>
-<p><strong>New in 0.12.53:</strong>
-- <strong>Drive sounds</strong> (Drives and system page, both cores): the click of a floppy drive's
-  head as it steps, quiet or loud, through HDMI and the audio jack. Off by default.
-- <strong>Folders of any size</strong> in the file lists. A folder with thousands of disks now lists
-  them all, sorted, folders first; typing a letter jumps to the first folder, or else the
-  first file, starting with it.
-- <strong>Button remap by pressing the button.</strong> The Controls and audio page lists the Amiga
-  joystick's functions (fire 1, fire 2, the four directions and the CD32 pad's buttons)
-  with the pad buttons that do them. Choose one, press Enter, then press the pad button
-  that should do it: for example fire 1 on A, or Up (jump) on C. Four <strong>Key</strong> lines put
-  an Amiga key on a pad button the same way, and <strong>Default buttons</strong> puts everything back.</p>
-<p><strong>New in 0.12.52:</strong> a <strong>Cache test</strong> line on the Drives and system page (AGA core), for
-tracking down a game that shows a stray block on screen with 68020 turbo and fast chip
-RAM. It turns off one part of the 68020's cache at a time, from the next reset, and goes
-back to <em>normal</em> when the Next is switched off. Leave it on <em>normal</em> otherwise.
-The cores screen entry credits the port to Tyke again.</p>
-<p><strong>New in 0.12.51:</strong> the core is renamed <strong>NEXTAmiga</strong>.</p>
-<p><strong>New in 0.12.50:</strong> every partition on a card. A card's second, third and fourth
-partitions now show in the file lists beside its first, so an exFAT partition for large
-hard disk files can sit next to the FAT32 one the Next boots from, on the same card.</p>
-<p><strong>New in 0.12.49:</strong> <strong>CD speed</strong> on the Drives and system page (AGA core, for a CD32):
-normal, 2x, 4x or maximum, changed at once and kept in the config file (<code>cdspeed</code>).
-Normal is the CD32's own drive. Faster settings shorten loading; a title that plays video
-or music from the disc in step with the drive may skip with them.</p>
-<p>Also in 0.12.49: the Pi memory board is only offered to the Amiga beside the 1 MB fast
-RAM (<em>Extra RAM: 1M fast</em>). With <em>none</em> or slow RAM, or on a stock machine preset, it was
-the Amiga's first fast RAM, and every program ran from it at the speed of the Pi link.</p>
-<p><strong>New in 0.12.48:</strong> a cache four times the size for the 68020 (AGA core): 4096 words in
-place of 1024, so far more of a real program stays in it. The words are in the block RAM
-that the CD32's sector buffer uses, which the cache has whenever the machine is not a
-CD32; a CD32 runs without the cache. The second look-ahead of 0.12.45 has gone (it did
-next to nothing); the first, and the eight recent words, are as they were.</p>
-<p><strong>New in 0.12.47:</strong> the cores screen entry (<code>core.cfg</code>) credits the port as the startup screen does.</p>
-<p><strong>New in 0.12.46:</strong> eight "recent words" in front of the 68020's cache (AGA core, 68020
-turbo). The look-ahead answers the next word of a program in one clock, but not the top
-of a loop, a variable or the stack. The last eight words that had to wait are now kept
-in registers with their addresses, and a read of any of them is answered in one clock.</p>
-<p><strong>New in 0.12.45:</strong> more for the 68020's cache (AGA core, 68020 turbo).
-- <strong>Chip RAM is cached too</strong>, so programs that run from chip RAM gain as those in fast RAM
-  did. Whatever the blitter or the disk writes there is dropped from the cache as it is
-  written. Not on a CD32. <em>68020 chip RAM: at bus speed</em> (Drives and system) turns it off
-  along with the fast path.
-- <strong>A second look-ahead</strong>: besides the next word of the program, the cache has the word
-  after the last data read ready, for a one-clock answer.</p>
-<p><strong>New in 0.12.44:</strong> a <strong>Drives and system</strong> page in the menu, for settings the core had
-but the menu did not:
-- <strong>Floppy speed</strong> normal or turbo (turbo loads faster; some disks will not load with it).
-- <strong>Floppy drives</strong>: DF0 only, or DF0 and DF1.
-- <strong>TV standard</strong>: PAL or NTSC.
-- <strong>Controllers</strong>: joysticks or CD32 pads, for games on other machines that read the pad's
-  extra buttons (a CD32 always has pads).
-- <strong>68020 chip RAM</strong> and <strong>68020 Kickstart</strong> (AGA core): fast, or at bus speed for software
-  that depends on the timing.</p>
-<p>Floppy speed and controllers change at once; the others are used from the next reset. All
-are kept in the config file. The page takes the place of the main menu's <em>Exit menu</em> line:
-Esc or the menu button closes the menu.</p>
-<p><strong>New in 0.12.43:</strong> a faster 68020 turbo (AGA core). The cache now looks ahead: while
-the CPU finishes one access it reads the word the next access will most likely want (the
-next word of the program, or the second half of a long word), and answers that access
-in one clock instead of two.</p>
-<p><strong>New in 0.12.42:</strong> the 64 MB Pi board's ROM is now run by Kickstart. In 0.12.40 and
-0.12.41 <code>+64M Pi</code> gave no Pi memory at all: the ROM had no boot entry, and Kickstart
-does not load a board's ROM without one.</p>
-<p><strong>New in 0.12.41:</strong> the startup check screen now shows the version, and on the AGA core
-whether the Pi memory is ready (<code>ready, 4 MB</code> or <code>64 MB</code>, <code>did not start</code>, <code>no Pi found</code>).
-The Pi program is started while that screen is up, so starting takes no longer.</p>
-<p><strong>New in 0.12.40:</strong> the 64 MB Pi board no longer slows programs down (AGA core, <code>+64M Pi</code>).
-Kickstart puts a Zorro III memory board in front of the 1 MB fast RAM, so programs loaded
-into the slow Pi memory. The board now has a small ROM of its own, which Kickstart runs
-when it configures the board: it adds the memory at priority -5, after the fast RAM and
-before chip RAM. Programs run from the 1 MB fast RAM as with <code>+4M Pi</code>, and the 64 MB
-takes what does not fit. The first 64 KB of the board hold the ROM, so the Amiga sees
-1 MB + 63.9 MB of fast RAM.</p>
-<p><strong>New in 0.12.39:</strong> a little more speed for the 68020's cache and the Pi link (AGA core).
-- The cache keeps a word through a write of one of its bytes (it dropped the word before,
-  so the next read went back to the memory). This helps the 1 MB fast RAM as well as the
-  Pi memory.
-- The Pi link no longer waits for the pins to settle before a step in which no pin
-  changes (the next word of the stream it last read from).
-- The link's two waits can be set in the config file, to find what a given Next and Pi
-  can do: <code>pi_setup</code> (clocks of 35 ns the pins settle before each step) and <code>pi_latch</code>
-  (clocks from the Pi's answer to taking its data). Both are 9 as before; smaller is
-  faster, too small gives wrong data. See <a href="#pi-memory">Pi memory</a>.</p>
-<p><strong>New in 0.12.38:</strong> a cleaner audio jack. The jack's DAC now sends its seven levels as
-pulse widths, with exactly one rising and one falling edge every sixteen clocks whatever
-the sound, and with dither. The stream of single bits it replaces had a number of edges
-that followed the sound, which a real output pin turns into faint tones in quiet
-passages. The level at the jack is unchanged. HDMI sound is not affected (it never went
-through this DAC).</p>
-<p><strong>New in 0.12.37:</strong> a choice of Pi board, and Pi writes that do not hold the CPU up (AGA core).
-- The menu's <strong>Extra RAM</strong> line now offers each setting twice when the Pi program has
-  64 MB and the CPU is a 68020: <code>+4M Pi</code> and <code>+64M Pi</code>. Kickstart uses the 64 MB board
-  (Zorro III) <em>before</em> the 1 MB fast RAM, so with it programs load into the slow Pi memory;
-  it uses the 4 MB board (Zorro II) <em>after</em> the 1 MB, so programs run from the fast RAM
-  and the Pi memory takes what does not fit. <code>+4M Pi</code> is the default: choose <code>+64M Pi</code>
-  for what needs the room. The setting is kept (<code>pi64m</code> in the config file).
-- A write to Pi memory goes into a queue of sixteen and the CPU carries on; the Pi link
-  works through the queue behind it. Reads see every write before them.</p>
-<p><strong>New in 0.12.36:</strong> 64 MB of Pi memory (AGA core, 68020 or 68020 turbo). The Pi board is
-now a 64 MB Zorro III board, which Kickstart puts at $40000000, with the 1 MB fast RAM
-still in front of it: 2 MB chip + 65 MB fast. The menu's Extra RAM line says <code>+64M Pi</code>.
-As 68000 or 68010, which cannot reach it, the board is the 4 MB one as before. The Pi
-needs 64 MB free (a Pi Zero has 512 MB). The memory is as slow as before per word; the
-cache and the read streams are what make it usable.</p>
-<p><strong>New in 0.12.35:</strong> more memory slots for the CPU. In a 7 MHz cycle that the chipset does
-not use, the memory controller now takes a CPU access at three more points, not only at
-the one fixed slot, so an access that arrives off the beat waits less (about 6 % more in
-the core's test loop).</p>
-<p><strong>New in 0.12.34:</strong> a cache for the 68020 (AGA core, <strong>68020 turbo</strong>). The last 1024 words
-read from Kickstart, the 1 MB fast RAM and the Pi memory are kept in the FPGA, and a read
-of one of them is answered in 70 ns in place of the memory's 141 ns, or the Pi's
-microseconds. Loops run from the cache; programs in Pi memory gain most. Chip RAM is not
-cached (the blitter and the disk write there). Plain <strong>68020</strong> runs as before.</p>
-<p><strong>New in 0.12.33:</strong> the menu's hard disk line no longer counts as errors the commands a
-hard disk does not have (such as <code>A1</code>, the system's probe for a CD-ROM drive at every
-start): the red <code>IDE ... err A1</code> bar was a false alarm. Real read and write errors still show.</p>
-<p><strong>New in 0.12.32:</strong> faster, sturdier Pi memory (AGA core).</p>
+<a href="#troubleshooting">Troubleshooting</a>.</p></section><section class="pg" id="about" data-title="About"><h2>About</h2>
+<p>NEXTAmiga turns a ZX Spectrum Next KS3 (board Issue 5) into a Commodore Amiga. It comes as two cores, started from the Next's cores screen, each with its own on-screen menu.</p>
+<p><strong>Two cores</strong></p>
 <ul>
-<li><strong>Read streams:</strong> the Pi keeps sending the words that follow the one just read, for the
-  program's code and for its data separately, and the core holds the next word of each
-  ready. A program running from Pi memory finds most of its next instruction words, and
-  the second half of every long word, already there.</li>
-<li><strong>A pause on the Pi no longer loses the memory:</strong> the core waits up to 2.4 seconds for
-  the Pi (it was 0.3) before it gives the board up, and the Pi program locks itself into
-  memory.</li>
-<li><strong>A Pi card of its own</strong> needs the new <code>pi/sdcard/piram.img</code>. The old one still works
-  with this core, and the new one with older cores, without the streams.</li>
+<li><strong>A500 core:</strong> a cycle-exact 68000 with the OCS and ECS chipsets, as an A500, A500+ or A600. Best for older games and demos that need exact timing.</li>
+<li><strong>AGA core:</strong> a 68020 (it also runs as a 68000 or 68010) with OCS, ECS, AGA and CD32, as an A500, A600, A1200 or CD32. Best for A1200 games, WHDLoad and CD32 discs.</li>
 </ul>
-<p><strong>New in 0.12.31:</strong> sound.</p>
+<p><strong>Ready-made machines</strong></p>
 <ul>
-<li><strong>HDMI:</strong> the 48 kHz samples come from a real resampling filter (224 taps): flat to
-  20 kHz and 74 dB down from 28 kHz, so nothing above the audio band folds back into it.
-  CD32 CD audio goes through it too.</li>
-<li><strong>LED filter:</strong> the Amiga's own 12 dB/octave Butterworth filter at 3.3 kHz.</li>
-<li><strong>Audio jack:</strong> a second-order sigma-delta output, with much less noise under quiet
-  passages. It is about 4 dB quieter than before, the headroom this kind of output needs.</li>
-<li><strong>Stereo mix</strong> (Controls and audio page): off, 25%, 50% or mono, for headphones.</li>
+<li>Pick a stock Amiga in one go from Machine in the menu, or set Kickstart, chipset, chip RAM, extra RAM and CPU by hand.</li>
+<li><strong>Bananas</strong> (AGA core): around 6&times; the speed of a stock A1200. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and 64 MB of Pi memory, everything at its fastest. Made for AmigaVision and big WHDLoad collections.</li>
+<li><strong>Banana Split:</strong> the same machine at normal speed, with 4 MB of Pi memory, for games Bananas upsets.</li>
+<li><strong>Baby Bananas:</strong> Bananas for a Next without a Pi.</li>
+<li><strong>Yankee:</strong> an American A1200 at 60 Hz.</li>
 </ul>
-<p><strong>New in 0.12.30:</strong> a faster 68020 (AGA core). An access to fast RAM, to Kickstart, or to
-chip RAM in turbo now takes one 7 MHz cycle (141 ns) where it took two: the request
-reaches the memory controller in the clock it is made, in time for that cycle's CPU slot,
-and the answer comes straight back. The core's own test loop runs about a third faster.</p>
-<p><strong>New in 0.12.29:</strong> the menu shows the Pi memory board (AGA core). <strong>Extra RAM</strong> reads, for
-example, <code>1M fast + 4M Pi</code> while the Pi's memory program is running, and with that line
-selected the bar at the bottom says <code>Pi memory: running, 4 MB</code>, <code>did not start</code> (the Pi
-answered but the program is not running), <code>stopped</code>, or <code>no Pi console found</code>.</p>
-<p><strong>New in 0.12.28:</strong> HDMI for screen modes with 27-31 kHz lines (DblPAL, DblNTSC, Multiscan,
-Euro72 and other programmable-beam modes). They are sent over HDMI with the Amiga's own
-timing, at a 28.375 MHz pixel clock, with sound: for example DblPAL as about 1032 x 565
-total at 49 Hz. Nothing is scaled, so the monitor has to accept the mode; most computer
-monitors do, a TV may not. The screen blanks for a moment at each change, and a change
-takes about four frames to be recognised. PAL and NTSC screens are sent as before.</p>
-<p><strong>New in 0.12.27:</strong> Next keyboard (thanks to Roman Romanchuk): <strong>Extend + a letter</strong> types the
-symbol on that key's Symbol Shift legend (<code>- = + ^ : ? / * ~ | \ { } &lt; &gt; [ ] _</code>),
-<strong>Extend + True Video</strong> is Tab and <strong>Extend + Delete</strong> is Del. <strong>Symbol Shift is now Alt and
-Graph is Ctrl</strong> (they were the other way round). Key codes are queued, so a Shift sent
-together with a key is no longer lost. See <a href="#controls">Controls</a>.</p>
-<p><strong>New in 0.12.26:</strong></p>
+<p><strong>Speed and memory</strong></p>
 <ul>
-<li><strong>Sound:</strong> Paula's output is filtered before it is sent: the A500's fixed 4.4 kHz filter
-  (A500 core only), the LED filter, which follows the power LED as on a real Amiga, and a
-  low-pass filter ahead of the 48 kHz HDMI samples. HDMI sound is cleaner.</li>
-<li><strong>VGA:</strong> screen modes with 27-31 kHz lines (DblPAL, DblNTSC, Multiscan, Euro72) go
-  straight to the VGA connector at their own timing instead of being line-doubled, so
-  they show at full width on a multisync monitor.</li>
-<li><strong>CPU (AGA core):</strong> in 68020 mode all Kickstart reads take the fast memory path, and
-  <strong>68020 turbo</strong> also reads chip RAM data that way (before, it was the same as 68020).</li>
+<li>68020 turbo: a 4096-word cache that reads ahead, with one-cycle reads from fast RAM, Kickstart and chip RAM.</li>
+<li>Pi memory: the Next's Raspberry Pi Zero becomes fast RAM for the AGA core, as a 4 MB Zorro II or 64 MB Zorro III board. It sets itself up with AlpineNext or NextPi, and the start-up screen says whether it is ready.</li>
+<li>Up to 2 MB chip RAM and 1 MB fast RAM without the Pi.</li>
 </ul>
-<p><strong>New in 0.12.25:</strong> the Pi memory board answers at the address Kickstart really gives it
-($600000-$9FFFFF after the 1 MB board, or $200000-$5FFFFF alone). Before, half of its
-4 MB did not respond, which broke programs once they used more than 2 MB of it
-(WHDLoad "Error during resload_Relocate").</p>
-<p><strong>New in 0.12.24:</strong> hard disk images larger than 4 GB read and write correctly past the
-4 GB point. Before, anything stored beyond 4 GB came back as data from the start of the
-image (seen as WHDLoad "bad loadfile hunk" on some games of a large collection).</p>
-<p><strong>New in 0.12.23:</strong> NTSC screens are now sent as standard 720 x 480p timing (858 pixel
-clocks on every line). A second pixel clock, 26.75 MHz, is used for NTSC so that standard
-lines stay exactly in step with the Amiga; before, lines were 866 or 865 clocks long,
-which some monitors showed wavy or refused. The screen blanks briefly at each PAL/NTSC change.</p>
-<p><strong>New in 0.12.22:</strong> more timing margin on the Pi memory link (occasional wrong data on real hardware showed as WHDLoad "bad loadfile hunk").</p>
-<p><strong>New in 0.12.21:</strong> fixes a build error in 0.12.19 and 0.12.20 (a name declared twice in the top level).</p>
-<p><strong>New in 0.12.20:</strong> Pi memory works with AlpineNext (the KS3's Pi system) as well as
-NextPi: the core logs in on the Pi's console (root / nextpi), uses AlpineNext's <code>/ram</code>
-disk, and takes the pins of AlpineNext's SPI link only once its own program is running.
-The FPGA now drives the Pi's pins only after that program has announced itself.</p>
-<p><strong>New in 0.12.19:</strong> Pi memory (AGA core). The Next's Raspberry Pi Zero becomes a 4 MB
-Zorro II memory board, so the A1200 has 2 MB chip + 5 MB fast RAM: enough for WHDLoad's
-"ShadowMem" and AmigaVision. It works with NextPi as it is: the core types a small
-program into NextPi's console and starts it. See <a href="#pi-memory">Pi memory</a>.</p>
-<p><strong>New in 0.12.18:</strong> 480p is sent as a 4:3 picture (CEA VIC 2), so screens that follow
-the HDMI hints no longer stretch NTSC screens to 16:9 (otherwise set 4:3 on the screen).
-The build no longer reports failed timing on the crossings between the Amiga and HDMI
-clocks, which were never real failures.</p>
-<p><strong>New in 0.12.17:</strong> NTSC screens over HDMI. When the Amiga switches to NTSC (60 Hz),
-as AmigaVision and many WHDLoad games do, HDMI now changes to 720 x 480 at 60 Hz
-instead of losing the signal, and changes back to 720 x 576 for PAL. The screen goes
-blank for a moment at each change while the monitor re-syncs. Screen modes of any
-other shape (programmable-beam modes such as DblPAL or Multiscan) still have no proper
-picture, but the HDMI signal now stays up.</p>
-<p><strong>New in 0.12.16:</strong> exFAT cards. <code>/amiga</code> can be on an exFAT card, which is how Windows
-formats cards above 32 GB, so a large second card works without reformatting. The card
-the Next boots from must still be FAT32, as NextZXOS needs. (NTFS is not supported.)</p>
-<p><strong>New in 0.12.15</strong> (0.12.8 to 0.12.15):</p>
+<p><strong>Disks and SD cards</strong></p>
 <ul>
-<li><strong>SD cards:</strong> fussy cards are handled. Reads are retried and checked (CRC), and a
-  card that keeps failing is restarted at a slower clock (14, then 7, then 3.5 MHz).</li>
-<li><strong>Pads:</strong> wireless Mega Drive receivers such as the 8BitDo M30 2.4G work. <strong>Start + Z</strong>
-  on a 6-button pad opens and closes the menu, and the pad or a joystick drives it.</li>
-<li><strong>Menu:</strong> changes that restart the Amiga wait for <strong>Apply changes and reset</strong>, and
-  long file names scroll on the selected line.</li>
-<li><strong>HDMI:</strong> a new line length is only taken when two lines in a row agree, so the
-  picture and sound can no longer be lost after a mode change.</li>
-<li><strong>Cores screen:</strong> the version shows after the core's name.</li>
+<li>Floppy disks (<code>.adf</code>) in DF0 and DF1, with normal or turbo loading and optional drive head sounds.</li>
+<li>Hard disk images (<code>.hdf</code>) in DH0 and DH1, including images over 4 GB.</li>
+<li>CD32 discs (<code>.cue</code>/<code>.bin</code>) at normal, 2&times;, 4&times; or maximum drive speed.</li>
+<li>Eject floppies, CDs and hard disks from the menu.</li>
+<li>FAT32 or exFAT cards, every partition on a card, <code>/amiga</code> on either SD card, and folders of any size in the file lists.</li>
 </ul>
-<p><strong>New in 0.12.7:</strong> the VGA connector follows the Next's own display setting
-(VGA, or RGB for SCART), the menu shows on 15 kHz RGB, the SCART picture is no
-longer dark, HDMI keeps a picture in RGB mode, and <code>/amiga</code> can be on either SD card.</p>
-<p><strong>New in 0.12.6:</strong> hard disk images (<code>.hdf</code>) now boot, and sound over HDMI works.</p>
-<p><strong>New in 0.12:</strong> a redesigned menu (colour, icons, help bar), Eject for
-floppies, CDs and hard disks, machine pictures and details on the cores screen,
-and build fixes (see the <a href="https://github.com/RetroPortLab/ZXNEXT-Amiga/releases">release notes</a>).</p>
-<table>
-<thead>
-<tr>
-<th>Core</th>
-<th>CPU</th>
-<th>Chipsets</th>
-<th>Machines</th>
-<th>Best for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A500 core</td>
-<td>68000, cycle exact</td>
-<td>OCS, ECS</td>
-<td>A500, A500+, A600</td>
-<td>Older games and demos that need exact 68000 timing</td>
-</tr>
-<tr>
-<td>AGA core</td>
-<td>68020 (also runs as 68000)</td>
-<td>OCS, ECS, AGA, CD32</td>
-<td>A500, A600, A1200, CD32</td>
-<td>A1200 games, WHDLoad, CD32 discs</td>
-</tr>
-</tbody>
-</table>
-<p>Both cores have:</p>
+<p><strong>Picture</strong></p>
 <ul>
-<li><strong>Video:</strong> HDMI at 720 x 576, 50 Hz (720 x 480, 60 Hz for NTSC screens; 27-31 kHz screen modes at their own timing), with sound; VGA at 31 kHz, or 15 kHz RGB for SCART.</li>
-<li><strong>Drives:</strong> floppy disks (<code>.adf</code>) and hard disks (<code>.hdf</code>) from the SD card.</li>
-<li><strong>Input:</strong> a PS/2 keyboard and mouse, the Next's own keyboard, and two joystick ports.</li>
-<li><strong>Menu:</strong> an on-screen menu for disks, machine type, video and controls, with colour, icons and a help bar.</li>
-<li><strong>Cores screen:</strong> a picture of the machine and its details on the Next's "Select Core" screen (SpecNext 26.11 system update).</li>
-</ul></section><section class="pg" id="what-you-need" data-title="What you need"><h2>What you need</h2><ul>
+<li>HDMI at 720 &times; 576, 50 Hz, or 720 &times; 480, 60 Hz for NTSC screens, with sound. DblPAL, Multiscan and other 27-31 kHz modes are sent at their own timing.</li>
+<li>Interlaced screens such as AmigaVision's menu shown steady, or as real 576i or 480i.</li>
+<li>A choice of HDMI timings (progressive, interlaced, classic or exact) for fussy screens, and Force PAL to keep HDMI at 50 Hz.</li>
+<li>VGA at 31 kHz, or 15 kHz RGB for SCART, following the Next's own display setting.</li>
+<li>Scanlines, and HDMI width and position.</li>
+</ul>
+<p><strong>Sound</strong></p>
+<ul>
+<li>Clean 48 kHz HDMI audio from a proper resampling filter, and a quiet audio jack.</li>
+<li>The Amiga's LED filter, following the power LED, and the A500's fixed filter on the A500 core.</li>
+<li>Stereo mix for headphones: off, 25%, 50% or mono.</li>
+</ul>
+<p><strong>Controls</strong></p>
+<ul>
+<li>A PS/2 keyboard and mouse, the Next's own keyboard (Extend + a letter types its symbol), and two joystick ports.</li>
+<li>Atari-style joysticks, Mega Drive 3- and 6-button pads (wireless ones such as the 8BitDo M30 2.4G too) and CD32 pads.</li>
+<li>Remap a pad button by pressing it, and put Amiga keys on pad buttons.</li>
+</ul>
+<p><strong>Menu</strong></p>
+<ul>
+<li>A colour menu with icons and a help bar, opened with the Drive button, Extend + Enter, F12 or Start + Z on a 6-button pad.</li>
+<li>Settings are kept in a config file, and the Next's cores screen shows a photo of each machine with its details.</li>
+</ul>
+</section><section class="pg" id="what-you-need" data-title="What you need"><h2>What you need</h2><ul>
 <li>A ZX Spectrum Next KS3, board Issue 5, with 4 MB of RAM.</li>
 <li>A Windows PC with AMD Vivado (the free edition covers the Next's XC7A35T FPGA).</li>
 <li>Your own Kickstart ROMs (none are included).</li>

@@ -100,32 +100,43 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#what-s-new" data-id="what-s-new">What&#x27;s new</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="what-s-new" data-title="What&#x27;s new"><h2>What&#x27;s new</h2><p><strong>v0.5</strong>:
-- Dual POKEY: games with two POKEY sound chips play both, one in each speaker (or both in the middle, from the Sound page).
-- Games with the newer (v4) .a78 header get their sound chips and interrupts from it.
-- New options:
-  - POKEY at $440: as the game says, or always on, for dual-POKEY games with an older header
-  - sound chip interrupts: automatic, on or off</p>
-<p><strong>v0.4</strong>:
-- The menu opens more reliably from a pad, and a game no longer sees the button presses that open or close it.
-- Pressing Start alone still works as Reset, but Start pressed on its way to Start + Z no longer resets the game.
-- New controllers: light gun (Alien Brigade, Barnyard Blaster, Crossbow, Meltdown) and trakball, both played with a PS/2 mouse, and the SaveKey, which keeps homebrew games' saves on the SD card.
-- The XEGS keyboard works with games that use it, through a PS/2 keyboard.
-- New options:
-  - swap a port's paddles A and B
-  - choose the 2600 cartridge type by hand, when the automatic choice gets it wrong
-  - show the 7800's overscan
-  - start with random RAM
-  - pause the game while the menu is open
-- F6 pauses and unpauses the game.</p>
-<p><strong>v0.3</strong>: more fixes so the core builds.</p>
-<p><strong>v0.1</strong>: the first build.
-- Plays Atari 7800 games (.a78) and Atari 2600 games (.a26, .bin).
-- 7800 extras: POKEY sound, the YM2151, the XM and the High Score Cartridge, which saves your scores to the SD card.
-- 2600 extras: most kinds of bank switching (found by themselves), the Starpath Supercharger, and flicker blend for games whose sprites flicker.
-- Picture: 720p or 480p over HDMI, VGA, or 15 kHz RGB, with scanlines, composite blend and three palettes.
-- Not supported yet: save states, and 2600 games that need an ARM chip in the cartridge (DPC+, CDF, BUS). Those games show an "Out of Order" screen.</p></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><p>Copy the zip's folders to the root of your Next's SD card:
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTAtari7800 turns a ZX Spectrum Next KS3 (board Issue 5) into an Atari 7800 ProSystem, with the Atari 2600 inside it. It runs as a core of its own, with its own on-screen menu for games and settings.</p>
+<p><strong>Games</strong></p>
+<ul>
+<li>Atari 7800 games (.a78) and Atari 2600 games (.a26, .bin).</li>
+<li>2600 bank switching of most kinds, found by itself, or chosen by hand when the automatic choice gets it wrong. The Starpath Supercharger works too.</li>
+<li>Games with the newer (v4) .a78 header get their sound chips and interrupts from it.</li>
+</ul>
+<p><strong>7800 extras</strong></p>
+<ul>
+<li>POKEY sound, including dual POKEY: games with two POKEY chips play both, one in each speaker (or both in the middle, from the Sound page).</li>
+<li>The YM2151, the XM and the High Score Cartridge, which saves your scores to the SD card.</li>
+<li>POKEY at $440 as the game says, or always on, for dual-POKEY games with an older header. Sound chip interrupts automatic, on or off.</li>
+</ul>
+<p><strong>Controllers</strong></p>
+<ul>
+<li>Joysticks and pads on both ports, with paddles (A and B can be swapped per port).</li>
+<li>Light gun (Alien Brigade, Barnyard Blaster, Crossbow, Meltdown) and trakball, played with a PS/2 mouse.</li>
+<li>The SaveKey, which keeps homebrew games' saves on the SD card.</li>
+<li>The XEGS keyboard, through a PS/2 keyboard.</li>
+</ul>
+<p><strong>Picture</strong></p>
+<ul>
+<li>720p or 480p over HDMI, VGA, or 15 kHz RGB.</li>
+<li>Scanlines, composite blend, three palettes, and the 7800's overscan if you want it.</li>
+<li>Flicker blend for 2600 games whose sprites flicker.</li>
+</ul>
+<p><strong>Handy extras</strong></p>
+<ul>
+<li>F6 pauses and unpauses the game, and the game can pause while the menu is open.</li>
+<li>Start alone resets the game; Start + Z opens the menu.</li>
+<li>Start with random RAM, like a real console.</li>
+</ul>
+<p><strong>Not supported yet</strong></p>
+<ul>
+<li>Save states, and 2600 games that need an ARM chip in the cartridge (DPC+, CDF, BUS). Those games show an "Out of Order" screen.</li>
+</ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><p>Copy the zip's folders to the root of your Next's SD card:
 - <code>machines/a7800/</code> holds the core (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code>).
 - <code>a7800/</code> is for your games.</p>
 <p>Then choose <strong>Atari 7800</strong> from the Next's cores menu.</p></section><section class="pg" id="sd-card-files" data-title="SD card files"><h2>SD card files</h2><p>Put these in <code>/a7800</code> (subfolders are fine):

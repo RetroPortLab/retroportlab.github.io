@@ -100,44 +100,35 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#what-s-new" data-id="what-s-new">What&#x27;s new</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="what-s-new" data-title="What&#x27;s new"><h2>What&#x27;s new</h2><p><strong>v0.7.10</strong>
-- 15 kHz RGB for TVs and RGB monitors on the VGA connector (with a SCART cable: composite sync on the HSYNC pin), as in the other Next cores. Picture and sound, then VGA: "as Next" follows the Next's own video setting (RGB or VGA), or choose 31 kHz or 15 kHz RGB. In 15 kHz mode the menu shows on the VGA screen, and HDMI keeps showing the Mac at 480p (without the menu).
-- Deflicker (on by default, 15 kHz only): thin lines in the Mac's black and white picture no longer flicker on an interlaced screen. The picture is a little softer; switch it off for the sharpest picture.
-- The picture and sound settings now have their own page in the menu.</p>
-<p><strong>v0.7.7</strong>
-- Fixed: v0.7.6 did not start (a screen of noise). The clock from v0.7.6 now works.</p>
-<p><strong>v0.7.6</strong>
-- The Mac's clock now starts at the time and date of the Next's own clock (set it in NextZXOS), instead of January 1970. Files saved on the Mac get the right date.</p>
-<p><strong>v0.7.5</strong>
-- With 4 MB the Mac runs faster: the core keeps the parts of the ROM the Mac is using in a small fast memory, instead of reading them from the flash every time. Starting up from a hard disk is quicker.</p>
-<p><strong>v0.7.4</strong>
-- Fixed: 4 MB could not be chosen in v0.7.3 ("no room left in the flash"). The ROM now uses less of the flash. Changing the model with 4 MB now copies that model's ROM again, which takes a few seconds.
-- While a hard disk is in use, the bottom line of the main menu shows how fast it is being read and how busy the SD card is.</p>
-<p><strong>v0.7.3</strong>
-- Large hard disk images (.vhd) that are stored in many pieces on the SD card now start quickly. Before, a big image could take minutes to start the Mac.</p>
-<p><strong>v0.7.2</strong>
-- Fixed: the Mac would not start at 16 MHz (a Sad Mac with 0000000E), with any amount of memory.
-- Fixed: with 4 MB, restarting from the Mac (Special, Restart) could end in a Sad Mac.</p>
-<p><strong>v0.7.1</strong>
-- Fixed: switching the CPU speed to 16 MHz (or back) while the Mac was running could crash it.</p>
-<p><strong>v0.7</strong>
-- 4 MB of memory for the Mac Plus, Mac SE and Mac 512Ke: Machine, then Memory. With 4 MB the Mac's ROM is kept in the Next's flash memory, in the space after this core. The first time you use 4 MB with a model, the core copies that model's ROM there from the SD card, which takes a few seconds; after that it starts straight away. With 4 MB the Mac runs a little slower in ROM code, which is read from the flash.
-- If 4 MB can't be used (for example the core was not installed from the Next's cores menu), the Mac starts with 1 MB and the menu says why.</p>
-<p><strong>v0.6.4</strong>
-- Eject a floppy or hard disk straight from the menu: select the drive and press left. Ejecting a hard disk the Mac is using is like pulling its cable, so quit to the Finder first or reset the Mac after.</p>
-<p><strong>v0.6.3</strong>
-- The cores screen shows a photo of a real Macintosh Plus (the picture there was garbled before).</p>
-<p><strong>v0.6.2</strong>
-- The first release with the v0.5 changes below: v0.5 itself did not build, and this version fixes that.</p>
-<p><strong>v0.5</strong>
-- exFAT SD cards work as well as FAT32, including an exFAT partition next to the Next's FAT32 one. The card the Next starts from must still have FAT32 first.
-- Floppy disks are read straight from the SD card as the Mac uses them, instead of being loaded whole when you insert them. Inserting a disk is instant. This frees the Next's memory for 4 MB of Mac memory in a later version.</p>
-<p><strong>v0.4: first release</strong>
-- Mac Plus, Mac SE, Mac 128K, 512K and 512Ke, with 1 MB of memory.
-- Two floppy drives, two SCSI hard disks and an HD20 hard disk.
-- Picture over HDMI (720p or 480p) or VGA, in white, amber, green or paper.
-- PS/2 keyboard and mouse, the Next's own keyboard, or a joystick as the mouse.</p></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTMacPlus turns a ZX Spectrum Next KS3 (board Issue 5) into an Apple Macintosh Plus. It runs as a core of its own, with its own on-screen menu for disks, models and settings.</p>
+<p><strong>Macs</strong></p>
+<ul>
+<li>Mac Plus, Mac SE, Mac 128K, 512K and 512Ke.</li>
+<li>1 MB of memory, or 4 MB for the Mac Plus, Mac SE and Mac 512Ke (Machine, then Memory). With 4 MB the Mac's ROM is kept in the Next's flash memory; the first time you use a model, the core copies its ROM there from the SD card, which takes a few seconds. The parts of the ROM in use are kept in a small fast memory, so the Mac runs and starts quickly.</li>
+<li>8 MHz like the real Mac, or 16 MHz for extra speed.</li>
+<li>The Mac's clock starts at the time and date of the Next's own clock (set it in NextZXOS), so files get the right date.</li>
+</ul>
+<p><strong>Disks</strong></p>
+<ul>
+<li>Two floppy drives, two SCSI hard disks and an HD20 hard disk.</li>
+<li>Floppies are read straight from the SD card as the Mac uses them, so inserting a disk is instant.</li>
+<li>Large hard disk images (.vhd) start quickly, even when stored in many pieces on the SD card.</li>
+<li>Eject a floppy or hard disk straight from the menu: select the drive and press left.</li>
+<li>SD cards formatted FAT32 or exFAT, including an exFAT partition next to the Next's FAT32 one.</li>
+<li>While a hard disk is in use, the bottom line of the menu shows how fast it is being read and how busy the SD card is.</li>
+</ul>
+<p><strong>Picture and sound</strong></p>
+<ul>
+<li>HDMI at 720p or 480p, or VGA, in white, amber, green or paper.</li>
+<li>15 kHz RGB for TVs and RGB monitors on the VGA connector (with a SCART cable), as in the other Next cores. "As Next" follows the Next's own video setting, or choose 31 kHz or 15 kHz.</li>
+<li>Deflicker (on by default, 15 kHz only) stops thin lines in the Mac's black and white picture flickering on an interlaced screen.</li>
+<li>Picture and sound settings have their own page in the menu.</li>
+</ul>
+<p><strong>Controls</strong></p>
+<ul>
+<li>PS/2 keyboard and mouse, the Next's own keyboard, or a joystick as the mouse.</li>
+</ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
 <li>Copy the <code>machines</code> and <code>macplus</code> folders from this zip to the root of your Next's SD card.</li>
 <li>Put your own Mac ROM in <code>\macplus</code> (not included):
    - <code>boot0.rom</code>: Mac Plus ROM (also used for the 512Ke)

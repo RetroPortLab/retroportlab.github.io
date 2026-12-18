@@ -92,6 +92,9 @@ a{color:inherit}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.rel{background:var(--g);color:#fff;border:0}
+.btn.all{background:var(--c);color:#fff;border:0}
+.btn.rm{background:var(--y);color:#111;border:0}
 .btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .btn:hover{filter:brightness(1.15)}
 </style>
@@ -192,7 +195,7 @@ const card=c=>`
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
-  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a>${c.readme?`<a class="btn alt" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:c.readme?`<div class="btns"><a class="btn alt" href="${c.readme}">Read me</a></div>`:''}
+  ${c.url?`<div class="btns"><a class="btn rel" href="${c.url}">Latest release</a><a class="btn all" href="${c.all}">All releases</a>${c.readme?`<a class="btn rm" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn all" href="${c.all}">View on GitHub</a></div>`:c.readme?`<div class="btns"><a class="btn rm" href="${c.readme}">Read me</a></div>`:''}
  </article>`;
 const ISO={"NEXTAmiga 0.12.80, the Bananas build":"2026-12-11T16:00:36Z","AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.37":"2026-12-08T00:15:09Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.69":"2026-12-12T15:50:18Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z","NEXT-Oric v0.4":"2026-12-17T12:13:09Z","NEXTDOSVault v0.40":"2026-12-17T13:41:10Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTSNES read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTSNES read me</p>
+  <h1>NEXTSNES: Super Nintendo for the ZX Spectrum Next KS3</h1>
+  <div class="intro"><p>NEXTSNES turns a ZX Spectrum Next KS3 (board Issue 5) into a Super Nintendo.
+It runs as a core of its own, started from the Next's "Select Core" screen,
+with its own on-screen menu for choosing games and settings. It is a port of
+MiSTer's SNES core (by srg320) to the Next, by Tyke (Retro Port Lab).</p>
+<p><img alt="NEXTSNES" src="https://raw.githubusercontent.com/RetroPortLab/ZXNEXT-SNES/main/assets/core_snes.png" /></p></div>
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-SNES/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-SNES">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#what-s-new-in-0-37" data-id="what-s-new-in-0-37">What&#x27;s new in 0.37</a></li><li><a href="#what-it-does" data-id="what-it-does">What it does</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#special-chip-games" data-id="special-chip-games">Special-chip games</a></li><li><a href="#msu-1" data-id="msu-1">MSU-1</a></li><li><a href="#4-mb-games" data-id="4-mb-games">4 MB games</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="what-s-new-in-0-37" data-title="What&#x27;s new in 0.37"><h2>What&#x27;s new in 0.37</h2><ul>
+<li><strong>Super FX turbo:</strong> a menu option for a smoother frame rate in Star Fox,
+  Stunt Race FX and the other Super FX games.</li>
+<li><strong>New menu pages:</strong> Picture and Sound have their own pages, next to
+  Controls.</li>
+<li><strong>Sound page:</strong> a low-pass filter to soften the sound like a real SNES, a
+  volume setting for MSU-1 music, and stereo, mono or swapped channels.</li>
+<li><strong>Autofire</strong> on a button of your choice, on the Controls page.</li>
+<li><strong>Cleaner sound from the audio jack</strong>, with much less hiss in quiet
+  passages.</li>
+<li><strong>15 kHz RGB fix:</strong> the left edge of the picture no longer shows a sliver
+  of the right edge (seen in scrolling games such as Super Mario World).</li>
+<li><strong>Right-edge fix:</strong> the thin dark line at the right edge over HDMI and VGA
+  is gone.</li>
+<li><strong>New installs start at 720p</strong> over HDMI. For a VGA monitor, choose 480p
+  in the menu.</li>
+</ul></section><section class="pg" id="what-it-does" data-title="What it does"><h2>What it does</h2><p><strong>Games</strong></p>
+<ul>
+<li>LoROM, HiROM and ExHiROM cartridges, <code>.sfc</code> and <code>.smc</code> (a 512-byte copier
+  header is skipped), up to 4 MB.</li>
+<li>Battery saves, kept as <code>&lt;game&gt;.srm</code> next to the game and written
+  automatically a second or so after the game saves.</li>
+<li>NTSC and PAL games, picked automatically from the cartridge or set by hand.</li>
+</ul>
+<p><strong>Special chips</strong></p>
+<ul>
+<li>Super FX: Star Fox, Stunt Race FX, Vortex, Dirt Trax FX, Yoshi's Island,
+  Doom, Winter Gold, Star Fox 2 and the rest.</li>
+<li>DSP-1, DSP-1B, DSP-2, DSP-3 and DSP-4: Super Mario Kart, Pilotwings and
+  others (these need the chip's ROM file, see
+  <a href="#special-chip-games">Special-chip games</a>).</li>
+<li>OBC1 and the S-RTC clock.</li>
+<li>MSU-1: CD-quality music, data, and full-motion video streamed from the SD
+  card (see <a href="#msu-1">MSU-1</a>).</li>
+<li>Not built, because there is no room left in the KS3's FPGA: SA-1, CX4,
+  S-DD1, SPC7110, ST010/ST011. The menu says so if you load one.</li>
+</ul>
+<p><strong>Picture</strong></p>
+<ul>
+<li>HDMI at 1280 x 720 (the default) or 720 x 480, at 60 Hz for NTSC games and
+  50 Hz for PAL games.</li>
+<li>VGA at 31 kHz, or 15 kHz RGB for a SCART television (480p mode only).</li>
+<li>Aspect ratio 4:3, or a sharper, wider picture at 720p where every SNES dot
+  is exactly 4 pixels.</li>
+<li>Scanlines at 25, 50 or 75 %.</li>
+<li>High-resolution modes shown in full, with optional blending for games that
+  use them for transparency, or forced to 256 pixels.</li>
+</ul>
+<p><strong>Sound</strong></p>
+<ul>
+<li>Over HDMI (48 kHz) and from the Next's audio jack.</li>
+<li>An optional low-pass filter, an MSU-1 volume setting, and stereo, mono or
+  swapped channels.</li>
+<li>Smooth, clean sound over HDMI and from the audio jack.</li>
+</ul>
+<p><strong>Controls</strong></p>
+<ul>
+<li>Two joystick ports: Atari-style sticks or Mega Drive 3- and 6-button pads,
+  including wireless receivers such as the 8BitDo M30 2.4G.</li>
+<li>The Next's keyboard, or a PS/2 keyboard.</li>
+<li>Every SNES button can be remapped to any pad button from the menu.</li>
+<li>Autofire on a button of your choice.</li>
+</ul>
+<p><strong>Menu</strong></p>
+<ul>
+<li>A game list for both SD cards that shows every game in a folder, however
+  many, in alphabetical order with folders first.</li>
+<li>Settings are remembered, and the last game can start by itself at
+  power-on.</li>
+</ul>
+<p><strong>Accuracy</strong></p>
+<ul>
+<li>Based on MiSTer's highly accurate SNES core, running at a real SNES's
+  speed.</li>
+</ul></section><section class="pg" id="what-you-need" data-title="What you need"><h2>What you need</h2><ul>
+<li>A ZX Spectrum Next KS3, board Issue 5, with 4 MB of RAM.</li>
+<li>An SD card with the Next's system on it, as you already use.</li>
+<li>An HDMI or VGA screen.</li>
+<li>A Mega Drive pad (6-button is best) or a joystick; the keyboard also works.</li>
+<li>Your own game files. None are included.</li>
+</ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+<li>Download the latest zip from the
+   <a href="https://github.com/RetroPortLab/ZXNEXT-SNES/releases">Releases page</a> and
+   unzip it.</li>
+<li>Copy the zip's <code>machines\snes</code> folder to <code>\machines\snes</code> on the Next's SD
+   card. It holds three files: <code>core3.bit</code>, <code>core.cfg</code> and <code>core.nxi</code>.</li>
+<li>Copy the zip's <code>snes</code> folder to the root of the card, as <code>\snes</code>.
+   <strong>This folder must exist.</strong> The core keeps its settings there and does not
+   create it; without it nothing you set in the menu is remembered.</li>
+<li>Put your games in <code>\snes</code>. Subfolders are fine.</li>
+<li>Put the card back in the Next, open its <strong>Select Core</strong> screen and choose
+   <strong>Super Nintendo</strong>. The first time, the Next writes the core to its flash,
+   which takes a little while.</li>
+</ol>
+<p>The card should end up like this:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\machines\snes\core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code></td>
+<td>The core, its name and its picture for the cores screen</td>
+</tr>
+<tr>
+<td><code>\snes\</code></td>
+<td>Your games (<code>.sfc</code>, <code>.smc</code>), in subfolders if you like</td>
+</tr>
+<tr>
+<td><code>\snes\snesnext.cfg</code></td>
+<td>Settings, written by the core</td>
+</tr>
+<tr>
+<td><code>\snes\dsp1.rom</code> etc.</td>
+<td>Chip ROMs for DSP games (not included)</td>
+</tr>
+<tr>
+<td><code>&lt;game&gt;.srm</code></td>
+<td>A game's save, next to the game</td>
+</tr>
+<tr>
+<td><code>&lt;game&gt;.msu</code>, <code>&lt;game&gt;-1.pcm</code> ...</td>
+<td>An MSU-1 pack, next to the game</td>
+</tr>
+</tbody>
+</table>
+<p><code>\snes</code> can be on either of the Next's SD cards.</p>
+<p><strong>Updating:</strong> copy the new <code>core3.bit</code> and <code>core.cfg</code> over the old ones and
+start the core again from the Select Core screen. Your settings, games and
+saves are untouched.</p></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><ol>
+<li>Start <strong>Super Nintendo</strong> from the Select Core screen. The menu opens (or
+   your last game starts, if you have turned that on).</li>
+<li>Choose <strong>Game</strong>, move to a game and press Enter or fire. It starts
+   straight away.</li>
+<li>To get back to the menu at any time, press the Next's <strong>Drive</strong> button,
+   <strong>Extend + Enter</strong>, <strong>F12</strong> on a PS/2 keyboard, or <strong>Start + Z</strong> on a
+   6-button Mega Drive pad. The same again closes it.</li>
+<li>To play another game, open the menu and choose <strong>Game</strong> again. To restart
+   the current one, choose <strong>Reset console</strong>.</li>
+<li>To go back to the Spectrum, switch the Next off and on or reset it.</li>
+</ol>
+<p>In the game list: up and down move a line, left and right move a page, and a
+letter key jumps to the first game starting with that letter. The list opens
+at the game you last played. File names longer than 128 characters are not
+supported.</p>
+<p>Game saves need nothing from you: when a game writes to its battery RAM the
+core writes <code>&lt;game&gt;.srm</code> a moment later.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>Move with the cursor keys or a joystick; Enter or fire 1 chooses, fire 2 goes
+back.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game</td>
+<td>Opens the game list</td>
+</tr>
+<tr>
+<td>Reset console</td>
+<td>Restarts the current game</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Opens the Controls page</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td>Opens the Picture page</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>Opens the Sound page</td>
+</tr>
+<tr>
+<td>Video region</td>
+<td>Auto (as the cartridge says), NTSC 60 Hz or PAL 50 Hz. NTSC 60 Hz also runs a PAL game at 60 Hz</td>
+</tr>
+<tr>
+<td>Super FX turbo</td>
+<td>Runs the Super FX chip at full speed for a smoother frame rate (off by default)</td>
+</tr>
+<tr>
+<td>HDMI video</td>
+<td>480p, or 720p (the VGA connector is off at 720p)</td>
+</tr>
+<tr>
+<td>VGA</td>
+<td>As the Next is set up, 31 kHz, or 15 kHz RGB</td>
+</tr>
+<tr>
+<td>Start last game</td>
+<td>Starts the last game at power-on instead of the menu</td>
+</tr>
+<tr>
+<td>Exit menu</td>
+<td>Back to the game</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Picture</strong> page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Force 256px</td>
+<td>Shows high-resolution lines as 256 pixels</td>
+</tr>
+<tr>
+<td>Aspect ratio</td>
+<td>At 720p: 4:3, or "sharp, wider" (every dot 4 pixels). 480p is always 4:3</td>
+</tr>
+<tr>
+<td>Hires blend</td>
+<td>Blends pseudo-high-resolution lines, which some games use for transparency</td>
+</tr>
+<tr>
+<td>Scanlines</td>
+<td>Off, 25 %, 50 % or 75 %</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Sound</strong> page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HDMI audio</td>
+<td>On, or off to send plain DVI for screens that need it</td>
+</tr>
+<tr>
+<td>Low-pass filter</td>
+<td>Off, light or strong: softens the top of the sound, as a real console's output does</td>
+</tr>
+<tr>
+<td>MSU-1 volume</td>
+<td>An MSU-1 track at 100, 75, 50 or 25 % of the level the game sets, to balance it against the game's own sound</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Stereo, mono, or left and right swapped</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Controls</strong> page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mega Drive pads</td>
+<td>On to read 3- and 6-button pads (the default); off for plain joysticks</td>
+</tr>
+<tr>
+<td>Player 1</td>
+<td>Which joystick port is player 1</td>
+</tr>
+<tr>
+<td>Autofire</td>
+<td>Off, or one SNES button (A, B, X, Y, L or R) that fires 15 times a second while held</td>
+</tr>
+<tr>
+<td>B, A, Y, X, L, R, Select, Start</td>
+<td>The pad button each SNES button uses</td>
+</tr>
+<tr>
+<td>Default buttons</td>
+<td>Puts the usual layout back</td>
+</tr>
+</tbody>
+</table>
+<p>To remap a button, move to its line and press Enter or fire, then press the
+pad button you want for it (on either port; any key cancels). Left and right
+on the line step through the choices instead.</p>
+<p>A first start with no settings file uses 720p HDMI (the VGA connector is
+off: choose 480p in the menu for a VGA monitor) and Auto region.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Default pad layout (Mega Drive 6-button pad):</p>
+<table>
+<thead>
+<tr>
+<th>SNES</th>
+<th>Pad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>B (fire 1)</td>
+</tr>
+<tr>
+<td>A</td>
+<td>C (fire 2)</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>A</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>L</td>
+<td>X</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>Mode</td>
+</tr>
+</tbody>
+</table>
+<p>Keyboard:</p>
+<table>
+<thead>
+<tr>
+<th>SNES</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-pad</td>
+<td>Cursor keys</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>A</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>A</td>
+</tr>
+<tr>
+<td>X</td>
+<td>S</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Q</td>
+</tr>
+<tr>
+<td>R</td>
+<td>W</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>Space</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Enter</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="special-chip-games" data-title="Special-chip games"><h2>Special-chip games</h2><ul>
+<li><strong>Super FX</strong> games need nothing extra. Just load them.
+  For a smoother frame rate, turn on <strong>Super FX turbo</strong> in the menu, which
+  runs the Super FX chip at full speed. Games were written for the real
+  chip's speed, so some may run too fast or misbehave; turn it off again if
+  so.</li>
+<li><strong>DSP</strong> games need the chip's own ROM in <code>\snes</code>: <code>dsp1.rom</code> or <code>dsp1b.rom</code>
+  (either works for both), <code>dsp2.rom</code>, <code>dsp3.rom</code>, <code>dsp4.rom</code>. They are 8192
+  bytes each, the same files other emulators use, and are not included. The
+  menu tells you which file is missing.</li>
+<li><strong>OBC1</strong> and <strong>S-RTC</strong> games need nothing extra.</li>
+</ul></section><section class="pg" id="msu-1" data-title="MSU-1"><h2>MSU-1</h2><p>MSU-1 adds CD-quality music, and sometimes video, to patched games.</p>
+<ol>
+<li>Patch the game as the pack's instructions say.</li>
+<li>Put the pack next to the game, named to match it:
+   <code>Game.sfc</code>, <code>Game.msu</code> (needed even if it is empty) and the tracks
+   <code>Game-1.pcm</code>, <code>Game-2.pcm</code> and so on.</li>
+<li>Load the game as usual.</li>
+</ol>
+<p>Things to know:</p>
+<ul>
+<li>The game's save RAM must be 64 KB or less.</li>
+<li>Video in a pack needs a reasonably fast SD card. A card that cannot keep up
+  shows as a broken picture.</li>
+<li>With an MSU-1 game running, the menu's bottom line shows how the card is
+  doing, for example <code>MSU-1: card fast, late 0</code>. <code>slow</code> means the card had to
+  be read at the lower speed; <code>late</code> counts the times a video got ahead of
+  the card.</li>
+</ul></section><section class="pg" id="4-mb-games" data-title="4 MB games"><h2>4 MB games</h2><p>Games up to 4 MB work. The biggest ones don't fit in the Next's memory
+alongside the SNES itself, so the last part of the game is kept in the
+Next's flash chip, in the spare space of NEXTSNES's own core slot.</p>
+<ul>
+<li>The first time you load a 4 MB game the menu says "Writing the game's end
+  to flash" for a few seconds. Loading the same game again writes nothing;
+  another 4 MB game replaces it.</li>
+<li>Nothing outside NEXTSNES's own slot is ever written. <code>\machines\snes\core3.bit</code>
+  on the card must be the one that was installed; if it is not, the menu says
+  "4 MB: reinstall the core first".</li>
+</ul></section><section class="pg" id="troubleshooting" data-title="Troubleshooting"><h2>Troubleshooting</h2><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings are forgotten</td>
+<td>Make sure <code>\snes</code> exists on the card</td>
+</tr>
+<tr>
+<td>"Put dsp1.rom in /snes" or similar</td>
+<td>The game needs that chip ROM; see <a href="#special-chip-games">Special-chip games</a></td>
+</tr>
+<tr>
+<td>The menu says a chip is not supported</td>
+<td>The game uses SA-1, CX4, S-DD1, SPC7110 or ST010/ST011</td>
+</tr>
+<tr>
+<td>No picture at 720p, or a black screen after choosing 720p</td>
+<td>Some screens do not take the change well: set 720p, then restart the core. If it never works, stay on 480p</td>
+</tr>
+<tr>
+<td>A screen shows nothing with HDMI audio on</td>
+<td>Turn <strong>HDMI audio</strong> off (plain DVI)</td>
+</tr>
+<tr>
+<td>The pad's buttons do nothing</td>
+<td>Check <strong>Mega Drive pads</strong> is on, and <strong>Player 1</strong> is the port you are using</td>
+</tr>
+<tr>
+<td>"4 MB: reinstall the core first"</td>
+<td>Copy the release's <code>core3.bit</code> to the card again and re-flash the core</td>
+</tr>
+<tr>
+<td>MSU-1 video breaks up</td>
+<td>Try a faster SD card, and note what the menu's <code>MSU-1:</code> line says</td>
+</tr>
+<tr>
+<td>A real NTSC SNES's exact frame timing is wanted</td>
+<td>Add <code>ntsc_short_line=1</code> to <code>\snes\snesnext.cfg</code> (some screens go black with it)</td>
+</tr>
+</tbody>
+</table>
+<p>When reporting a problem, please give your screen's make, the video mode
+(480p or 720p), and the game.</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<li>Ported to the ZX Spectrum Next by <strong>Tyke</strong> (Retro Port Lab).</li>
+<li>SNES core by <strong>srg320</strong>, from the MiSTer project.</li>
+<li>Licence: GPL v3, as the MiSTer core it is ported from.</li>
+</ul></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTPCEngine read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTPCEngine read me</p>
+  <h1>PCENext: PC Engine / TurboGrafx-16 for the ZX Spectrum Next KS3</h1>
+  <div class="intro"><p>PCENext turns a ZX Spectrum Next KS3 (board Issue 5) into a PC Engine. It is
+a port of MiSTer's TurboGrafx16 core (Gregory Estrade's FPGAPCE, rewritten by
+srg320), by Mike Cottrell. This is version 0.3: <strong>HuCards, CD-ROM² and SuperGrafx</strong>.</p>
+<p>There are two cores, because one FPGA can't hold the CD unit and the
+SuperGrafx's second video chip at once:</p>
+<table>
+<thead>
+<tr>
+<th>Core</th>
+<th>Folder</th>
+<th>Plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC Engine</td>
+<td><code>machines/pcengine</code></td>
+<td>HuCards and CD-ROM² / Super CD-ROM² / Arcade Card games</td>
+</tr>
+<tr>
+<td>SuperGrafx</td>
+<td><code>machines/supergrafx</code></td>
+<td>HuCards, and the SuperGrafx games (<code>.sgx</code>)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Console</td>
+<td>HuC6280 at 7.16 MHz, VDC, VCE, PSG sound</td>
+</tr>
+<tr>
+<td>Games</td>
+<td>HuCards (<code>.pce</code>) up to 4 MB, with the 384K/768K and Street Fighter II mappers; US TurboGrafx dumps are decoded automatically</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>CD-ROM², Super CD-ROM² and Arcade Card games as <code>.cue</code> + <code>.bin</code>, with CD audio, ADPCM and backup RAM saves</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>HDMI at 1280 x 720 (default) or 720 x 480, 60 Hz, with sound; VGA at 31 kHz, or 15 kHz RGB for SCART; scanlines</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Two Next joystick ports (Atari 2-button sticks or Mega Drive pads), multitap, Next keyboard, PS/2 keyboard</td>
+</tr>
+</tbody>
+</table>
+<p>Not yet: <code>.chd</code> CD images (convert them with
+<code>chdman extractcd -i game.chd -o game.cue</code>).</p></div>
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-PCEngine">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#install" data-id="install">Install</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#menu" data-id="menu">Menu</a></li><li><a href="#building-windows" data-id="building-windows">Building (Windows)</a></li><li><a href="#for-developers" data-id="for-developers">For developers</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
+<li>Copy the <code>machines/pcengine</code> and <code>machines/supergrafx</code> folders (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code> in each) to <code>/machines/</code> on the Next's SD card. The picture is the original white PC Engine; for a PC Engine Duo instead, rename <code>core_duo.nxi</code> to <code>core.nxi</code>.</li>
+<li>Put your HuCard images in <code>/pce/</code> (subfolders are fine).</li>
+<li>For CD games: put a System Card in <code>/pce/</code> as <code>syscard3.pce</code> or <code>cd_bios.rom</code>
+   (System Card 3.0 runs CD-ROM² and Super CD-ROM² games; a <code>cd_bios.rom</code> next to
+   a game's <code>.cue</code> is used for that game instead). Put each game's <code>.cue</code> and
+   <code>.bin</code> files together anywhere on the card. Saves go next to the <code>.cue</code> as
+   <code>&lt;game&gt;.sav</code> (the same 2 KB format as MiSTer's).</li>
+<li>SuperGrafx games: name them <code>.sgx</code> (a <code>.pce</code> always runs as a plain PC Engine) and start them on the <strong>SuperGrafx</strong> core.</li>
+<li>On the Next's cores screen, choose <strong>PC Engine</strong> or <strong>SuperGrafx</strong> and flash it (<strong>Update</strong> when replacing an older version).</li>
+</ol>
+<p>The menu opens at power-on (or the last HuCard starts straight away, see below).</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>Next joystick (2-button)</th>
+<th>Mega Drive pad</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-pad</td>
+<td>stick</td>
+<td>D-pad</td>
+<td>cursor keys</td>
+</tr>
+<tr>
+<td>I</td>
+<td>fire 1</td>
+<td>B</td>
+<td>X</td>
+</tr>
+<tr>
+<td>II</td>
+<td>fire 2</td>
+<td>C</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>fire 1 + fire 2 together</td>
+<td>Start</td>
+<td>Return</td>
+</tr>
+<tr>
+<td>Select</td>
+<td></td>
+<td>A</td>
+<td>Space or Tab</td>
+</tr>
+</tbody>
+</table>
+<p>Player 1 is the Next's right joystick port (swap it in the menu). Mega Drive
+pads need <strong>Mega Drive pads: on</strong> in the menu.</p>
+<p>The menu: the Next's <strong>Drive</strong> button, <strong>Extend + Enter</strong>, or <strong>F12</strong> on a PS/2
+keyboard. In the menu a joystick works too (fire 1 = choose, fire 2 = back).
+<strong>NMI</strong> resets the console; holding the Next's <strong>Reset</strong> for 2 seconds goes
+back to NextZXOS.</p></section><section class="pg" id="menu" data-title="Menu"><h2>Menu</h2><table>
+<thead>
+<tr>
+<th>Line</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game</td>
+<td>Choose a <code>.pce</code> / <code>.sgx</code> HuCard or a <code>.cue</code> CD</td>
+</tr>
+<tr>
+<td>Reset console</td>
+<td></td>
+</tr>
+<tr>
+<td>Multitap</td>
+<td>5 pads (two of them on the Next's ports); off for games that dislike it</td>
+</tr>
+<tr>
+<td>Mega Drive pads</td>
+<td>Scan Mega Drive pads (A = Select, Start = Run)</td>
+</tr>
+<tr>
+<td>Fire 1+2</td>
+<td>Run, or both buttons as themselves</td>
+</tr>
+<tr>
+<td>Player 1</td>
+<td>Right or left joystick port</td>
+</tr>
+<tr>
+<td>Scanlines</td>
+<td>off, 25 %, 50 %, 75 %</td>
+</tr>
+<tr>
+<td>Picture top</td>
+<td>Which PC Engine line is the top of the 480p picture</td>
+</tr>
+<tr>
+<td>HDMI audio</td>
+<td>off sends plain DVI, for screens that dislike HDMI</td>
+</tr>
+<tr>
+<td>HDMI video</td>
+<td>720p (1280x720, 60 Hz, each line tripled, 4:3 in the middle; the default) or 480p (720x480, 60 Hz). In 720p the VGA connector is off: pick 480p for a VGA monitor. In 15 kHz RGB mode HDMI is always 480p</td>
+</tr>
+<tr>
+<td>Arcade Card</td>
+<td>The Arcade Card's 2 MB for the games that use it (PC Engine core)</td>
+</tr>
+<tr>
+<td>CD seek time</td>
+<td>real (as the drive) or none (faster loading) (PC Engine core)</td>
+</tr>
+<tr>
+<td>Start last game</td>
+<td>At power-on, start the last game without the menu</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>/pce</code> folder can be on either of the Next's SD cards: the core uses SD0
+if it has <code>/pce</code>, otherwise SD1, and the top of a card's file list shows the
+other card as a folder. The VGA connector follows the Next's own setting
+(<code>scandoubler=0</code> in <code>/machines/next/config.ini</code>, on either card): 15 kHz RGB
+for SCART, otherwise 31 kHz.</p>
+<p>Settings are saved in <code>/pce/pcenext.cfg</code> (SuperGrafx core: <code>/pce/pcenext_sgx.cfg</code>).</p></section><section class="pg" id="building-windows" data-title="Building (Windows)"><h2>Building (Windows)</h2><p>Needs AMD Vivado (the free edition covers the XC7A35T). The menu firmware
+comes ready-built in <code>fw/fw.hex</code>.</p>
+<pre><code>cd C:/pcenext/vivado
+source build.tcl
+</code></pre>
+<p>The core is <code>vivado\build\pcenext.bit</code>: copy it to <code>/machines/pcengine/core3.bit</code>.</p>
+<p>The SuperGrafx core, in the same Tcl shell:</p>
+<pre><code>set argv sgx
+source build.tcl
+</code></pre>
+<p>It is <code>vivado\build_sgx\pcenext_sgx.bit</code>: copy it to <code>/machines/supergrafx/core3.bit</code>.
+(<code>set argv ""</code> before the next <code>source build.tcl</code> builds the PC Engine core again.)</p></section><section class="pg" id="for-developers" data-title="For developers"><h2>For developers</h2><pre><code>rtl/        MiSTer's TurboGrafx16 core (VHDL).  PCENext changes, all marked:
+            inferred RAMs and FIFOs instead of Altera's (dpram.vhd, cd/*_FIFO.vhd,
+            init files from tools/mif2hex.py), pce_top generics CD_SUPPORT,
+            AC_SUPPORT, POP_RAM, SGX_SUPPORT and RAM_EXT, 8 KB main RAM without SuperGrafx,
+            the PSG volume table as gain x level (no block RAM), latch-free
+            ALU defaults, psg.vhd's channel array split per process, two
+            aggregate/length fixes, the CD's ADPCM RAM moved out to SRAM, CD
+            FIFOs on block RAM (cd/fwft_fifo.vhd)
+next/       Next side: top level, MMCM clocks, SRAM, pads, 480p video + OSD + HDMI,
+            the PicoRV32 control CPU (from AmigaNext)
+fw/         control CPU firmware (make: PC Engine core, fw.hex; make SGX=1:
+            SuperGrafx core, fw_sgx.hex): SD card, HuCard and System Card loader, menu,
+            keyboard, and the CD drive (pcecd.c, ported from Main_MiSTer)
+sim/        Verilator simulation: sim/build.sh runs a test HuCard (sim/testrom.py)
+            from an SD image and writes frames (VDC tiles, pad read-back);
+            sim/cd_test.sh boots a System Card and a .cue
+tools/      pce_verilog.sh (VHDL -&gt; Verilog with GHDL, for Verilator),
+            mif2hex.py, mknxi.py and draw_pce.py / draw_pce_duo.py (the cores screen pictures: the original PC Engine, and a Duo as core_duo.nxi)
+vivado/     build.tcl, pcenext_ks3.xdc
+</code></pre>
+<p>How the video works: a PC Engine line lasts exactly two 480p lines because
+both clocks come from one MMCM VCO (clk_sys = VCO/22, pixel clock = VCO/35),
+so each line goes through a 4-line buffer and is shown twice, sampled at one
+per 3 clk_sys (720 samples per line). The 480p frame is re-aligned to the PC
+Engine frame once per frame. In 720p
+the output runs from a second pixel clock (74.02 MHz, a PLL after the MMCM,
+switched with a BUFGMUX); each PC Engine line is shown three times and its
+720 samples spread over 960 pixels. 720p falls up to ~15 PC Engine lines
+behind the console by the bottom of the picture, so the line buffer holds 16
+lines (three block RAMs); the frame is re-aligned once a frame as in 480p,
+with the frame's measured clocks shared out over 750 lines. The HDMI
+serialisers are OSERDESE2s, for both modes.</p>
+<p>SRAM (4 MB): HuCards at 0. In CD mode the Arcade Card's 2 MB at 0, CD RAM and
+Super CD RAM at 0x200000, the System Card at 0x300000 and the ADPCM RAM at
+0x340000. The SuperGrafx core has no CD unit; its 32 KB work RAM (block RAM
+in the PC Engine core) is in SRAM at 0x3F8000, through the CD RAM port, so
+the second VDC's 64 KB VRAM fits in block RAM. The firmware answers the CD unit's SCSI commands as Main_MiSTer
+does on MiSTer's ARM, through registers 0x20-0x25 of the control CPU.</p>
+<p>GPL-3.0, as the TurboGrafx16 core.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

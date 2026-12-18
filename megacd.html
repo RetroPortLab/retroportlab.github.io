@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTMegaCD read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTMegaCD read me</p>
+  <h1>NEXTMegaCD: Mega Drive + Mega CD for the ZX Spectrum Next KS3</h1>
+  <div class="intro"><p>NEXTMegaCD turns a ZX Spectrum Next KS3 (board Issue 5) into a Mega Drive with
+a Mega CD attached. It runs as a core of its own, started from the Next's
+"Select Core" screen, with its own on-screen menu for choosing discs and
+settings. It is a port of MiSTer's MegaCD core (by srg320, on the Genesis
+core by Gregory Estrade and Sorgelig) to the Next, by Tyke (Retro Port
+Lab).</p>
+<p><img alt="NEXTMegaCD" src="https://raw.githubusercontent.com/RetroPortLab/ZXNEXT-MegaCD/main/assets/core_megacd.png" /></p>
+<blockquote>
+<p><strong>0.68:</strong> each game keeps its own saves, as on MiSTer (0.66), and the
+buttons can be remapped to any key or pad button from the menu (Controls &gt;
+Remap buttons). Played on a real KS3 since 0.65: Mega CD games from
+<code>.cue</code> / <code>.bin</code> or <code>.chd</code> (decoded on the Next's Pi accelerator, with
+smooth CD audio and FMV), and Mega Drive cartridges with their save RAM.
+Coming from a test build? Delete <code>\megacd\nextmegacd.cfg</code> first: see
+<a href="#installing">Installing</a>.</p>
+</blockquote></div>
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-MegaCD/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-MegaCD">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#what-it-does" data-id="what-it-does">What it does</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#chd-discs" data-id="chd-discs">CHD discs</a></li><li><a href="#fitting-the-fpga" data-id="fitting-the-fpga">Fitting the FPGA</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="what-it-does" data-title="What it does"><h2>What it does</h2><ul>
+<li>The Mega Drive: 68000, Z80, VDP, YM2612 and PSG, from MiSTer's core.</li>
+<li>The Mega CD: the sub 68000, the gate array with its graphics engine
+  (rotation and scaling), the CD controller, the RF5C164 PCM sound, and CD
+  audio tracks.</li>
+<li>Mega Drive cartridges too: <code>.md</code> and <code>.gen</code> files up to 3 MB (no mappers,
+  no SVP), chosen from the same list as the discs. A cartridge's save RAM
+  (0.60) is kept next to it as a <code>.srm</code> file of the same name, written a
+  moment after the game saves.</li>
+<li>Discs as <code>.cue</code> + <code>.bin</code>: one <code>.bin</code> for the whole disc, or one per track.
+  Data tracks of 2048 or 2352 bytes a sector; up to 99 tracks a disc.</li>
+<li>Discs as <code>.chd</code> (0.20), with the Next's Raspberry Pi accelerator doing the
+  decoding: see <a href="#chd-discs">CHD discs</a>.</li>
+<li>The Mega CD BIOS from the SD card (not included), chosen in the menu: any
+  <code>.bin</code> or <code>.rom</code> file (128 KB; a byte-swapped dump is turned round). With
+  none chosen, a <code>cd_bios.rom</code> next to a disc is used for that disc, else
+  <code>\megacd\boot.rom</code>.</li>
+<li>The backup RAM (game saves), one per game as on MiSTer (0.66): kept next
+  to the disc as <code>&lt;game&gt;.brm</code>, written a moment after the game saves. Every
+  disc of a multi-disc game shares one (" (Disc N)" is left out of the
+  name). A new one starts formatted and empty. With no disc in (the BIOS's
+  own screen) the shared <code>\megacd\backup.brm</code> is used.</li>
+<li>Region: from the BIOS, or set to USA, Europe or Japan.</li>
+<li>Multi-disc games: choosing another disc from the same folder swaps the
+  disc in the running console, as opening the tray would.</li>
+<li>HDMI at 1280 x 720 (the default), 720 x 480, or 720 x 576 at 50 Hz for PAL
+  games, with sound; VGA at 31 kHz,
+  or 15 kHz RGB for a SCART television. H32 and H40 modes fill the same
+  width, as on a television. Scanlines at 25, 50 or 75 %.</li>
+<li>Two joystick ports: Mega Drive 3- and 6-button pads, or Atari-style sticks;
+  the Next's keyboard or a PS/2 keyboard.</li>
+</ul></section><section class="pg" id="what-you-need" data-title="What you need"><h2>What you need</h2><ul>
+<li>A ZX Spectrum Next KS3, board Issue 5, with 4 MB of RAM.</li>
+<li>An SD card with the Next's system on it, as you already use.</li>
+<li>An HDMI or VGA screen.</li>
+<li>A Mega Drive pad (6-button is best) or a joystick; the keyboard also works.</li>
+<li>A Mega CD BIOS and your own disc images. None are included.</li>
+</ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+<li>Copy the release's <code>machines\megacd</code> folder to <code>\machines\megacd</code> on the
+   Next's SD card (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code> and <code>mcdpi.gz</code>).</li>
+<li>Copy the release's <code>megacd</code> folder to the root of the card, as <code>\megacd</code>.
+   <strong>This folder must exist.</strong> The core keeps its settings and the backup RAM
+   there and does not create it.</li>
+<li>Put the BIOS in <code>\megacd</code> (any name ending <code>.bin</code> or <code>.rom</code>) and choose it
+   with <strong>BIOS</strong> in the menu, or name it <code>boot.rom</code> and it is used as it is.</li>
+<li>Put your discs in <code>\megacd</code>, one folder per game is tidiest.</li>
+<li>Open the Next's <strong>Select Core</strong> screen and choose <strong>Mega CD</strong>.</li>
+</ol>
+<p><strong>Updating, or coming from a test build:</strong> copy the new <code>machines\megacd</code>
+folder over the old one (the core and its <code>mcdpi.gz</code> go together). If you
+ran any build before 0.65, delete <code>\megacd\nextmegacd.cfg</code> once: 0.63 and
+0.64 could save a damaged settings file, which then upset any version (discs
+not starting, "CLOSE THE CD DOOR", CD audio stopping). Your saves in
+<code>backup.brm</code> are not affected by this.</p>
+<p><strong>Saves from before 0.66</strong> are in the shared <code>\megacd\backup.brm</code>, which
+every game used. From 0.66 each game has its own <code>&lt;game&gt;.brm</code> next to its
+disc, starting empty. To keep a game's old saves, copy <code>backup.brm</code> next to
+its disc and rename it after the disc (for example <code>Sonic CD (USA).brm</code> next
+to <code>Sonic CD (USA).chd</code>). The RAM cartridge's <code>ramcart.brm</code> likewise becomes
+<code>&lt;game&gt;.cart.brm</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\machines\megacd\core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code></td>
+<td>The core, its name and its picture for the cores screen</td>
+</tr>
+<tr>
+<td><code>\megacd\boot.rom</code></td>
+<td>The Mega CD BIOS when none is chosen in the menu (not included)</td>
+</tr>
+<tr>
+<td><code>\machines\megacd\mcdpi.gz</code></td>
+<td>The Pi's half of CHD support (0.20), sent to the Pi when needed</td>
+</tr>
+<tr>
+<td><code>\megacd\&lt;game&gt;\&lt;game&gt;.cue</code>, <code>.bin</code></td>
+<td>A disc</td>
+</tr>
+<tr>
+<td><code>\megacd\&lt;game&gt;\&lt;game&gt;.chd</code></td>
+<td>A disc as a CHD (needs the Pi accelerator)</td>
+</tr>
+<tr>
+<td><code>\megacd\&lt;game&gt;\cd_bios.rom</code></td>
+<td>A BIOS for that game only (optional)</td>
+</tr>
+<tr>
+<td><code>\megacd\nextmegacd.cfg</code></td>
+<td>Settings, written by the core</td>
+</tr>
+<tr>
+<td><code>\megacd\&lt;game&gt;\&lt;game&gt;.brm</code></td>
+<td>That game's backup RAM (0.66), written by the core</td>
+</tr>
+<tr>
+<td><code>\megacd\&lt;game&gt;\&lt;game&gt;.cart.brm</code></td>
+<td>That game's backup RAM cartridge, if it is on</td>
+</tr>
+<tr>
+<td><code>\megacd\backup.brm</code></td>
+<td>The backup RAM with no disc in, written by the core</td>
+</tr>
+<tr>
+<td><code>\megacd\&lt;game&gt;\&lt;game&gt;.srm</code></td>
+<td>A Mega Drive cartridge's save RAM, written by the core</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><ol>
+<li>Start <strong>Mega CD</strong> from the Select Core screen. The console starts with the
+   last disc (or the BIOS's own screen if there is none) and the menu opens if
+   no disc is in.</li>
+<li>Choose <strong>Disc</strong>, move to a <code>.cue</code> or <code>.chd</code> and press Enter or fire. The console
+   starts with it.</li>
+<li>To get back to the menu at any time, press the Next's <strong>Drive</strong> button,
+   <strong>Extend + Enter</strong>, <strong>F12</strong> on a PS/2 keyboard, or <strong>Start + Z</strong> on a
+   6-button Mega Drive pad. The same again closes it.</li>
+<li><strong>Reset console</strong> restarts; <strong>Eject disc</strong> takes the disc out.</li>
+</ol></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disc</td>
+<td>Opens the disc list (<code>.cue</code> files)</td>
+</tr>
+<tr>
+<td>Eject disc</td>
+<td>Takes the disc out (the BIOS's CD player then shows no disc)</td>
+</tr>
+<tr>
+<td>Reset console</td>
+<td>Restarts the console</td>
+</tr>
+<tr>
+<td>BIOS</td>
+<td>Opens a list of BIOS files (<code>.bin</code>, <code>.rom</code>, up to 256 KB) and restarts the console with the one chosen, kept in the settings. Left goes back to <code>boot.rom</code></td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Mega Drive pads on or off, 3- or 6-button pads for games, which port is player 1, <strong>Remap buttons</strong> (0.67)</td>
+</tr>
+<tr>
+<td>Console options</td>
+<td>Sprite limit (normal / high), FM chip (YM2612 / YM3438), CRAM dots, backup RAM cartridge (128 KB, kept per game as <code>&lt;game&gt;.cart.brm</code>), border (the VDP's border, framed as a TV shows it), composite blend, H32 width (stretched / narrow as a TV), 720p scaling (smooth / sharp whole pixels), audio filter (off / soft ~5 kHz / Model 1-like ~3.6 kHz), audio boost (off / x2 / x4)</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>Auto (as the BIOS says), USA, Europe (PAL 50 Hz) or Japan</td>
+</tr>
+<tr>
+<td>Aspect ratio</td>
+<td>At 720p: 4:3, or wider. 480p is always 4:3</td>
+</tr>
+<tr>
+<td>Scanlines</td>
+<td>Off, 25 %, 50 % or 75 %</td>
+</tr>
+<tr>
+<td>HDMI audio</td>
+<td>On, or off to send plain DVI</td>
+</tr>
+<tr>
+<td>HDMI video</td>
+<td>720p (the default on a new install; the VGA connector is off at 720p; standard 750-line 720p60 from 0.35, 720p50 for PAL games), 480p, or 480p with PAL games at 720 x 576p 50 Hz (0.34)</td>
+</tr>
+<tr>
+<td>VGA</td>
+<td>As the Next is set up, 31 kHz, or 15 kHz RGB</td>
+</tr>
+<tr>
+<td>Start last disc</td>
+<td>Starts the last disc at power-on</td>
+</tr>
+<tr>
+<td>Exit menu</td>
+<td>Back to the game</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>A Mega Drive pad works as itself. Keyboard (cursor keys move), by default:</p>
+<table>
+<thead>
+<tr>
+<th>Mega Drive</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>C</td>
+<td>X</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Q</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>S</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>W</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Return</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Space</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remap buttons</strong> (Controls, 0.67) lists the twelve Mega Drive buttons, each
+with its key and its pad button. Choose one and press the key or pad button
+you want for it: the menu listens for either, and the first one pressed
+wins (Esc cancels). Each button has one key (for player 1) and one pad
+button (for both pads, so a pad's B and C can be swapped, or Start moved to
+another button). Pads as wired go straight to the console; once a pad
+button is remapped, the core's little CPU makes the pads from the buttons
+(0.68: the remap in the FPGA's own logic did not fit), quick enough for
+games but it can lag during a save to the SD card. <strong>Defaults</strong> puts everything back. The choices are kept in
+<code>nextmegacd.cfg</code> (<code>keys=</code> and <code>pads=</code>).</p>
+<p>The Next's <strong>NMI</strong> button resets the console; holding its <strong>Reset</strong> button for
+two seconds goes back to NextZXOS.</p></section><section class="pg" id="chd-discs" data-title="CHD discs"><h2>CHD discs</h2><p>A <code>.chd</code> is a compressed disc image (MAME's format, made with <code>chdman
+createcd</code>). Its hunks are packed with LZMA, Deflate and FLAC, far too much
+for the core's own little CPU and its 52 KB of RAM, so 0.20 hands the
+decoding to the Next's Raspberry Pi Zero accelerator, the way the Next's
+own tools use it:</p>
+<ul>
+<li>The <code>.chd</code> stays on the Next's SD card, with your other discs. Nothing has
+  to be put on the Pi's card.</li>
+<li>The first time a <code>.chd</code> is chosen after the Next is switched on, the core
+  types into the Pi's serial console (NextPi's <code>SUP&gt;</code> prompt), copies
+  <code>\machines\megacd\mcdpi.gz</code> across into the Pi's memory (<code>/dev/shm</code>,
+  0.63; <code>/tmp</code> if that can't run programs; about 12 seconds at the
+  console's 115,200 baud) and starts it. Nothing is written to the Pi's
+  own card. If it can't start, the message says where it stopped and the
+  last thing the Pi said. Any <code>mcdpi</code> still running from before is stopped
+  first (0.64).</li>
+<li><code>mcdpi</code> keeps the <code>.chd</code>'s bytes in the Pi's RAM as they come (at most
+  200 MB, always leaving 150 MB free: NextPi's own files live in its RAM
+  too), so CD audio and video don't wait on the Next's SD card. After that the core and the
+  Pi talk at 3 Mbit/s. The Pi keeps <code>mcdpi</code> until it is switched off, so
+  later discs start at once.</li>
+<li><code>mcdpi</code> (source in <code>pi/</code>, built on libchdr) asks the core for the parts of
+  the file it needs, decodes them, and sends back each sector whole. The FPGA
+  hands sectors straight to the CD controller, so they never pass through
+  the core CPU's RAM.</li>
+<li>Flow control (0.37): the Pi's serial port can't always take 2.8 Mbit/s
+  without dropping bytes, so <code>mcdpi</code> turns on its auto-RTS (the Pi's GPIO 17,
+  the Next's <code>accel_io[17]</code>), which says "full" when 4 bytes are waiting, and
+  the FPGA holds the next byte until it clears. Before 0.37 the core slowed
+  down after each lost piece instead, which made CD audio late.</li>
+<li>While a <code>.chd</code> is in, the core pings the Pi every 20 seconds. A minute
+  after the last ping (another core started, say) <code>mcdpi</code> gives the Pi's
+  console back.</li>
+</ul>
+<p>It needs a Next with the Pi accelerator, at its <code>SUP&gt;</code> console (NextPi, or
+Alpine Next). If the Pi doesn't answer, the menu says "No answer from the
+Pi"; if mcdpi doesn't start, it says <code>mcdpi X:</code> with the step it stopped at
+and the last thing the Pi printed (P its prompt, A admin mode, D a folder it
+can run mcdpi from, H the check for a copy already there, F <code>mcdpi.gz</code> not
+on the Next's card, U the copy, W unpacking it, S starting it, C the fast
+link). <code>.cue</code> / <code>.bin</code> discs work without the Pi.</p></section><section class="pg" id="fitting-the-fpga" data-title="Fitting the FPGA"><h2>Fitting the FPGA</h2><p>The KS3's XC7A35T has 20,800 LUTs and 50 block RAMs. The first complete
+synthesis (0.7) came to 21,885 LUTs against 20,800: 5 %
+over. Measured, the big parts were the two 68000s (3,500 each), the Z80
+(1,550), the YM2612 (1,800) and its interpolating mixer (950), the gate
+array (1,500), the control CPU (2,450) and the video (3,850, of which 1,050
+was the line buffer built from LUTs by mistake).</p>
+<p>0.8 takes out about 2,350:</p>
+<ol>
+<li>The line buffer in a block RAM, as intended (1,050).</li>
+<li>The FM and PSG mixed by a plain sum at the master clock instead of
+   jt12_genmix's up-sampler (950); the sound goes out at 48 kHz anyway.</li>
+<li>The control CPU without its hardware divider (370): the firmware divides
+   in software.</li>
+</ol>
+<p>If more is ever needed: the 15 kHz RGB output and 720p, the Mega Drive's
+unused input devices; and the plan from the start, the Mega CD side on the
+Next's Raspberry Pi Zero.</p>
+<p>Block RAM fits easily (26 of 50 in 0.7): the word RAM (256 KB) and PCM RAM (64 KB), which
+MiSTer keeps in block RAM, are in the KS3's SRAM here.</p></section><section class="pg" id="building-from-source" data-title="Building from source"><h2>Building from source</h2><p>Double-click <code>build_all_0.69.bat</code> (Vivado 2020.2 or newer, the free edition).
+It builds <code>vivado\build\nextmegacd.bit</code>, copies it to a Next SD card it finds
+(a drive with <code>TBBLUE.FW</code>) as <code>\machines\megacd\core3.bit</code>, and makes
+<code>release\NEXTMegaCD_0.69.zip</code>.</p>
+<p>The menu firmware (<code>fw/</code>) comes ready-built in <code>fw/hex</code>. To rebuild it you
+need clang and ld.lld: <code>make -C fw</code>. The build measures the firmware's
+deepest stack (<code>fw/tools/stack_peak.py</code>, 0.65) and stops if it would not fit
+with 64 bytes to spare. The Pi's program (<code>pi/</code>) comes
+ready-built as <code>sdcard\machines\megacd\mcdpi.gz</code>; to rebuild it you need
+zig (<code>pip install ziglang</code>): <code>make -C pi</code>.</p></section><section class="pg" id="how-it-works" data-title="How it works"><h2>How it works</h2><ul>
+<li><code>rtl/</code> is MiSTer's MegaCD core: <code>GEN</code> the Mega Drive, <code>MCD</code> the Mega CD,
+  <code>FX68K</code> the 68000. Changes for the Next: <code>next_ram.vhd</code> replaces Altera's
+  block RAMs; the gate array's word RAM and the PCM's RAM ports wait for the
+  SRAM (<code>MCD/ASIC.vhd</code>, <code>MCD/PCM.vhd</code>, <code>MCD/MCD.vhd</code>, marked NEXTMegaCD).</li>
+<li><code>next/megacdnext_core.v</code> joins them: one SRAM controller for the BIOS,
+  PRG-RAM, word RAM, PCM RAM and work RAM; the backup RAM; the pads.</li>
+<li><code>next/clocks_md.v</code>: the master clock is 53.811 MHz, 0.22 % above a real
+  NTSC console's, so that a console line is exactly two 480p lines and the
+  picture needs no frame buffer (<code>next/video_md.v</code>). 720p (0.35) is CEA-861's
+  750-line frame, locked to the console's: lines of 1648 / 1649 clocks
+  (60.05 Hz; PAL games 1969 / 1970, 50.27 Hz, sent as 720p50), each console
+  line shown on two or three output lines (2.86 on average); the hsync ends
+  220 clocks before each line, the odd clock in the front porch (0.36), and
+  scanlines are shared between two lines where a console line ends (0.36).</li>
+<li><code>fw/</code> is the control CPU's firmware. <code>fw/mcd.c</code> plays the CD drive the way
+  MiSTer's ARM side does (Main_MiSTer's <code>megacdd.cpp</code>): it answers the drive
+  commands, reads sectors from the <code>.bin</code> files and feeds the CD controller.
+  <code>fw/pi.c</code> and <code>pi/mcdpi.c</code> are the two ends of the Pi link for <code>.chd</code>
+  discs (0.20); the FPGA side is in <code>next/host_soc.v</code> (registers 0x33 and
+  0x34).</li>
+</ul></section><section class="pg" id="licence" data-title="Licence"><h2>Licence</h2><p>GPL-3.0, as MiSTer's core: see <code>LICENSE</code> and <code>rtl/LICENSE.MiSTer</code>. The Mega CD
+BIOS and games are not included and are not covered by it.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

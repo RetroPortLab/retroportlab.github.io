@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTMTX read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTMTX read me</p>
+  <h1>NEXTMTX: Memotech MTX500/512 for the ZX Spectrum Next KS3</h1>
+  <div class="intro"><p>NEXTMTX turns a ZX Spectrum Next KS3 (board Issue 5) into a Memotech MTX512.
+It is a port of MiSTer's <a href="https://github.com/MiSTer-devel/Memotech_MiSTer">Memotech_MiSTer</a>
+core (based on Andy Key's REMEMOTECH), by Mike Cottrell. This is version 0.2.</p>
+<p><strong>New in 0.2:</strong> fussy SD cards (retries, a CRC check on what is read, and an
+automatic slower clock for a card that fails); <strong>Start + Z</strong> on a 6-button Mega Drive
+pad opens and closes the menu; "Mega Drive pads" is on by default, so wireless
+receivers such as the 8BitDo M30 2.4G work as plugged in; long file names scroll on
+the selected line; and the Next's cores screen shows the version after the core's name. The HDMI
+output also takes a new line length only when two lines in a row agree, so a mode change
+can no longer leave it without sound.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine</td>
+<td>Z80A at 4 MHz (or 5, 6.25, 8.33 MHz), Z80 CTC, TMS9929A video, SN76489A sound, 64K or 320K RAM</td>
+</tr>
+<tr>
+<td>ROMs</td>
+<td>OS, BASIC, ASSEM, ROM 2 (HiSoft Pascal and others), from the SD card (<strong>not included</strong>)</td>
+</tr>
+<tr>
+<td>Tapes</td>
+<td><code>.mtx</code> (instant load) and <code>.wav</code> (played in real time); SAVE to a 64 KB <code>.mtx</code> save tape</td>
+</tr>
+<tr>
+<td>Discs</td>
+<td>The SDX disc system (FDC 05, WD1793), two drives, <code>.mfl</code> / <code>.dsk</code> / <code>.mfloppy</code> images, read and write</td>
+</tr>
+<tr>
+<td>80 columns</td>
+<td>The 80 column board and <strong>CP/M 2.2</strong> from the SDX, as on MiSTer</td>
+</tr>
+<tr>
+<td>MFX</td>
+<td>Andy Key's <strong>MFX</strong> card (as MEMU has it): 80 column VGA screen with its own font and palette, an SD card for CP/M drives (an image file), 512K more RAM, the clock and the maths accelerator</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>HDMI 640 x 480 at 60 Hz (or 50 Hz), with sound; the same picture on VGA; scanlines; normal or Marat palette</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Next keyboard, PS/2 keyboard, two joysticks (Atari 2-button or Mega Drive pads)</td>
+</tr>
+</tbody>
+</table>
+<p>Not on the Next: the Communications board's serial port (DART), and the
+Speculator (switched off in MiSTer's public build too).</p></div>
+  <div class="links"><a class="btn alt" href="https://github.com/RetroPortLab">Retro Port Lab on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#install" data-id="install">Install</a></li><li><a href="#the-mfx-card" data-id="the-mfx-card">The MFX card</a></li><li><a href="#keys" data-id="keys">Keys</a></li><li><a href="#menu" data-id="menu">Menu</a></li><li><a href="#building-windows" data-id="building-windows">Building (Windows)</a></li><li><a href="#for-developers" data-id="for-developers">For developers</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
+<li>Copy <code>sdcard/machines/memotech</code> (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code>) to <code>/machines/</code> on the Next's SD card. <code>build_all.bat</code> does this for you when it finds the card.</li>
+<li>Make a folder <code>/mtx</code> on the card and put your own Memotech ROMs in it, as on MiSTer (<code>games/MTX512</code>):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boot.rom</code></td>
+<td>the OS ROM, 8 KB (a 24 KB OS + BASIC + ASSEM file works too, up to 64 KB with the SDX ROM and ROM 2)</td>
+</tr>
+<tr>
+<td><code>boot1.rom</code></td>
+<td>BASIC, 8 KB</td>
+</tr>
+<tr>
+<td><code>boot2.rom</code></td>
+<td>ASSEM, 8 KB (optional)</td>
+</tr>
+<tr>
+<td><code>boot3.rom</code></td>
+<td>the SDX ROM, 8 KB (optional: switches the disc system on). 24 KB: SDX ROM, 80 column character ROM, CP/M bootstrap PROM (see MiSTer's <code>tools/make_boot3_rom.py</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>docs/MiSTer_GUIDE.txt</code> lists the MD5 checksums of the ROMs that were used to test the MiSTer core.
+3. Tapes, save tapes and disc images can go anywhere on the card (<code>/mtx</code> is where the menu starts). MiSTer's release package has blank SDX discs (<code>BLANK_SDX.mfl</code>) and a blank save tape (<code>BLANK.mtx</code>).
+4. On the Next's cores screen choose <strong>Memotech MTX</strong> and flash it.</p>
+<p>The MTX starts in BASIC once the ROMs are loaded. With no ROMs the menu opens and says so.</p></section><section class="pg" id="the-mfx-card" data-title="The MFX card"><h2>The MFX card</h2><p>The MFX (Multi-Function eXpansion) is a modern Memotech add-on. NEXTMTX has it
+as MEMU emulates it: everything but the network chip.</p>
+<ol>
+<li>Put the MFX's flash image <code>mfx.rom</code> in <code>/mtx</code>.</li>
+<li>Put an SD card image somewhere on the card, for example <code>/mtx/SDMaster_240101.bin</code> (8 MB, CP/M drives B: to E:).</li>
+</ol>
+<p>Both files are free from Andy Key's MEMU on GitHub: <code>run_time/roms/mfx.rom</code> and <code>run_time/disks/SDMaster_240101.bin</code> (github.com/Memotech-Bill/MEMU). primrosebank.net has more SD images.
+3. Menu → <strong>MFX card</strong>: switch it on (the ROMs reload and the MTX resets), then choose the <strong>SD card</strong> image.
+4. Hold <strong>C</strong> while the MTX resets for CP/M (the MFX's bootstrap: "Reset C - CPM mode", "Reset M - MTX mode").</p>
+<p>With the MFX on, the OS, BASIC, ASSEM and the MFX's own ROMs 4-6 all come
+from <code>mfx.rom</code>; the SDX disc system is off (the MFX has its own CP/M); the RAM
+is 576K. <strong>Picture</strong>: <em>auto</em> shows the MFX's 80 column screen once the
+MFX has been set up and the MTX's own VDP screen otherwise; <em>VDP</em> and <em>MFX</em>
+hold one. The MFX font starts as the 80 column character ROM (if you have one)
+or a plain font, as the real card; CP/M loads its own.</p>
+<p>The SD image is written to, as a real card would be (the bootstrap writes its
+first sector back as it boots). The clock keeps its time in <code>mtxnext.cfg</code>.</p></section><section class="pg" id="keys" data-title="Keys"><h2>Keys</h2><table>
+<thead>
+<tr>
+<th>Next</th>
+<th>MTX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAPS SHIFT</td>
+<td>SHIFT</td>
+</tr>
+<tr>
+<td>SYMBOL SHIFT + key</td>
+<td>the symbol printed on the key (SS+P <code>"</code>, SS+L <code>=</code>, SS+Z <code>:</code>, SS+O <code>;</code> and so on)</td>
+</tr>
+<tr>
+<td>Cursor keys</td>
+<td>the cursor keys (as on the MTX, up and down don't move the cursor while you edit a BASIC line: that line is one line however long)</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>BackSpace (BS then DEL, as on MiSTer)</td>
+</tr>
+<tr>
+<td>BREAK</td>
+<td>BRK</td>
+</tr>
+<tr>
+<td>EDIT</td>
+<td>ESC</td>
+</tr>
+<tr>
+<td>GRAPH</td>
+<td>CTRL</td>
+</tr>
+<tr>
+<td>TRUE VIDEO</td>
+<td>TAB</td>
+</tr>
+<tr>
+<td>INV VIDEO</td>
+<td>DEL</td>
+</tr>
+<tr>
+<td>CAPS LOCK</td>
+<td>ALPHA LOCK</td>
+</tr>
+<tr>
+<td>EXTEND + 1 ... 8</td>
+<td>F1 ... F8</td>
+</tr>
+</tbody>
+</table>
+<p>A PS/2 keyboard works as on MiSTer (a UK PC keyboard, MEMU's layout: see
+<code>docs/MiSTer_GUIDE.txt</code>). <strong>F12</strong> on it opens the menu.</p>
+<p>The menu: the Next's <strong>Drive</strong> button, <strong>EXTEND + ENTER</strong>, or F12. In the
+menu a joystick works too (fire 1 = choose, fire 2 = back). <strong>NMI</strong> resets the
+MTX; holding the Next's <strong>Reset</strong> for 2 seconds goes back to NextZXOS.</p>
+<p>Joysticks are wired into the MTX's keyboard as on the real machine. Player 1
+is the Next's right joystick port (swap it in the menu).</p></section><section class="pg" id="menu" data-title="Menu"><h2>Menu</h2><table>
+<thead>
+<tr>
+<th>Line</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tape</td>
+<td>Put in a <code>.mtx</code> or <code>.wav</code> tape, then type <code>LOAD ""</code></td>
+</tr>
+<tr>
+<td>Play / pause, Rewind, Eject</td>
+<td>the tape player (it also runs by itself when the MTX switches its motor on, see Machine)</td>
+</tr>
+<tr>
+<td>Save tape</td>
+<td>The 64 KB <code>.mtx</code> file that SAVE writes to. <strong>New save tape</strong> makes <code>/mtx/SAVEnn.mtx</code></td>
+</tr>
+<tr>
+<td>SDX disc A, B</td>
+<td>Disc images. <strong>New disc</strong> copies <code>/mtx/BLANK_SDX.mfl</code> to <code>/mtx/DISCnn.mfl</code></td>
+</tr>
+<tr>
+<td>Type ROM 3 now</td>
+<td>types <code>ROM 3</code> (after changing discs)</td>
+</tr>
+<tr>
+<td>Reset MTX</td>
+<td></td>
+</tr>
+<tr>
+<td>MFX card</td>
+<td>On / off, the SD card image, which picture to show</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>CPU speed, RAM (64K / 320K), ROM 2, tape auto-play, WAV tapes (fast load / real time), disc ROM (SDX BASIC / CP/M), CP/M video, 80 column character ROM, SDX ROM slot (3 or 5), type ROM 3 when disc A is mounted, joysticks</td>
+</tr>
+<tr>
+<td>Video and sound</td>
+<td>60 or 50 Hz, palette, scanlines, HDMI audio (off sends plain DVI)</td>
+</tr>
+</tbody>
+</table>
+<p>The menu remembers its settings, the discs and the save tape in <code>/mtx/mtxnext.cfg</code>.
+The <code>/mtx</code> folder can be on either of the Next's SD cards (SD0 first).</p>
+<p><strong>WAV tapes</strong> load fast: the menu reads the WAV the way the MTX's own tape
+routine would (the leader, the start pulse, the bits by their length) and
+gives the core the bytes, so <code>LOAD ""</code> is instant, as with a <code>.mtx</code>. Reading
+takes about a fifth of the tape's playing time (the menu shows the KB read).
+A WAV that is not an MTX tape, or one it can't read cleanly, is played in
+real time as before: 8-bit mono, a long one at a lower sample rate (never
+below 11 kHz) so it fits in the 3.25 MB of tape memory. <strong>Machine → WAV
+tapes → real time</strong> always plays them, for a tape the fast load gets wrong.</p>
+<p>The 50 Hz picture is 640 x 480 at 50 Hz (as MiSTer's), which some HDMI
+screens don't show: 60 Hz is the default.</p></section><section class="pg" id="building-windows" data-title="Building (Windows)"><h2>Building (Windows)</h2><p>Double-click <code>build_all.bat</code>. It finds Vivado (the free edition covers the
+XC7A35T), builds <code>vivado\build\mtxnext.bit</code> and copies it to any Next SD card
+it finds, as <code>\machines\memotech\core3.bit</code>. The menu firmware comes
+ready-built in <code>fw/fw.hex</code>.</p>
+<p>By hand, in the Vivado Tcl shell:</p>
+<pre><code>cd C:/memotechnext/vivado
+source build.tcl
+</code></pre></section><section class="pg" id="for-developers" data-title="For developers"><h2>For developers</h2><pre><code>rtl/        MiSTer's Memotech core (VHDL and SystemVerilog).  NEXTMTX changes, all marked:
+            mtx.vhd's RamRom memory moved out to ports (it lives in the Next's SRAM),
+            every VHDL case complete (Vivado), one non-standard VHDL expression,
+            T80's ALU instance renamed, four never-pressed keyboard places held up
+next/       mfx.v: the MFX card. The video (ports 28-3F) is in hardware; the SD card,
+            clock, FIFO and maths accelerator (ports 70-73, A0-A5, D4-DA) are in the
+            firmware (fw/mfx.c, from MEMU): OUTs go through a FIFO, INs wait for the answer
+next/       Next side: top level, MMCM clocks, SRAM (sram_mtx.v), 640x480 video + OSD + HDMI,
+            the PicoRV32 control CPU (from AmigaNext / PCENext) and hps_emu.v,
+            MiSTer's hps_io done in hardware and firmware
+fw/         control CPU firmware: SD card, the menu, the keyboards, the ROM files and
+            WAV tapes (wavdec.c: read as the MTX OS reads them, into a .mtx),
+            tapes (MiSTer's ioctl), the disc images and save tape (MiSTer's sd_rd/sd_wr blocks)
+sim/        Verilator simulation: sim/build.sh runs a test ROM (sim/testrom.asm, built
+            with pasmo) that checks RAM, the expansion RAM, sound, SDX read and write,
+            SAVE and the .mtx tape stream; WAV=1 plays a WAV tape
+tools/      mtx_verilog.sh (VHDL -&gt; Verilog with GHDL, for Verilator), mknxi.py and
+            draw_mtx.py (the cores screen picture), MiSTer's ROM and disc tools
+vivado/     build.tcl, mtxnext_ks3.xdc
+</code></pre>
+<p>The control CPU stands in for MiSTer's ARM through registers 0x30-0x3F
+(<code>next/hps_emu.v</code>): files are sent byte by byte as ioctl downloads (the
+ROMs with indexes 0x00/0x40/0x80/0xC0, ROM 2 0x02, the character ROM 0x03,
+tapes 0x01/0x41), images are mounted on the three virtual drives (0 save
+tape, 1 and 2 the SDX discs) and their 512-byte block requests answered from
+FatFs, and key events go in as MiSTer's <code>ps2_key</code>. The status word (register
+0x1C) is MiSTer's menu bits.</p>
+<p>SRAM (4 MB): the MTX's 128 KB of RAM and ROM pages at 0 (MiSTer: on-chip),
+the expansion RAM (256 KB, or 512 KB for the MFX) at 0x40000 (MiSTer: SDRAM),
+the tape from 0xC0000 (MiSTer: DDR3). The MTX reads its memory whenever its address changes, well
+inside a Z80 cycle even at 8.33 MHz.</p>
+<p>GPL-2.0, as the Memotech_MiSTer core (see <code>LICENSE</code>). The Next-side files
+are GPL-2.0-or-later here; the HDMI transmitter (<code>next/hdmi</code>) is MIT and
+PicoRV32 ISC. The Memotech ROMs are not part of this and are not included.</p>
+<p>Credits: Andy Key (REMEMOTECH, MEMU), the RW FPGA devel Team (Rememotech-Mister),
+the Memotech_MiSTer authors, Daniel Wallner and the T80 authors, Sameer Puri
+(hdl-util/hdmi), Claire Wolf (PicoRV32), ChaN (FatFs), Memotech Ltd.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTNES read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTNES read me</p>
+  <h1>NEXTNES: the NES / Famicom for the ZX Spectrum Next KS3</h1>
+  <div class="intro"><p>NEXTNES turns a ZX Spectrum Next KS3 (board Issue 5) into an NES / Famicom,
+with the Famicom Disk System and NSF music. It runs as a core of its own,
+started from the Next's "Select Core" screen, with its own on-screen menu for
+choosing games and settings. It is a port of the
+<a href="https://github.com/mist-devel/nes">MiST NES core</a> (Ludvig Strigeus's fpganes
+with the changes from <a href="https://github.com/MiSTer-devel/NES_MiSTer">NES_MiSTer</a>)
+to the Next, by Mike Cottrell (Retro Port Lab).</p>
+<p><img alt="NEXTNES" src="https://raw.githubusercontent.com/RetroPortLab/ZXNEXT-NES/main/assets/core_nes.png" /></p></div>
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-NES/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-NES">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#what-it-does" data-id="what-it-does">What it does</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#game-genie" data-id="game-genie">Game Genie</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#15-khz-rgb" data-id="15-khz-rgb">15 kHz RGB</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="what-it-does" data-title="What it does"><h2>What it does</h2><p><strong>Games</strong></p>
+<ul>
+<li><code>.nes</code> cartridges (iNES and NES 2.0) with the mappers MiSTer's NES core has,
+  up to 3 MB.</li>
+<li><code>.fds</code> Famicom Disk System images (with the FDS BIOS, see
+  <a href="#installing">Installing</a>); the core asks for the disk side the game wants,
+  or you can pick it in the menu.</li>
+<li><code>.nsf</code> music, played by Loopy's NSF player.</li>
+<li>Battery saves, kept as <code>\nes\saves\&lt;game&gt;.sav</code> and written by themselves a
+  few seconds after the game saves (at most 30 seconds later for games that
+  write all the time), and when you load another game.</li>
+<li>NTSC, PAL or Dendy timing.</li>
+</ul>
+<p><strong>Sound</strong></p>
+<ul>
+<li>The 2A03's own channels and the cartridges' extra sound chips: VRC6, VRC7,
+  MMC5, Namco 163, Sunsoft 5B and the Disk System's.</li>
+<li>Over HDMI (48 kHz) and from the Next's audio jack, smoothed between
+  samples, with their own volumes.</li>
+<li>Each channel on or off, the cartridge chips' level, a stereo spread of the
+  two square channels, and NES or Famicom output filtering.</li>
+</ul>
+<p><strong>Picture</strong></p>
+<ul>
+<li>HDMI at 720 x 480 (the default) or 1280 x 720, at 60 Hz for NTSC and 50 Hz
+  for PAL and Dendy. Every NES frame is shown exactly once, so scrolling is
+  smooth in every region.</li>
+<li>VGA at 31 kHz, or 15 kHz RGB for a CRT or a SCART television (480p mode
+  only).</li>
+<li>Aspect ratio 4:3, 8:7 or 1:1, or at 720p a sharper, wider picture where
+  every NES dot is exactly 4 pixels; sharp or soft pixel edges.</li>
+<li>The NES's colour emphasis (the tints some games put on the screen).</li>
+<li>15 palettes or your own <code>.pal</code> file, scanlines at 25, 50 or 75 %, and the
+  overscan cropped as you like.</li>
+</ul>
+<p><strong>Controls</strong></p>
+<ul>
+<li>Two joystick ports: Atari-style sticks or Mega Drive 3- and 6-button pads,
+  including wireless receivers such as the 8BitDo M30 2.4G.</li>
+<li>The Next's keyboard, or a PS/2 keyboard, as pad 1.</li>
+<li>Every NES button can be remapped to any pad button from the menu, with
+  turbo A and B, and the keyboard's keys can be changed too.</li>
+</ul>
+<p><strong>Menu</strong></p>
+<ul>
+<li>A game list for both SD cards that shows every game in a folder, however
+  many, in alphabetical order with folders first.</li>
+<li>Settings are remembered, and the last game starts by itself at power-on.</li>
+<li>Game Genie codes, a cold reset, and the game paused while the menu is open.</li>
+</ul>
+<p><strong>Speed</strong></p>
+<ul>
+<li>The console logic is MiST's NES core. It runs within 0.07 % of a real NES's
+  speed, locked to the picture.</li>
+</ul>
+<p>Not on the Next: the Zapper, the Power Pad and the other unusual controllers.</p></section><section class="pg" id="what-you-need" data-title="What you need"><h2>What you need</h2><ul>
+<li>A ZX Spectrum Next KS3, board Issue 5, with 4 MB of RAM.</li>
+<li>An SD card with the Next's system on it, as you already use.</li>
+<li>An HDMI or VGA screen (or a 15 kHz RGB one, see <a href="#15-khz-rgb">15 kHz RGB</a>).</li>
+<li>A Mega Drive pad or a joystick; the keyboard also works.</li>
+<li>Your own game files. None are included.</li>
+</ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+<li>Download the latest zip from the
+   <a href="https://github.com/RetroPortLab/ZXNEXT-NES/releases">Releases page</a> and
+   unzip it.</li>
+<li>Copy the zip's <code>machines\nes</code> folder to <code>\machines\nes</code> on the Next's SD
+   card. It holds three files: <code>core3.bit</code>, <code>core.cfg</code> and <code>core.nxi</code>.</li>
+<li>Copy the zip's <code>nes</code> folder to the root of the card, as <code>\nes</code>.</li>
+<li>Put your games in <code>\nes</code>. Subfolders are fine.</li>
+<li>For Disk System games, put the FDS BIOS in <code>\nes\disksys.rom</code> (8 KB; not
+   included).</li>
+<li>Put the card back in the Next, open its <strong>Select Core</strong> screen and choose
+   <strong>NES / Famicom</strong>. The first time, the Next writes the core to its flash,
+   which takes a little while.</li>
+</ol>
+<p>The card should end up like this:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\machines\nes\core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code></td>
+<td>The core, its name and its picture for the cores screen</td>
+</tr>
+<tr>
+<td><code>\nes\</code></td>
+<td>Your games (<code>.nes</code>, <code>.fds</code>, <code>.nsf</code>), in subfolders if you like</td>
+</tr>
+<tr>
+<td><code>\nes\disksys.rom</code></td>
+<td>The FDS BIOS, for Disk System games</td>
+</tr>
+<tr>
+<td><code>\nes\nesnext.cfg</code></td>
+<td>Settings, written by the core</td>
+</tr>
+<tr>
+<td><code>\nes\palette.pal</code></td>
+<td>A custom palette, if you want one</td>
+</tr>
+<tr>
+<td><code>\nes\cheats\&lt;game&gt;.txt</code></td>
+<td>Game Genie codes for a game</td>
+</tr>
+<tr>
+<td><code>\nes\saves\&lt;game&gt;.sav</code></td>
+<td>Battery saves, written by the core</td>
+</tr>
+</tbody>
+</table>
+<p><code>\nes</code> can be on either of the Next's SD cards.</p>
+<p><strong>Updating:</strong> copy the new <code>core3.bit</code>, <code>core.cfg</code> and <code>core.nxi</code> over the old ones and
+start the core again from the Select Core screen. Your settings, games and
+saves are untouched.</p></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><ol>
+<li>Start <strong>NES / Famicom</strong> from the Select Core screen. The first time the
+   menu opens; after that your last game starts by itself.</li>
+<li>Choose <strong>Game</strong>, move to a game and press Enter or fire. It starts
+   straight away.</li>
+<li>To get back to the menu at any time, press the Next's <strong>Drive</strong> button,
+   <strong>Extend + Enter</strong>, <strong>F12</strong> on a PS/2 keyboard, or <strong>Start + Z</strong> on a
+   6-button Mega Drive pad. The same again closes it.</li>
+<li>To play another game, open the menu and choose <strong>Game</strong> again. To restart
+   the current one, choose <strong>Reset</strong> (or press the Next's <strong>NMI</strong> button).</li>
+<li>To go back to the Spectrum, switch the Next off and on or reset it.</li>
+</ol>
+<p>In the game list: up and down move a line, left and right move a page, and a
+letter key jumps to the first game starting with that letter. The list opens
+at the game you last played. Long names scroll on the selected line.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>Move with the cursor keys or a joystick; Enter or fire 1 chooses, fire 2 goes
+back. Greyed lines don't apply at the moment and are skipped.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game</td>
+<td>Opens the game list</td>
+</tr>
+<tr>
+<td>FDS disk side</td>
+<td>Disk System games: auto (as the game asks), or 1A, 1B, 2A, 2B</td>
+</tr>
+<tr>
+<td>FDS eject / next side</td>
+<td>Disk System games: ejects the disk, then puts the next side in</td>
+</tr>
+<tr>
+<td>Save game now</td>
+<td>Writes the battery save to the card now</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>Restarts the current game</td>
+</tr>
+<tr>
+<td>Cold reset (reload)</td>
+<td>Loads the game again from the card, as if switched off and on</td>
+</tr>
+<tr>
+<td>Invert mirroring</td>
+<td>For the odd badly made <code>.nes</code> file whose scrolling is wrong; reloads the game</td>
+</tr>
+<tr>
+<td>Game Genie</td>
+<td>The game's codes on or off (see <a href="#game-genie">Game Genie</a>)</td>
+</tr>
+<tr>
+<td>Pause in menu</td>
+<td>Holds the game still while the menu is open (the picture behind the menu goes black)</td>
+</tr>
+<tr>
+<td>Controls, Video, Sound</td>
+<td>Open those pages (below)</td>
+</tr>
+<tr>
+<td>Exit menu</td>
+<td>Back to the game</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Controls</strong> page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mega Drive pads</td>
+<td>On to read 3- and 6-button pads (the default); off for plain joysticks</td>
+</tr>
+<tr>
+<td>Player 1</td>
+<td>Which joystick port is player 1</td>
+</tr>
+<tr>
+<td>NES A, NES B, NES Select, NES Start</td>
+<td>The pad button each NES button uses</td>
+</tr>
+<tr>
+<td>Turbo A, Turbo B</td>
+<td>A pad button that presses A or B 15 times a second while held, or off (default Y and Z)</td>
+</tr>
+<tr>
+<td>Default buttons</td>
+<td>Puts the usual layout back</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td>The keys for A, B, Select and Start: Enter on a line, then press the key (Esc keeps the old one). The cursor keys are always the d-pad</td>
+</tr>
+</tbody>
+</table>
+<p>To remap a pad button, move to its line and press Enter or fire, then press the
+pad button you want for it (on either port; any key cancels). Left and right
+on the line step through the choices instead.</p>
+<p>The <strong>Video</strong> page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>NTSC, PAL or Dendy (PAL and Dendy run at 50 Hz)</td>
+</tr>
+<tr>
+<td>Palette</td>
+<td>15 built in, or Custom: your own <code>\nes\palette.pal</code> (64 colours of 3 bytes, the usual <code>.pal</code> file; a 512-colour one works too)</td>
+</tr>
+<tr>
+<td>Scanlines</td>
+<td>Off, 25 %, 50 % or 75 %</td>
+</tr>
+<tr>
+<td>Overscan</td>
+<td>Shown, or black at the top and bottom, the left edge, both, all four edges, or more (16 lines top and bottom)</td>
+</tr>
+<tr>
+<td>HDMI video</td>
+<td>480p, or 720p (the VGA connector is off at 720p)</td>
+</tr>
+<tr>
+<td>Aspect ratio</td>
+<td>4:3, 8:7 pixels (the NES's own shape), 1:1 square pixels, or at 720p "4 pixels a dot" (sharpest, wider)</td>
+</tr>
+<tr>
+<td>Pixel edges</td>
+<td>Sharp, or soft: where the dots come out a pixel wider or narrower than each other, their edges are blended so the unevenness doesn't show</td>
+</tr>
+<tr>
+<td>VGA output</td>
+<td>480p, or 15 kHz RGB (480p mode only)</td>
+</tr>
+<tr>
+<td>15 kHz sync</td>
+<td>Composite on the HSYNC pin, or separate H and V syncs</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Sound</strong> page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Square 1, Square 2, Triangle, Noise, DMC</td>
+<td>Each of the NES's sound channels on or off</td>
+</tr>
+<tr>
+<td>Cartridge sound</td>
+<td>The cartridges' extra sound chips: off, 50, 75, 100, 125 or 150 %</td>
+</tr>
+<tr>
+<td>Stereo spread</td>
+<td>Off (mono), light or wide: square 1 to the left, square 2 to the right</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td>Off, NES (as a front-loading NES's output: 90 Hz and 440 Hz high-pass, 14 kHz low-pass) or Famicom (37 Hz high-pass, 14 kHz low-pass)</td>
+</tr>
+<tr>
+<td>HDMI audio</td>
+<td>On, or off to send plain DVI for screens that need it</td>
+</tr>
+<tr>
+<td>HDMI volume, Jack volume</td>
+<td>0 to 100 % in 8 steps</td>
+</tr>
+<tr>
+<td>Jack output</td>
+<td>The Next's audio jack on or off</td>
+</tr>
+</tbody>
+</table>
+<p>A first start with no settings file uses 720p HDMI (the VGA connector is
+off: choose 480p in the menu for a VGA monitor), 4:3, NTSC, and sound as the
+chips make it.</p></section><section class="pg" id="game-genie" data-title="Game Genie"><h2>Game Genie</h2><p>Put the codes for a game in <code>\nes\cheats\&lt;game&gt;.txt</code>, named like the game
+(<code>Super Mario Bros.nes</code> -&gt; <code>\nes\cheats\Super Mario Bros.txt</code>): one 6- or
+8-letter Game Genie code a line, anything after the code ignored, <code>#</code> for a
+comment line. Up to 8 are used. They're read when the game loads; <strong>Game
+Genie</strong> in the menu turns them on and off.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Default pad layout:</p>
+<table>
+<thead>
+<tr>
+<th>NES</th>
+<th>Mega Drive pad</th>
+<th>2-button joystick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>B</td>
+<td>fire 1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>C</td>
+<td>fire 2</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>A</td>
+<td>(keyboard)</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Start</td>
+<td>(keyboard)</td>
+</tr>
+</tbody>
+</table>
+<p>Keyboard (pad 1, together with the joystick; the keys for A, B, Select and Start
+can be changed on the Controls page's Keyboard line):</p>
+<table>
+<thead>
+<tr>
+<th>NES</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-pad</td>
+<td>Cursor keys, or the number pad</td>
+</tr>
+<tr>
+<td>A</td>
+<td>X or K</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Z or J</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>Space, Shift or Tab</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Enter</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="15-khz-rgb" data-title="15 kHz RGB"><h2>15 kHz RGB</h2><p><strong>Video and sound → VGA output: 15 kHz RGB.</strong> The VGA port then gives the
+NES's own picture: 256 x 240, 15.7 kHz lines, 60 Hz (50 Hz for PAL and Dendy),
+with no line doubling, as an RGB monitor or a SCART TV wants it. The menu
+appears on that picture; HDMI keeps showing the game at 480p without it.</p>
+<ul>
+<li>Sync is composite (negative) on the VGA <strong>HSYNC</strong> pin (13); VSYNC (14) is
+  held high.</li>
+<li>For SCART: red, green, blue to pins 15, 11, 7 (with their grounds); sync from
+  HSYNC to pin 20 (composite video in) through about 470 Ω; pin 16 (RGB
+  switching) needs 1-3 V (for example +5 V through about 100 Ω, as most SCART
+  RGB cables do); and pin 8 for the TV's AV mode if it needs it.</li>
+</ul>
+<p>If the picture won't show after switching, switch back from the menu on the
+HDMI picture, or delete <code>rgb15=1</code> from <code>\nes\nesnext.cfg</code>.</p></section><section class="pg" id="troubleshooting" data-title="Troubleshooting"><h2>Troubleshooting</h2><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No picture at 720p, or a black screen after choosing 720p</td>
+<td>Some screens do not take the change well: set 720p, then restart the core. If it never works, stay on 480p</td>
+</tr>
+<tr>
+<td>A screen shows nothing with HDMI audio on</td>
+<td>Turn <strong>HDMI audio</strong> off (plain DVI)</td>
+</tr>
+<tr>
+<td>A Disk System game won't load</td>
+<td>Put the FDS BIOS in <code>\nes\disksys.rom</code></td>
+</tr>
+<tr>
+<td>The pad's buttons do nothing</td>
+<td>Check <strong>Mega Drive pads</strong> is on, and <strong>Player 1</strong> is the port you are using</td>
+</tr>
+<tr>
+<td>"Not a game I can run"</td>
+<td>The file isn't an iNES / NES 2.0, FDS or NSF file, or its mapper isn't in the core</td>
+</tr>
+<tr>
+<td>Settings are forgotten</td>
+<td>The card must be FAT32 with room on it; the core keeps them in <code>\nes\nesnext.cfg</code></td>
+</tr>
+</tbody>
+</table>
+<p>When reporting a problem, please give your screen's make, the video mode
+(480p or 720p), and the game.</p></section><section class="pg" id="building-from-source" data-title="Building from source"><h2>Building from source</h2><p>You only need this to change the core. It needs a Windows PC with AMD Vivado
+(the free edition covers the Next's XC7A35T).</p>
+<p>Double-click <code>build_all_&lt;version&gt;.bat</code>. It finds Vivado, builds the core,
+copies it to any Next SD card it sees, and makes a <code>release</code> folder with the
+files laid out as they go on the card, plus a zip. Or, in the Vivado Tcl
+Shell:</p>
+<pre><code>cd C:/nesnext/vivado
+source build.tcl
+</code></pre>
+<p>The menu firmware comes ready-built (<code>fw/fw.hex</code>); <code>make</code> in <code>fw/</code>
+(clang/LLVM) rebuilds it, and the build uses <code>fw/build/fw.hex</code> when it is
+newer. <code>sim/build.sh</code> runs a Verilator simulation of the whole core (SD card,
+SRAM, VGA and HDMI decoded and checked) with a small test game from
+<code>sim/make_testrom.py</code>; <code>CFG="hdmi720=1" sim/build.sh 400</code> tries a setting.</p></section><section class="pg" id="how-it-works" data-title="How it works"><h2>How it works</h2><p><strong>Specifications</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FPGA</td>
+<td>Xilinx Artix-7 XC7A35T</td>
+</tr>
+<tr>
+<td>Console logic</td>
+<td>MiST's NES core: 2A03 (T65 CPU and APU), 2C02 PPU, the mappers and expansion sound</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Game ROM and RAM, the Disk System's RAM and battery RAM in the Next's 4 MB SRAM</td>
+</tr>
+<tr>
+<td>Master clock</td>
+<td>21.4615 MHz (a real NTSC NES: 21.4773 MHz)</td>
+</tr>
+<tr>
+<td>Video out</td>
+<td>720 x 480 at 27.000 MHz or 1280 x 720 at 74.25 MHz, HDMI with 48 kHz audio; 15 kHz RGB on VGA</td>
+</tr>
+<tr>
+<td>Menu processor</td>
+<td>PicoRV32 (RISC-V) with FatFs, 64 KB of RAM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Source layout</strong></p>
+<ul>
+<li><code>rtl/</code>: the MiST NES core, with small changes for Vivado and Verilator, each
+  marked <code>NEXTNES</code>.</li>
+<li><code>next/nesnext_core.v</code>: the console, the menu processor, the game loader,
+  the SRAM controller, the pads and the sound.</li>
+<li><code>next/clocks_nes.v</code>: the clocks. A NES line (1364 master clocks) is exactly
+  two 858-clock 480p lines or three 1573-clock 720p lines, so the output stays
+  in step with the console without adjustment.</li>
+<li><code>next/video_nes.v</code>: the line buffer and scaler (each line shown twice at
+  480p, three times at 720p, or once at 15 kHz), the palettes, the menu
+  overlay and the HDMI output.</li>
+<li><code>next/host_soc.v</code>: the menu processor's hardware: SD card, keyboards,
+  joysticks.</li>
+<li><code>fw/</code>: the menu firmware.</li>
+</ul></section><section class="pg" id="licence" data-title="Licence"><h2>Licence</h2><p>GPL v3 (see <code>LICENSE</code>), as fpganes. T65 (Daniel Wallner) and VM2413 (Mitsutaka
+Okazaki) keep their own licences in their files. The Next side (<code>next/</code>,
+<code>fw/</code>) is GPL v2 or later.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

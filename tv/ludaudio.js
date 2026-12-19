@@ -71,7 +71,7 @@ window.LudAudio = (function () {
 
   function schedule() {
     /* channel changes into each segment */
-    [0, 57600, 63600, 70600, 86100].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
+    [0, 57600, 63600, 70600, 86100, 100100].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
     /* ---- HQ, 0 to 6 s ---- */
     bed(1200, 24400, 0.16, 'bandpass', 2600, 3400, 0.6);                    /* rain, until the reveal */
     [[69, 0, 600], [72, 600, 600], [76, 1200, 600], [74, 1800, 400], [72, 2200, 400], [71, 2600, 800], [67, 3400, 400], [69, 3800, 1400]]
@@ -158,9 +158,29 @@ window.LudAudio = (function () {
     for (var pg = 0; pg < 8; pg++) bell(88 + (pg % 4) * 2, V + 7000 + pg * 420, 0.2, 0.03);                    /* packets */
     [[72, .5], [76, .5], [79, .5], [84, 1.5], [83, .5], [79, 1]].reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.5 * 1.4, 0.08); return ms + n[1] * 500; }, V + 10500);
     tone('triangle', 48, V + 10500, 2.4, 0.12, null, 0.05);
-    comingSoon(86100, 3500);
+    /* ---- NEXTAtari7800 out now, 86.1 to 100.1 s ---- */
+    var Z = 86100;
+    nz(Z + 200, 0.5, 0.15, 'bandpass', 800, 300, 2);                                                     /* the cartridge drops in */
+    kick(Z + 1100, 0.9); nz(Z + 1100, 0.12, 0.3, 'lowpass', 1200);                                        /* clunk */
+    [60, 67, 72, 76, 79].forEach(function (m3, i) { tone('triangle', m3, Z + 1300 + i * 70, 0.9 - i * 0.1, 0.06); });   /* power on */
+    tone('sawtooth', 48, Z + 1600, 1.3, 0.05, null, 0.3);
+    var O = Z + 3000;
+    crash(O); kick(O, 1);
+    var hook = [[72, .5], [72, .5], [79, 1], [77, .5], [76, .5], [74, 1], [72, .5], [74, .5], [76, 1], [79, 2]];
+    melody(O, 132, hook.concat(hook), 'brass', 0.08, O + 4400);
+    var ob = 60000 / 132;
+    for (var b4 = 0; O + b4 * ob / 2 < O + 8600; b4++) { var bm4 = O + b4 * ob / 2; tone('triangle', [36, 36, 41, 43][Math.floor(b4 / 8) % 4], bm4, 0.16, 0.18);
+      if (b4 % 2 === 0) kick(bm4, 0.5); if (b4 % 4 === 2) snare(bm4, 0.3); hat(bm4 + ob / 4, 0.05); }
+    var G2 = O + 4400;                                                                                    /* light gun: a shot at each target */
+    for (var sh = 0; sh < 6; sh++) { var sm2 = G2 + sh * 650 + 390; nz(sm2, 0.18, 0.4, 'highpass', 1800); tone('square', 900, sm2 + 100, 0.12, 0.05, 300); bell(84 + (sh % 3) * 3, sm2 + 160, 0.25, 0.04); }
+    var hook2 = [[76, 1], [79, .5], [76, .5], [74, 1], [72, 1], [74, .5], [76, .5], [79, 1], [84, 2]];
+    melody(G2, 132, hook2, 'brass', 0.06, G2 + 4200);
+    var C2 = O + 8600;
+    [[72, .5], [76, .5], [79, .5], [84, 1.5], [83, .5], [84, 2]].reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.5 * 1.4, 0.08); return ms + n[1] * 500; }, C2 + 200);
+    [[48, 0], [53, 1500], [48, 3000]].forEach(function (n) { tone('triangle', n[0], C2 + 200 + n[1], 1.4, 0.12, null, 0.05); });
+    comingSoon(100100, 3500);
     /* PC Engine and Oric on the end of Also coming soon */
-    var E = 86100 + 7000;
+    var E = 100100 + 7000;
     nz(E, 0.25, 0.2, 'bandpass', 900, 300, 3); tone('square', 1200, E + 700, 0.04, 0.08);                 /* whoosh, then the HuCard clicks in */
     tone('sine', 200, E + 200, 3.6, 0.03, 300);                                                         /* CD spinning */
     [[64, 0], [67, 1], [71, 2], [76, 3]].forEach(function (n) { bell(n[0] + 12, E + 1200 + n[1] * 220, 0.5, 0.06); });
@@ -206,7 +226,7 @@ window.LudAudio = (function () {
     });
   }
   return {
-    LENGTH: 97100,
+    LENGTH: 111100,
     sfx: sfx,
     playBananas: function (fromMs) { init(); if (ctx.state === 'suspended') ctx.resume(); this.stop(); out = bus(); P = Math.max(0, fromMs || 0); T0 = ctx.currentTime + 0.05; bananas(); },
     resume: function () { init(); if (ctx.state === 'suspended') ctx.resume(); },

@@ -47,7 +47,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
  </div>
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTAtari7800 read me</p>
-  <h1>ZXNEXT-Atari7800</h1>
+  <h1>NEXTAtari7800</h1>
   
   <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-Atari7800/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-Atari7800">Source on GitHub</a></div>
  </div>
@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <p><strong>Controllers</strong></p>
 <ul>
 <li>Joysticks and pads on both ports, with paddles (A and B can be swapped per port).</li>
-<li>Light gun (Alien Brigade, Barnyard Blaster, Crossbow, Meltdown) and trakball, played with a PS/2 mouse.</li>
+<li>Light gun (Alien Brigade, Barnyard Blaster, Crossbow, Meltdown) and trakball, played with a PS/2 mouse, with adjustable light gun aim.</li>
 <li>The SaveKey, which keeps homebrew games' saves on the SD card.</li>
 <li>The XEGS keyboard, through a PS/2 keyboard.</li>
 </ul>
@@ -125,6 +125,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <ul>
 <li>720p or 480p over HDMI, VGA, or 15 kHz RGB.</li>
 <li>Scanlines, composite blend, three palettes, and the 7800's overscan if you want it.</li>
+<li>Move the picture left, right, up and down, separately for HDMI and RGB.</li>
 <li>Flicker blend for 2600 games whose sprites flicker.</li>
 </ul>
 <p><strong>Handy extras</strong></p>
@@ -132,6 +133,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <li>F6 pauses and unpauses the game, and the game can pause while the menu is open.</li>
 <li>Start alone resets the game; Start + Z opens the menu.</li>
 <li>Start with random RAM, like a real console.</li>
+<li>Keyboard controls for player 1, player 2 and the console's switches, every key changeable on the Keyboard page.</li>
 </ul>
 <p><strong>Not supported yet</strong></p>
 <ul>
@@ -152,62 +154,88 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <thead>
 <tr>
 <th>Pad button</th>
-<th>Job</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>B</td>
+<td>A</td>
 <td>Fire 1 (right button on a 7800 Pro-Line)</td>
 </tr>
 <tr>
-<td>C</td>
+<td>B</td>
 <td>Fire 2 (left button)</td>
 </tr>
 <tr>
-<td>A</td>
-<td>Select</td>
-</tr>
-<tr>
-<td>Start</td>
+<td>Z</td>
 <td>Reset (starts most games)</td>
 </tr>
 <tr>
-<td>X</td>
+<td>Start</td>
 <td>Pause (7800), or colour / black &amp; white (2600)</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Select</td>
 </tr>
 <tr>
 <td>Y</td>
 <td>Left difficulty</td>
 </tr>
 <tr>
-<td>Mode</td>
-<td>Right difficulty</td>
+<td>C, X</td>
+<td>nothing (give them an action on the Controls page)</td>
 </tr>
 </tbody>
 </table>
-<p>To give a job a different button, open <strong>Controls</strong>, choose the job, press Enter, then press the pad button you want. <strong>Default buttons</strong> puts them all back.</p>
+<p>To give an action a different button, open <strong>Controls</strong>, choose the action, press Enter, then press the pad button you want. <strong>Default buttons</strong> puts them all back.</p>
 <p><strong>Ports:</strong> 7800 games say in their header what they need in each port, so leaving <strong>Ports &gt; Port 1</strong> and <strong>Port 2</strong> on <em>as the game says</em> is usually right. Change it for 2600 games, or for a game whose header is wrong:
 - <strong>Paddles:</strong> the d-pad turns the paddle, and Fire 1 is its button. A PS/2 mouse also turns player 1's paddle. Astroblast and Demons to Diamonds use paddle B of port 1, and Tac Scan paddle B of port 2. For those, set that port's paddles to <em>A, B swapped</em>.
 - <strong>Light gun:</strong> aim with a PS/2 mouse and fire with its left button. A crosshair shows where you're aiming; its size, or none, is set on the Ports page.
 - <strong>Trakball:</strong> roll the mouse; either mouse button is fire.
 - <strong>SaveKey:</strong> set the port the game expects it in.</p>
-<p><strong>Keyboard:</strong> the cursor keys move player 1's stick. Space or Ctrl is fire 1 and Alt is fire 2. The other keys:</p>
+<p><strong>Keyboard:</strong> both players can play on the keyboard, and every key can be changed on the menu's <strong>Keyboard</strong> page. The keys to start with:</p>
 <table>
 <thead>
 <tr>
-<th>Key</th>
-<th>Job</th>
+<th>Action</th>
+<th>Player 1</th>
+<th>Player 2</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Enter or F2</td>
-<td>Reset</td>
+<td>Up, down, left, right</td>
+<td>Cursor keys</td>
+<td>W, S, A, D</td>
 </tr>
 <tr>
-<td>Tab or F1</td>
+<td>Fire 1</td>
+<td>Space</td>
+<td>Left Ctrl</td>
+</tr>
+<tr>
+<td>Fire 2</td>
+<td>Left Alt</td>
+<td>Left Shift</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
 <td>Select</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Reset</td>
 </tr>
 <tr>
 <td>F3</td>
@@ -227,7 +255,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </tr>
 </tbody>
 </table>
-<p><strong>Opening the menu:</strong> press F12, the Next's Drive button, Extend + Enter, or Start + Z on a pad.</p>
+<p><strong>Opening the menu:</strong> press F12, the Next's Drive button, Extend + Enter, or Start + Z on a 6-button Mega Drive pad (hold both a moment; let go before pressing them again to close it).</p>
 <p><strong>Other Next buttons:</strong>
 - NMI is Pause.
 - Holding the Reset button for 2 seconds returns to the Next.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
@@ -249,11 +277,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <li><strong>Controls</strong>:</li>
 <li>Mega Drive pads.</li>
 <li>Which port is player 1.</li>
-<li>The buttons' jobs.</li>
+<li>The buttons' actions.</li>
+<li><strong>Keyboard</strong>: the keys for player 1, player 2 and the console's switches. Choose an action, press Enter, then press its key (Esc gives up, Backspace leaves it without a key). <strong>Default keys</strong> puts them all back.</li>
+<li>A line at the bottom shows the pads' buttons as the core reads them (B C Z Y X A Start Mode), to check a pad.</li>
 <li><strong>Ports</strong>:</li>
 <li>What is plugged into each port: what the game says, joystick, paddles, light gun, trakball or SaveKey.</li>
 <li>Each port's paddles A and B, swapped or not.</li>
 <li>The light gun's crosshair: small, medium, big or none.</li>
+<li>The light gun's aim, -2 to +5: if your shots land left of the crosshair, raise it; if they land right of it, lower it. Enter puts it back to 0.</li>
 <li><strong>Picture</strong>:</li>
 <li>HDMI 720p or 480p.</li>
 <li>Shape (4:3 or wide) and sharp pixels, at 720p.</li>
@@ -261,6 +292,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <li>Composite blend, which helps games such as Tower Toppler.</li>
 <li>PAL games at 576p.</li>
 <li>VGA: 31 kHz or 15 kHz RGB.</li>
+<li>The picture's position, -50 to +50 each way: HDMI (and 31 kHz VGA) left-right and up-down, and 15 kHz RGB left-right and up-down. Enter puts it back in the middle.</li>
 <li><strong>Sound</strong>:</li>
 <li>Stereo or mono.</li>
 <li>The TIA's two voices left and right, or both in the middle.</li>

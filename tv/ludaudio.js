@@ -180,7 +180,7 @@ window.LudAudio = (function () {
     [[48, 0], [53, 1500], [48, 3000]].forEach(function (n) { tone('triangle', n[0], C2 + 200 + n[1], 1.4, 0.12, null, 0.05); });
     /* ---- NEXTGX4000 out now, 100.1 to 114.1 s ---- */
     var X = 100100;
-    nz(X + 200, 0.5, 0.15, 'bandpass', 700, 300, 2); kick(X + 1100, 0.9); nz(X + 1100, 0.12, 0.3, 'lowpass', 1200);   /* cartridge in */
+    kick(X + 1100, 0.9); nz(X + 1100, 0.12, 0.3, 'lowpass', 1200);   /* power switch */
     tone('sine', 300, X + 1400, 1.6, 0.04, 1200);                                                             /* the raster bars sweep up */
     [57, 64, 69, 73, 76].forEach(function (m3, i) { bell(m3 + 12, X + 1500 + i * 90, 0.8, 0.05); });
     tone('sawtooth', 45, X + 1900, 1.2, 0.05, null, 0.3);

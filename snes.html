@@ -160,6 +160,9 @@ MiSTer's SNES core (by srg320) to the Next, by Tyke (Retro Port Lab).</p>
 <li>A game list for both SD cards that shows every game in a folder, however
   many, in alphabetical order with folders first.</li>
 <li>Picture, Sound and Controls each have their own page.</li>
+<li>Move the picture left, right, up or down, separately for HDMI and 15 kHz RGB.</li>
+<li>The core carries its version number, so a future Next firmware can offer
+  to update it when a newer one is on your SD card.</li>
 <li>Settings are remembered, and the last game can start by itself at
   power-on.</li>
 </ul>
@@ -323,8 +326,18 @@ back.</p>
 <td>Scanlines</td>
 <td>Off, 25 %, 50 % or 75 %</td>
 </tr>
+<tr>
+<td>HDMI left-right, HDMI up-down</td>
+<td>Moves the picture on HDMI (and VGA at 31 kHz), -50 to +50. + moves it right or down</td>
+</tr>
+<tr>
+<td>RGB left-right, RGB up-down</td>
+<td>Moves the picture on a 15 kHz RGB screen (TV or monitor), -50 to +50. + moves it right or down. Dimmed when the VGA connector isn't giving 15 kHz RGB</td>
+</tr>
 </tbody>
 </table>
+<p>On a position line, left and right move the picture a step, and Enter puts
+it back in the middle (0).</p>
 <p>The <strong>Sound</strong> page:</p>
 <table>
 <thead>

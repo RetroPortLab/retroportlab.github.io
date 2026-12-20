@@ -422,6 +422,64 @@ window.LudicrousShow = (function () {
     banK(22, 60 + Math.round(Math.sin(m / 150) * 2), 1, false); banK(126, 60 + Math.round(Math.cos(m / 150) * 2), 1, false);
     x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
   }
+
+  /* ---- scene 2f: NEXTGX4000 out now, on CH 40 ---- */
+  var GXV = 'V0.8';
+  var gxImg = new Image(); gxImg.src = 'tv/gx4000.png'; var gxImgS = new Image(); gxImgS.src = 'tv/gx4000-s.png';
+  function gxConsole(px, py, on, small) {                  /* the GX4000 from the core's cores-screen picture */
+    var im = small ? gxImgS : gxImg; if (im.complete && im.naturalWidth) x.drawImage(im, px, py); }
+  function gxCart(px, py) { x.fillStyle = '#c8c8c0'; x.fillRect(px, py, 22, 14); x.fillStyle = '#a0a098'; x.fillRect(px, py + 12, 22, 2);
+    x.fillStyle = '#1a1a2a'; x.fillRect(px + 3, py + 2, 16, 8);
+    for (var i = 0; i < 4; i++) { x.fillStyle = ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][i]; x.fillRect(px + 4, py + 3 + i * 2, 14, 1); } }
+  function bars(s, y0, y1) {                                /* the Plus's raster bars, from its 4096-colour palette */
+    for (var y = y0; y < y1; y++) { var a = y * 0.18 + s / 260, r = 8 + Math.round(7 * Math.sin(a)), g = 8 + Math.round(7 * Math.sin(a + 2.1)), b = 8 + Math.round(7 * Math.sin(a + 4.2));
+      x.fillStyle = 'rgb(' + r * 17 + ',' + g * 17 + ',' + b * 17 + ')'; x.fillRect(0, y, W, 1); } }
+  function gxAd(c, s) {
+    x.fillStyle = '#000000'; x.fillRect(0, 0, W, H);
+    if (c < 3200) {                                  /* the cartridge goes in, and the Plus palette lights up */
+      x.fillStyle = '#10101e'; x.fillRect(0, 0, W, H);
+      if (c > 1400) bars(s, 0, Math.min(H, Math.round((c - 1400) / 8)));
+      var drop = Math.min(1, c / 900), cy = Math.round(-16 + drop * 60);
+      gxCart(81, c < 1100 ? cy : 44 + Math.min(2, (c - 1100) / 60));
+      gxConsole(27, 50, c > 1300);
+      if (c > 1900) ct('NEXTGX4000', 8, '#ffffff', 2, '#c41a12');
+      if (c > 2400) ct('4096 COLOURS', 86, '#ffffff', 1);
+      return;
+    }
+    c -= 3200;
+    if (c < 4400) {                                  /* out now, and what the Plus ASIC does */
+      x.fillStyle = '#c41a12'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
+      ct('OUT NOW!', 4, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 3, '#c41a12');
+      var slide = Math.max(0, 1 - c / 450);
+      gxCart(30 - Math.round(slide * 80), 34); gxConsole(1 - Math.round(slide * 80), 38, true, true);
+      var tx = 78 + Math.round(slide * 90);
+      txt('NEXTGX4000', tx, 26, '#2fc0ff', 1); txt(GXV, tx, 33, '#ffffff', 2);
+      var lines = [['HARDWARE SPRITES', '#f6c415'], ['4096 COLOURS', '#f6c415'], ['SPLIT SCREEN', '#20ff60'], ['SOFT SCROLLING', '#20ff60'], ['DMA SOUND', '#20ff60']];
+      for (var i = 0; i < lines.length; i++) if (c > 700 + i * 350) txt(lines[i][0], tx, 48 + i * 8, lines[i][1], 1);
+      var hop = Math.abs(Math.sin(c / 170)) * 8; banK(26, 76 - hop, 1, false);
+      return;
+    }
+    c -= 4400;
+    if (c < 4000) {                                  /* a little Plus demo: raster sky, smooth scrolling hills, a sprite */
+      bars(s, 0, 46);
+      var off = c / 30;
+      for (var hx = 0; hx < W; hx++) { var h1 = 54 + Math.round(Math.sin((hx + off * 0.5) / 14) * 5), h2 = 66 + Math.round(Math.sin((hx + off) / 9) * 4);
+        x.fillStyle = '#1d3fd1'; x.fillRect(hx, h1, 1, H - h1); x.fillStyle = '#20a64a'; x.fillRect(hx, h2, 1, H - h2); }
+      x.fillStyle = '#0b5a26'; x.fillRect(0, 84, W, 16);
+      banK(30 + Math.round(Math.sin(c / 400) * 10), 30 + Math.round(Math.sin(c / 230) * 6), 1, false);
+      ct('SPLIT SCREEN', 4, '#ffffff', 2, '#c41a12');
+      if (c > 900) ct('LIGHT PHAZER', 74, '#f6c415', 1);
+      if (c > 1600) ct('AND ANALOGUE STICK', 82, '#ffffff', 1);
+      if (c > 2300) ct('N-GO KEYBOARD READY', 90, '#2fc0ff', 1);
+      return;
+    }
+    var m = c - 4000;                                /* closer */
+    x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H); stars();
+    ct('THE 1990 CONSOLE', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
+    gxCart(81, 40 + Math.round(Math.sin(m / 200))); gxConsole(27, 45, true);
+    banK(8, 58 + Math.round(Math.sin(m / 150) * 2), 1, false); banK(136, 58 + Math.round(Math.cos(m / 150) * 2), 1, false);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+  }
   /* ---- scene 3: also coming soon, Philips CDi and PC-Engine ---- */
   function disc(cx, cy, r, ang) {
     for (var y = -r; y <= r; y++) for (var xx = -r; xx <= r; xx++) { var d = Math.sqrt(xx * xx + y * y); if (d > r + 0.3) continue;
@@ -446,7 +504,7 @@ window.LudicrousShow = (function () {
       txt('PC-ENGINE', tx2, 34, '#ffffff', 2); txt('ONE CORE FOR', tx2, 49, '#ffffff', 1); txt('HU-CARDS', tx2, 57, '#2fc0ff', 1); txt('SUPERGRAFX', tx2, 64, '#2fc0ff', 1); txt('AND SUPER CDS', tx2, 71, '#f6c415', 1); }
   }
 
-  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, A78 = 14000, SOON = 11000, LOOP = HQ + STORM + RACE + CAFE + ORIC + DOSV + A78 + SOON;
+  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, A78 = 14000, GX = 14000, SOON = 11000, LOOP = HQ + STORM + RACE + CAFE + ORIC + DOSV + A78 + GX + SOON;
   function draw() { var s = t % LOOP;
     if (s < 30) { smoke = []; dust = []; puffs = []; splash = []; }
     if (s < HQ) hq(s);
@@ -456,14 +514,16 @@ window.LudicrousShow = (function () {
     else if (s < HQ + STORM + RACE + CAFE + ORIC) oricAd(s - HQ - STORM - RACE - CAFE, s);
     else if (s < HQ + STORM + RACE + CAFE + ORIC + DOSV) dosAd(s - HQ - STORM - RACE - CAFE - ORIC, s);
     else if (s < HQ + STORM + RACE + CAFE + ORIC + DOSV + A78) a78Ad(s - HQ - STORM - RACE - CAFE - ORIC - DOSV, s);
-    else coming(s - HQ - STORM - RACE - CAFE - ORIC - DOSV - A78, s);
+    else if (s < HQ + STORM + RACE + CAFE + ORIC + DOSV + A78 + GX) gxAd(s - HQ - STORM - RACE - CAFE - ORIC - DOSV - A78, s);
+    else coming(s - HQ - STORM - RACE - CAFE - ORIC - DOSV - A78 - GX, s);
     /* channel changes into each ad */
-    var ca = s - HQ - STORM - RACE, co = ca - CAFE, cd = co - ORIC, ce = cd - DOSV, cs = ce - A78;
+    var ca = s - HQ - STORM - RACE, co = ca - CAFE, cd = co - ORIC, ce = cd - DOSV, cg = ce - A78, cs = cg - GX;
     function small(str) { osd(str); }
-    if (s < 450 || (ca >= 0 && ca < 450) || (co >= 0 && co < 450) || (cd >= 0 && cd < 450) || (ce >= 0 && ce < 450) || (cs >= 0 && cs < 450)) staticNoise();
+    if (s < 450 || (ca >= 0 && ca < 450) || (co >= 0 && co < 450) || (cd >= 0 && cd < 450) || (ce >= 0 && ce < 450) || (cg >= 0 && cg < 450) || (cs >= 0 && cs < 450)) staticNoise();
     else if (co >= 450 && co < 1800) small('CH 6');
     else if (cd >= 450 && cd < 1800) small('CH 9');
     else if (ce >= 450 && ce < 1800) small('CH 78');
+    else if (cg >= 450 && cg < 1800) small('CH 40');
     else if (s < 1800) small('CH 2');
     else if (ca >= 450 && ca < 1800) small('CH 7');
     else if (cs >= 450 && cs < 1800) small('CH 4'); }

@@ -424,7 +424,7 @@ window.LudicrousShow = (function () {
   }
 
   /* ---- scene 2f: NEXTGX4000 out now, on CH 40 ---- */
-  var GXV = 'V0.8';
+  var GXV = 'V0.9';
   var gxImg = new Image(); gxImg.src = 'tv/gx4000.png'; var gxImgS = new Image(); gxImgS.src = 'tv/gx4000-s.png';
   function gxConsole(px, py, on, small) {                  /* the GX4000 from the core's cores-screen picture */
     var im = small ? gxImgS : gxImg; if (im.complete && im.naturalWidth) x.drawImage(im, px, py); }

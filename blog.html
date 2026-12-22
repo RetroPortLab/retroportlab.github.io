@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog – Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: notes from a one-person homebrew lab, straight from the bench.
+   IDEA: each post is a cassette inlay on a shelf; open one and it reads like a magazine page.
+   COLOUR and TYPE: Spectrum black, the four flash colours as each post's accent; Chakra Petch, Archivo, Silkscreen for labels.
+   LAYOUT: header, title, tag filter, post list; a post opens in place with a back link. */
+:root{color-scheme:dark;--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0c0e;color:#f2f1ee;font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px;flex:none}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+header{padding:20px max(5vw,16px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover,.nav a[aria-current]{opacity:1;text-decoration:underline}
+main{flex:1;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(32px,5vw,60px)}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.intro p{margin:10px 0 0;color:#c9c8c4;max-width:60ch;font-size:17px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font:600 14px Archivo,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #3a3a42;background:transparent;color:#f2f1ee;cursor:pointer}
+.tag[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#0c0c0e}
+.tag:focus-visible,.card:focus-visible,.back:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:#151518;border:1px solid #26262c;border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a3a42}
+.strip{height:44px;position:relative;background:#000;display:flex;align-items:center;padding:0 14px;gap:10px;font:12px Silkscreen,monospace;color:#0c0c0e}
+.strip::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--a) 0 10px,#000 10px 20px);opacity:.9}
+.strip span{position:relative;background:#d7d7d7;padding:3px 8px;border-radius:2px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font:12px Silkscreen,monospace;color:#a3a2a8;letter-spacing:.02em}
+.card h2{font-size:23px}
+.card p{margin:0;color:#c9c8c4}
+.more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--a)}
+.post{max-width:760px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:40px;font-weight:600;text-decoration:none;color:#c9c8c4;margin-bottom:10px}
+.back:hover{color:#f2f1ee}
+.post .strip{border-radius:10px;height:56px;margin:8px 0 22px}
+.post h1{margin-top:4px}
+.post .meta{margin-top:12px}
+.post .text{font-size:18px;color:#e2e1dd}
+.post .text h3{font-size:24px;margin:30px 0 8px;color:var(--a)}
+.post .text p{margin:0 0 16px}
+.post .text ul{margin:0 0 16px;padding-left:22px}.post .text li{margin:4px 0}
+.post .text a{color:var(--c)}
+.post .text strong{color:#fff}
+.post figure{margin:22px 0 26px}
+.post figure img{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:8px;border:1px solid #26262c;background:#000}
+.post figure svg{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #26262c;background:#111116}
+.post figcaption{font-size:14px;color:#a3a2a8;margin-top:8px}
+.post .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.post .pair figcaption{grid-column:1/-1}
+@media (max-width:600px){.post .pair{grid-template-columns:1fr}}
+.post .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.post .trio figcaption{grid-column:1/-1}
+@media (max-width:600px){.post .trio{grid-template-columns:1fr}}
+.post table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:16px}
+.post th,.post td{text-align:left;padding:9px 12px;border-bottom:1px solid #26262c}
+.post th{font:600 14px Archivo,sans-serif;color:#a3a2a8}
+.post td code,.post p code,.post li code{font:14px Silkscreen,monospace;color:var(--a);letter-spacing:.03em}
+.sign{font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--y);font-size:19px;margin-top:24px}
+.empty{color:#a3a2a8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="blog.html" aria-current="page">Blog</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+</header>
+
+<main>
+ <div class="wrap" id="view"></div>
+</main>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<script>
+/* ---------------------------------------------------------------------------
+   POSTS: the newest goes at the top. Each one needs:
+     id     short name for its link (blog.html#id): letters, numbers and dashes
+     title  the heading
+     date   "YYYY-MM-DD"
+     tags   a list, e.g. ["Releases","GX4000"]
+     colour "r", "y", "g" or "c" (red, yellow, green, cyan stripe)
+     intro  one or two sentences for the list
+     body   the post in HTML: <p>, <h3>, <ul><li>, <a href>, <strong>
+   --------------------------------------------------------------------------- */
+const posts = [
+ {id:"version-numbers", title:"Why my version numbers jump about (and why that's about to be useful)", date:"2026-12-22", tags:["Behind the scenes"], colour:"y",
+  intro:"The SNES core went from 0.37 to 0.39. The GX4000 went from 0.9 to 0.15 in one go. No, I can't count, but there's a reason, and it's about to pay off.",
+  body:`<p>If you've been following the releases you might have spotted some odd jumps. NEXTSNES went from v0.37 to v0.39, with no 0.38 in sight. NEXTGX4000 went from v0.9 straight to v0.15. And the Atari 7800 core came out as v0.21. So what's going on?</p>
+<h3>Every build gets a number</h3>
+<p>Every time I change a core, even by one line, it gets a new version number before it's built. Testers get a lot of builds, sometimes several a day, and when someone says "the sound crackles", I need to know exactly which build they mean. So the GX4000 really did go through 0.10, 0.11, 0.12, 0.13 and 0.14 on Sunday night and Monday morning. They just went to testers rather than onto GitHub, and 0.15 was the one ready for everyone.</p>
+<h3>They're numbers, not decimals</h3>
+<p>The other thing that catches people out: 0.15 is newer than 0.9, and 0.21 is newer than 0.5. Each part between the dots is a number of its own, from 0 to 99, so after 0.9 comes 0.10, then 0.11. It's the same as Kickstart 40.68 or a phone app's 2.10.</p>
+<h3>Where the number lives</h3>
+<p>Each core now keeps its version in one place, a file called <code>VERSION</code>, and the build stamps it into the core file itself, in a spare spot in the .bit file's header called the UserID. That's eight digits, two for each part:</p>
+<table><thead><tr><th>Version</th><th>In the core file</th><th>Shown as</th></tr></thead>
+<tbody><tr><td><code>0.39</code></td><td><code>00390000</code></td><td>0.39.00</td></tr>
+<tr><td><code>0.15</code></td><td><code>00150000</code></td><td>0.15.00</td></tr>
+<tr><td><code>0.12.41</code></td><td><code>00124100</code></td><td>0.12.41</td></tr></tbody></table>
+<p>All of my cores now share the same version tools, and the build checks itself as it goes:</p>
+<ul><li>The core's on-screen menu has to carry the same version as the core, or the build stops.</li>
+<li>A new build can never have a lower number than the last release.</li>
+<li>Once it's built, the version is read back out of the finished file before it's copied anywhere.</li></ul>
+<p>It's a bit of belt and braces, but a core with the wrong number in it would be worse than one with no number at all, for reasons that'll become clear.</p>
+<h3>The payoff: the Next can update your cores</h3>
+<p>From TBBLUE.FW 1.48, the Next's firmware reads that number. When the copy of a core on your SD card is newer than the one installed in the Next's flash memory, it'll offer to update it, just as it does for its own core. Drop the new release on your card and the Next takes it from there. No more wondering which version you've got installed.</p>
+<p>Firmware 1.48 isn't out yet (System/Next is on firmware 1.46 at the time of writing), so for now it's all getting ready behind the scenes. NEXTSNES v0.39 and NEXTGX4000 v0.8 onwards already carry their numbers, and the other cores will get theirs with their next updates. When 1.48 lands, they'll be ready.</p>
+<p>And yes, it does mean the numbers will keep jumping about. Blame the testers. Actually, thank the testers. &#127820;</p>`},
+ {id:"ludicrous", title:"Ludicrous: putting the Pi Zero in the driving seat", date:"2026-12-22", tags:["In development","NEXTAmiga"], colour:"r",
+  intro:"The next NEXTAmiga makes the Next's Raspberry Pi Zero the Amiga's processor. On test it runs 46 times as fast as a stock A1200. Here's how it came together.",
+  body:`<p>When NEXTAmiga's Bananas build came out, it was already about six times the speed of a stock A1200. I wanted to know how much further it could go. The answer turned out to be sitting inside every KS3 the whole time: the Raspberry Pi Zero.</p>
+<figure><img src="blog/ludicrous-pistorm-sign.png" alt="A pixel-art sign in a storm asking PiStorm on that?, beside a Pi Zero on a hill" width="640" height="400"><figcaption>Everyone asked: can't you just PiStorm it? From the Ludicrous show on RPL TV.</figcaption></figure>
+<h3>"PiStorm on that?"</h3>
+<p>PiStorm puts a Raspberry Pi in place of a real Amiga's 68000, and it's brilliant. But it's built around the Pi's bigger brothers, and the Next's Pi is a humble Pi Zero, linked to the FPGA rather than plugged into a CPU socket. The usual way wasn't going to work.</p>
+<figure><img src="blog/ludicrous-guru.png" alt="A pixel-art Guru Meditation box reading PiStorm not possible on a Pi Zero" width="640" height="400"><figcaption>The first answer. Not the last one.</figcaption></figure>
+<h3>So I split the Amiga in two</h3>
+<p>Ludicrous gives each half of the Amiga to the part best at it. The Pi runs the processor: a 68020, 68030 or 68040, using UAE's processor and its translator to ARM code from uae4arm. The FPGA stays the A1200's AGA chipset from the Minimig core, doing the picture, sound, disks and controls exactly as before.</p>
+<figure><svg viewBox="0 0 640 250" role="img" aria-label="Diagram: the Raspberry Pi Zero runs the Amiga's processor, the FPGA is the A1200's AGA chipset, and they share the Amiga's memory and the graphics card">
+<style>text{font-family:Archivo,sans-serif;fill:#f2f1ee}.h{font:700 17px "Chakra Petch",sans-serif}.s{font-size:13px;fill:#c9c8c4}</style>
+<rect x="24" y="34" width="250" height="160" rx="12" fill="#151518" stroke="#20a64a" stroke-width="2"/>
+<text class="h" x="44" y="66">Raspberry Pi Zero</text>
+<text class="s" x="44" y="92">The Amiga's processor:</text>
+<text class="s" x="44" y="112">68020, 68030 or 68040</text>
+<text class="s" x="44" y="132">68881/68882 FPU, translated</text>
+<text class="s" x="44" y="152">into the Pi's own instructions</text>
+<text class="s" x="44" y="176">Up to 256 MB of fast RAM</text>
+<rect x="366" y="34" width="250" height="160" rx="12" fill="#151518" stroke="#13a9e0" stroke-width="2"/>
+<text class="h" x="386" y="66">The Next's FPGA</text>
+<text class="s" x="386" y="92">The A1200's AGA chipset</text>
+<text class="s" x="386" y="112">(Minimig, from MiSTer)</text>
+<text class="s" x="386" y="132">Picture, sound, floppies,</text>
+<text class="s" x="386" y="152">hard disks, keyboard and pads</text>
+<text class="s" x="386" y="176">HDMI out, plus the RTG screen</text>
+<path d="M282 100h76" stroke="#f6c415" stroke-width="3"/><path d="M350 92l10 8-10 8" fill="none" stroke="#f6c415" stroke-width="3"/>
+<path d="M358 130h-76" stroke="#f6c415" stroke-width="3"/><path d="M290 122l-10 8 10 8" fill="none" stroke="#f6c415" stroke-width="3"/>
+<text class="s" x="320" y="88" text-anchor="middle">bus</text>
+<text class="s" x="320" y="222" text-anchor="middle">A Picasso96 "uaegfx" graphics card with 16 MB of its own, shared between the two</text>
+</svg><figcaption>Who does what in Ludicrous.</figcaption></figure>
+<h3>Progression so far</h3>
+<ul><li><strong>0.1.0:</strong> Ludicrous became a core of its own, with everything that didn't help it taken out: no 68020 in the FPGA, no CD32, no A500 or A600.</li>
+<li><strong>0.1.1:</strong> a much faster FPU. The Pi now translates the 68881/68882's instructions too, so fractals, ray tracers, 3D and software-mixed music fly.</li>
+<li><strong>0.1.2 to 0.1.7:</strong> a graphics card. First a test picture of colour bars and a chequerboard, then Picasso96's uaegfx card as in WinUAE, sending only what changes, at a full 720 &times; 576.</li>
+<li><strong>0.1.4:</strong> the card became a proper Zorro III board with 16 MB, so CaffeineOS sets itself up as it would under WinUAE.</li>
+<li><strong>0.1.8 to 0.1.10:</strong> screens in thousands of colours, and much faster hard disk loading.</li></ul>
+<figure><img src="blog/ludicrous-sysinfo.jpg" alt="XSysInfo on Ludicrous: a 68EC030 at 243.77 MHz with a 68882 FPU and 136 MB of fast RAM, 46.40 times an A1200, with the comment Ridiculous speed!" width="1400" height="663" style="image-rendering:auto"><figcaption>XSysInfo at 3:30 this morning: a 68EC030 at 243.77 MHz, 136 MB of fast RAM, and 46.40 times a stock A1200. Its own verdict: "Ridiculous speed!"</figcaption></figure>
+<figure class="trio"><img src="blog/ludicrous-rtg-test.png" alt="The graphics card's first test picture: colour bars, a grey ramp and a chequerboard inside a white frame on a dark blue border" width="754" height="574"><img src="blog/ludicrous-rtg-8bit.png" alt="A 640 by 480 graphics card test pattern in 256 colours" width="754" height="574"><img src="blog/ludicrous-rtg-16bit.png" alt="A 16-bit graphics card test pattern from the simulator, showing smooth colour gradients" width="754" height="574"><figcaption>The graphics card coming to life: the first test picture, a 640 &times; 480 test in 256 colours, and a 16-bit screen in the simulator.</figcaption></figure>
+<h3>CaffeineOS</h3>
+<p>The big test for the graphics card was CaffeineOS, a ready-made Amiga system that expects a fast processor and a proper graphics card behind it. It wasn't a smooth first date:</p>
+<ul><li><strong>It went looking for WinUAE.</strong> CaffeineOS checks for UAE's own expansion board to decide how to set itself up. So in 0.1.4 the card became a real Zorro III board with UAE's maker number and 16 MB of its own. Now CaffeineOS picks its WinUAE setup with the uaegfx card, and programs that call UAE's library get a polite "not here" instead of a crash.</li>
+<li><strong>The right-hand edge went missing.</strong> About 36 pixels of a 640-wide screen were cut off while the Amiga's own screen was busy underneath. Fixed in 0.1.5.</li>
+<li><strong>The desktop came up short.</strong> The monitor reported 604 &times; 480 and the right of the desktop vanished. Since 0.1.7 the card always sends a full 720 &times; 576 picture, whatever the Amiga is doing underneath.</li></ul>
+<figure><img src="blog/ludicrous-caffeineos.jpg" alt="The CaffeineOS desktop on Ludicrous, with Ram Disk, CaffeineOS and Stuff drives, a Welcome icon and the Caffeine dock along the bottom, while PowerWindowsNG starts" width="1400" height="768" style="image-rendering:auto"><figcaption>CaffeineOS up and running on Ludicrous, through the graphics card. The clock thinks it's 1978, but everything else is very much 2026.</figcaption></figure>
+<p>It feels fitting. My caffeine supporters keep me awake to build these cores, and now the Amiga runs on caffeine too. I won't say how many of your coffees went into finding those missing 36 pixels, but it was more than one, and they were large ones. &#9749;</p>
+<h3>Where it's at</h3>
+<p>Ludicrous is experimental and in testing now, at version 0.1.10. There are three machines: Ludicrous 020, and Ludicrous 030 and 040 with an FPU and up to 256 MB of fast RAM. You'll need a KS3 (board Issue 5) with its Pi Zero, your own A1200 Kickstart 3.1 and an HDMI screen. 16-bit screens still have some rough edges, so stay in 256 colours for now.</p>
+<p>Caffeine supporters get early access to test builds like this one. If you'd like to help put Ludicrous through its paces, <a href="https://buymeacoffee.com/retroportlab">become a supporter</a>. You can also watch the whole Ludicrous show on CH 2 of <a href="tv.html">RPL TV</a>.</p>`},
+ {id:"welcome", title:"Welcome to the lab notes", date:"2026-12-22", tags:["News"], colour:"y",
+  intro:"A new corner of the site for what's happening at Retro Port Lab: new cores, what's on the bench, and the odd story from along the way.",
+  body:`<p>Things move quickly around here, and a release note only tells half the story. This blog is where I'll write up new cores as they land, what I'm working on next, and the problems that kept me up at 3 am.</p>
+<p>A huge thank you to everyone who has bought me a coffee, tested a beta or sent a kind word. You're the reason the cores keep coming. If you'd like early access to new cores, become a <a href="https://buymeacoffee.com/retroportlab">caffeine supporter</a>.</p>`},
+ {id:"gx4000-v0-15", title:"GX4000: from first release to v0.15 in a day", date:"2026-12-21", tags:["Releases","GX4000"], colour:"c",
+  intro:"NEXTGX4000 went out on Sunday night as v0.8. By Monday morning it was on v0.15, with a working light gun and the whole picture on screen.",
+  body:`<p>The Amstrad GX4000 is a strange and lovely little console: a CPC Plus with no keyboard, sold for barely a year from 1990. Its party piece is the Plus ASIC, which gives it hardware sprites, a 4096-colour palette, split screens, smooth scrolling and DMA sound. No FPGA version of the ASIC existed, so I wrote one for the Next.</p>
+<h3>What changed since v0.8</h3>
+<ul><li><strong>The light gun works.</strong> The crosshair now follows the mouse up and down as well as left and right, so Skeet Shoot and The Enforcer can be played properly.</li>
+<li><strong>Fit whole picture</strong> is the new default, so games that use the whole screen, like Crazy Cars 2 and Sonic, are shown complete, at 720p or on a 15 kHz RGB screen.</li>
+<li><strong>Sonic the Hedgehog</strong> looks right, with smooth vertical scrolling, and <strong>World of Sports</strong> gets past its title screen.</li>
+<li>Robocop 2 shows its title screen, and buttons no longer stick after some games' music starts.</li></ul>
+<p>Grab it from the <a href="https://github.com/RetroPortLab/ZXNEXT-GX4000/releases">GX4000 releases page</a>, and read the <a href="gx4000.html">Read me guide</a> for setting it up.</p>`},
+ {id:"atari-7800-out-now", title:"The Atari 7800 (and the 2600) are out", date:"2026-12-19", tags:["Releases","Atari 7800"], colour:"g",
+  intro:"NEXTAtari7800 v0.21 is out: two Atari consoles in one core, with POKEY sound, the light gun, trakball and High Score Cartridge.",
+  body:`<p>NEXTAtari7800 turns the Next into an Atari 7800 ProSystem, with the Atari 2600 inside it, just like the real thing.</p>
+<h3>What it does</h3>
+<ul><li>7800 games (.a78) and 2600 games (.a26, .bin), with most 2600 bank switching found automatically, and the Starpath Supercharger.</li>
+<li>POKEY sound, dual POKEY in stereo, the YM2151, the XM and the High Score Cartridge, which saves your scores to the SD card.</li>
+<li>Mega Drive pads, the keyboard for both players, paddles, a light gun and trakball on a PS/2 mouse, SaveKey saves and the XEGS keyboard.</li></ul>
+<p>Download it from the <a href="https://github.com/RetroPortLab/ZXNEXT-Atari7800/releases">Atari 7800 releases page</a>, and tune in to CH 78 on <a href="tv.html">RPL TV</a>.</p>`}
+];
+
+const view = document.getElementById('view');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col = p => 'var(--' + ({r:'r',y:'y',g:'g',c:'c'}[p.colour] || 'y') + ')';
+const when = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+let tag = 'All';
+
+function list() {
+  const tags = ['All', ...new Set(posts.flatMap(p => p.tags))];
+  const shown = posts.filter(p => tag === 'All' || p.tags.includes(tag));
+  view.innerHTML = `<div class="intro"><div><h1>Lab notes</h1><p>News from the bench at Retro Port Lab: new cores, updates, and what's coming next.</p></div>
+   <div class="tags" role="group" aria-label="Show posts about">${tags.map(t => `<button class="tag" type="button" aria-pressed="${t === tag}">${esc(t)}</button>`).join('')}</div></div>
+   <div class="list">${shown.map(p => `<a class="card" href="#${esc(p.id)}" style="--a:${col(p)}">
+     <div class="strip" aria-hidden="true"><span>${esc(p.tags[p.tags.length - 1])}</span></div>
+     <div class="body"><div class="meta">${when(p.date)}</div><h2>${esc(p.title)}</h2><p>${esc(p.intro)}</p><span class="more">Read more</span></div></a>`).join('') || '<p class="empty">No posts yet.</p>'}</div>`;
+  view.querySelectorAll('.tag').forEach(b => b.onclick = () => { tag = b.textContent; list(); });
+  view.querySelectorAll('.card').forEach(c => c.onclick = e => { const p = posts.find(x => '#' + x.id === c.getAttribute('href')); if (!p) return; e.preventDefault(); try { history.pushState(null, '', '#' + p.id); } catch (_) {} show(p); });
+}
+
+function show(p) {
+  document.title = p.title + ' – Retro Port Lab';
+  view.innerHTML = `<article class="post" style="--a:${col(p)}"><a class="back" href="#posts">&larr; All posts</a>
+   <div class="strip" aria-hidden="true"><span>${esc(p.tags.join(' · '))}</span></div>
+   <h1>${esc(p.title)}</h1><div class="meta">${when(p.date)}</div>
+   <div class="text" style="margin-top:22px">${p.body}<p class="sign">Thanks, Mike/Tyke</p></div></article>`;
+  view.querySelector('.back').onclick = e => { e.preventDefault(); try { history.pushState(null, '', '#posts'); } catch (_) {} document.title = 'Blog – Retro Port Lab'; list(); window.scrollTo(0, 0); };
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const p = posts.find(x => x.id === id);
+  if (p) show(p); else { document.title = 'Blog – Retro Port Lab'; list(); }
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

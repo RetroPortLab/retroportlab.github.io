@@ -69,6 +69,22 @@ main{flex:1;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(32px,5vw,60px)}
 .post th{font:600 14px Archivo,sans-serif;color:#a3a2a8}
 .post td code,.post p code,.post li code{font:14px Silkscreen,monospace;color:var(--a);letter-spacing:.03em}
 .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--y);font-size:19px;margin-top:24px}
+.heart{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #3a3a42;background:transparent;color:#f2f1ee;font:600 15px Archivo,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.heart svg{width:18px;height:15px;fill:none;stroke:#e5231b;stroke-width:.9;shape-rendering:crispEdges;transition:transform .15s}
+.heart[aria-pressed="true"]{border-color:#e5231b;background:rgba(229,35,27,.12)}
+.heart[aria-pressed="true"] svg{fill:#e5231b;stroke:none}
+.heart:hover svg{transform:scale(1.15)}
+.heart:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.heart[disabled]{opacity:.6;cursor:progress}
+.heart.pop svg{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.45)}}
+.post .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.post .top-row .meta{margin-top:0}
+.post .end-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.post .end-row .sign{margin-top:0}
+.card .meta{display:flex;justify-content:space-between;gap:10px}
+.card .hc{display:inline-flex;align-items:center;gap:5px;color:#c9c8c4}
+.card .hc svg{width:12px;height:10px;fill:#e5231b;shape-rendering:crispEdges}
 .empty{color:#a3a2a8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -293,6 +309,54 @@ const col = p => 'var(--' + ({r:'r',y:'y',g:'g',c:'c'}[p.colour] || 'y') + ')';
 const when = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
 let tag = 'All';
 
+/* ---- hearts: a shared count for each post, kept by countapi.mileshilliard.com (no account; keys are public) ---- */
+const HAPI = 'https://countapi.mileshilliard.com/api/v1/';
+const hkey = id => 'retroportlab-blog-' + id;
+const HEART = '<svg viewBox="0 0 5 4" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg>';
+const counts = {};
+let mine = {};
+try { mine = JSON.parse(localStorage.getItem('rpl-hearts') || '{}') || {}; } catch (_) { mine = {}; }
+const saveMine = () => { try { localStorage.setItem('rpl-hearts', JSON.stringify(mine)); } catch (_) {} };
+async function hget(id) {
+  try { const r = await fetch(HAPI + 'get/' + hkey(id)); if (r.status === 404) return 0; if (!r.ok) return null; const j = await r.json(); return +j.value || 0; }
+  catch (_) { return null; }
+}
+async function hchange(id, on) {
+  try {
+    if (on) { const r = await fetch(HAPI + 'hit/' + hkey(id)); if (!r.ok) return null; return +(await r.json()).value; }
+    const now = await hget(id); if (now === null) return null;
+    const r = await fetch(HAPI + 'set/' + hkey(id) + '?value=' + Math.max(0, now - 1)); if (!r.ok) return null; return +(await r.json()).value;
+  } catch (_) { return null; }
+}
+const hlabel = (n, on) => (on ? 'Remove your heart' : 'Heart this post') + (n == null ? '' : ' (' + n + (n === 1 ? ' heart)' : ' hearts)'));
+function heartButton(p) {
+  const n = counts[p.id], on = !!mine[p.id];
+  return `<button class="heart" type="button" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${hlabel(n, on)}">${HEART}<span class="n">${n == null ? '' : n}</span></button>`;
+}
+function wireHearts(p) {
+  const btns = [...view.querySelectorAll('.heart')];
+  const paint = () => btns.forEach(b => { const on = !!mine[p.id], n = counts[p.id]; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', hlabel(n, on)); b.querySelector('.n').textContent = n == null ? '' : n; });
+  btns.forEach(b => b.onclick = async () => {
+    const on = !mine[p.id];
+    btns.forEach(x => x.disabled = true);
+    if (on) { mine[p.id] = 1; } else { delete mine[p.id]; }
+    if (counts[p.id] != null) counts[p.id] = Math.max(0, counts[p.id] + (on ? 1 : -1));
+    paint(); if (on) btns.forEach(x => { x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); });
+    const v = await hchange(p.id, on);
+    if (v === null) { if (on) { delete mine[p.id]; } else { mine[p.id] = 1; } counts[p.id] = await hget(p.id); }
+    else counts[p.id] = v;
+    saveMine(); paint(); btns.forEach(x => x.disabled = false);
+  });
+  if (counts[p.id] == null) hget(p.id).then(n => { if (n !== null) { counts[p.id] = n; paint(); } });
+}
+async function cardCounts() {
+  await Promise.all(posts.map(async p => { if (counts[p.id] == null) { const n = await hget(p.id); if (n !== null) counts[p.id] = n; } }));
+  view.querySelectorAll('.card').forEach(c => {
+    const id = c.getAttribute('href').slice(1), n = counts[id], el = c.querySelector('.hc');
+    if (el && n != null) { el.innerHTML = HEART + n; el.setAttribute('aria-label', n + (n === 1 ? ' heart' : ' hearts')); }
+  });
+}
+
 function list() {
   const tags = ['All', ...new Set(posts.flatMap(p => p.tags))];
   const shown = posts.filter(p => tag === 'All' || p.tags.includes(tag));
@@ -300,8 +364,9 @@ function list() {
    <div class="tags" role="group" aria-label="Show posts about">${tags.map(t => `<button class="tag" type="button" aria-pressed="${t === tag}">${esc(t)}</button>`).join('')}</div></div>
    <div class="list">${shown.map(p => `<a class="card" href="#${esc(p.id)}" style="--a:${col(p)}">
      <div class="strip" aria-hidden="true"><span>${esc(p.tags[p.tags.length - 1])}</span></div>
-     <div class="body"><div class="meta">${when(p.date)}</div><h2>${esc(p.title)}</h2><p>${esc(p.intro)}</p><span class="more">Read more</span></div></a>`).join('') || '<p class="empty">No posts yet.</p>'}</div>`;
+     <div class="body"><div class="meta"><span>${when(p.date)}</span><span class="hc" role="img"></span></div><h2>${esc(p.title)}</h2><p>${esc(p.intro)}</p><span class="more">Read more</span></div></a>`).join('') || '<p class="empty">No posts yet.</p>'}</div>`;
   view.querySelectorAll('.tag').forEach(b => b.onclick = () => { tag = b.textContent; list(); });
+  cardCounts();
   view.querySelectorAll('.card').forEach(c => c.onclick = e => { const p = posts.find(x => '#' + x.id === c.getAttribute('href')); if (!p) return; e.preventDefault(); try { history.pushState(null, '', '#' + p.id); } catch (_) {} show(p); });
 }
 
@@ -309,8 +374,9 @@ function show(p) {
   document.title = p.title + ' – Retro Port Lab';
   view.innerHTML = `<article class="post" style="--a:${col(p)}"><a class="back" href="#posts">&larr; All posts</a>
    <div class="strip" aria-hidden="true"><span>${esc(p.tags.join(' · '))}</span></div>
-   <h1>${esc(p.title)}</h1><div class="meta">${when(p.date)}</div>
-   <div class="text" style="margin-top:22px">${p.body}<p class="sign">Thanks, Mike/Tyke</p></div></article>`;
+   <h1>${esc(p.title)}</h1><div class="top-row"><div class="meta">${when(p.date)}</div>${heartButton(p)}</div>
+   <div class="text" style="margin-top:22px">${p.body}<div class="end-row"><p class="sign">Thanks, Mike/Tyke</p>${heartButton(p)}</div></div></article>`;
+  wireHearts(p);
   view.querySelector('.back').onclick = e => { e.preventDefault(); try { history.pushState(null, '', '#posts'); } catch (_) {} document.title = 'Blog – Retro Port Lab'; list(); window.scrollTo(0, 0); };
   window.scrollTo(0, 0);
 }

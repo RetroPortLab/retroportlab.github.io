@@ -74,7 +74,8 @@ header{padding:20px max(5vw,16px) 0}
 .set .h{font-size:clamp(20px,3.4vw,40px);line-height:1.1;margin-bottom:5vh}
 .set .h small{display:block;font-size:.45em;color:#c41a12;margin-top:10px}
 .set .n[lang="el"]{text-transform:uppercase}
-.set .cups{display:inline-flex;gap:.18em;margin-left:.45em;vertical-align:-.08em}
+.set .cups{display:inline-flex;gap:.18em;vertical-align:-.08em}
+.set .cups.l{margin-right:.45em}.set .cups.r{margin-left:.45em}
 .set .cups svg{width:.95em;height:.95em;fill:currentColor;shape-rendering:crispEdges}
 .set .n{font-size:clamp(18px,2.8vw,34px);line-height:1.2;padding:2.2vh 0}
 .set .sec{font-size:clamp(14px,2vw,24px);color:#1d3fd1;padding:5vh 0 1.5vh;line-height:1.2}
@@ -100,14 +101,16 @@ const achievers=["Steve Elbows"];
 /* how many coffees each supporter has bought, when it's more than one: a cup for each */
 const cups={"Paul Watson":3,"Relax and Reminisce":2,"Karim":2,"Ste":2};
 const CUP='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 0h1v1H2zM5 0h1v1H5zM1 1h1v1H1zM4 1h1v1H4zM2 2h1v1H2zM5 2h1v1H5zM0 3h7v1H0zM0 4h9v1H0zM0 5h7v1H0zM8 5h1v1H8zM0 6h7v1H0zM8 6h1v1H8zM0 7h9v1H0zM1 8h5v1H1zM0 9h8v1H0z"/></svg>';
-const cupsFor=n=>cups[n]>1?`<span class="cups" role="img" aria-label="${cups[n]} coffees">${CUP.repeat(cups[n])}</span>`:'';
+const cupsFor=(n,side)=>cups[n]>1?`<span class="cups ${side}"${side==='r'?` role="img" aria-label="${cups[n]} coffees"`:' aria-hidden="true"'}>${CUP.repeat(cups[n])}</span>`:'';
 const supporters=["John Sammons","Fatroom","Paul Watson","Darren Long","David Wilson","Simon Gildener","Ste","NetSlut","Karim","Ronnie Simpson","Mark Baron","Mark Mussett","Karlos_Fandango","Gert Glaser","Ali B","Andrew Norris","Relax and Reminisce","Λευτέρης Μητρίτσας","Peter Dampier","Ed Connolly","Jim Weil","José Soares"];
+/* most coffees first; everyone else keeps the order they joined in */
+const ranked=supporters.map((n,i)=>[n,i]).sort((a,b)=>((cups[b[0]]||1)-(cups[a[0]]||1))||a[1]-b[1]).map(x=>x[0]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const roll=document.getElementById('roll');
 const heart='<svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg>',hearts=`<span class="hts">${heart}${heart}${heart}</span>`;
 roll.innerHTML=`<div class="set"><div class="h">Retro Port Lab<small>Thank you to my supporters</small></div>`+
  `<div class="sec">Core Achievers</div>${achievers.map(n=>`<div class="ach">${hearts}<span>${esc(n)}</span>${hearts}</div>`).join('')}`+
- `<div class="sec">Caffeine Supporters</div>${supporters.map(n=>`<div class="n"${/[\u0370-\u03ff]/.test(n)?' lang="el"':''}>${esc(n)}${cupsFor(n)}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
+ `<div class="sec">Caffeine Supporters</div>${ranked.map(n=>`<div class="n"${/[\u0370-\u03ff]/.test(n)?' lang="el"':''}>${cupsFor(n,'l')}${esc(n)}${cupsFor(n,'r')}</div>`).join('')}<div class="end">0 OK, 0:1</div></div>`;
 const tv=document.getElementById('tv'),cv=document.getElementById('stripes'),ctx=cv.getContext('2d');
 const pic=document.getElementById('pic'),pc=pic.getContext('2d'),paper=tv.querySelector('.paper');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

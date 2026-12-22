@@ -298,7 +298,7 @@ window.LudicrousShow = (function () {
   }
 
   /* ---- scene 2d: NEXTDOSVault out now, on CH 9 ---- */
-  var GAMES = ['DOOM', 'HERETIC', 'HEXEN', 'STRIFE', 'WOLFENSTEIN 3D', 'SPEAR OF DESTINY', 'DUKE NUKEM 3D', 'THEME PARK', 'QUAKE'];
+  var GAMES = ['DOOM', 'HERETIC', 'HEXEN', 'STRIFE', 'WOLFENSTEIN 3D', 'SPEAR OF DESTINY', 'DUKE NUKEM 3D', 'THEME PARK', 'QUAKE', 'TOMB RAIDER', 'FADE TO BLACK'];
   function nextBox(px, py, lit) { x.fillStyle = '#1c1c22'; x.fillRect(px, py, 20, 9); x.fillStyle = '#3a3a44'; x.fillRect(px, py + 9, 20, 2);
     RAIN.forEach(function (c, i) { x.fillStyle = c; x.fillRect(px + 12 + i * 2, py + 2, 2, 5); });
     x.fillStyle = '#9a9aa6'; for (var k = 0; k < 4; k++) x.fillRect(px + 2 + k * 2, py + 3, 1, 1); x.fillStyle = lit ? '#20ff60' : '#0f4020'; x.fillRect(px + 2, py + 6, 2, 1); }
@@ -328,9 +328,9 @@ window.LudicrousShow = (function () {
       var k = c - 2500;
       x.fillStyle = '#e5231b'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
       ct('NEXTDOSVAULT', 4, '#2fc0ff', 2); ct('OUT NOW!', 16, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 2, '#e5231b');
-      var shown = Math.min(GAMES.length, Math.floor(k / 280) + 1);
-      for (var g = 0; g < shown; g++) { var col = g < 5 ? 0 : 1, row = g < 5 ? g : g - 5; txt(GAMES[g], col ? 84 : 8, 32 + row * 9, ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][g % 4], 1); }
-      if (k > 2800) ct('ON YOUR NEXT', 88, '#ffffff', 1);
+      var shown = Math.min(GAMES.length, Math.floor(k / 260) + 1);
+      for (var g = 0; g < shown; g++) { var col = g < 6 ? 0 : 1, row = g < 6 ? g : g - 6; txt(GAMES[g], col ? 84 : 8, 31 + row * 9, ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][g % 4], 1); }
+      if (k > 3200) ct('ON YOUR NEXT', 88, '#ffffff', 1);
       return;
     }
     if (c < 10400) {                                  /* the big one: online play */

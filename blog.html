@@ -98,6 +98,48 @@ main{flex:1;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(32px,5vw,60px)}
      body   the post in HTML: <p>, <h3>, <ul><li>, <a href>, <strong>
    --------------------------------------------------------------------------- */
 const posts = [
+ {id:"dosvault-tomb-raider-fade-to-black", title:"In development: Tomb Raider and Fade to Black join the DOSVault", date:"2026-12-22", tags:["In development","DOSVault"], colour:"r",
+  intro:"NEXTDOSVault came out with nine games. In testing now: Lara Croft and Conrad Hart, in full 3D, with the Next's Pi Zero doing the maths.",
+  body:`<figure><img src="blog/dosvault-logo-still.png" alt="RPL TV: Retro Port Lab presents Next DOS Vault, with a floppy disk wearing the Retro Port Lab coffee cup" width="640" height="400"><figcaption>From the DOSVault channel, CH 9 on RPL TV.</figcaption></figure>
+<p>NEXTDOSVault v0.40 came out last week with Doom, Heretic, Hexen, Strife, Wolfenstein 3D, Spear of Destiny, Duke Nukem 3D, Theme Park and Quake, plus internet play for up to eight. I promised more games every week. The next two are a bit of a step up: <strong>Tomb Raider</strong> and <strong>Fade to Black</strong>, two of the big 3D games of 1995 and 1996.</p>
+<h3>How they got here</h3>
+<p>Neither game's original source code is out, but both have brilliant new programs that read the original game files. Tomb Raider runs on <strong>OpenLara</strong> by Timur Gagiev (XProger). Fade to Black runs on <strong>f2bgl</strong> by Gregory Montoir, used with his kind permission. You bring your own game files, as with every DOSVault game. Tomb Raider's GOG and Steam versions work, with the CD music as .ogg files, and so does the Fade to Black PC demo.</p>
+<h3>A job for the Pi</h3>
+<p>These two are a lot more work than Doom. Every frame is hundreds of textured triangles, and Fade to Black's levels don't even fit in the Next's memory. So the Next's Raspberry Pi Zero joins in:</p>
+<figure><svg viewBox="0 0 640 270" role="img" aria-label="Diagram: the Next runs the game and its drawing unit draws whole triangles, while the Pi Zero works out the 3D maths and holds the levels that don't fit in the Next's memory">
+<style>text{font-family:Archivo,sans-serif;fill:#f2f1ee}.h{font:700 17px "Chakra Petch",sans-serif}.s{font-size:13px;fill:#c9c8c4}</style>
+<rect x="24" y="34" width="250" height="170" rx="12" fill="#151518" stroke="#e5231b" stroke-width="2"/>
+<text class="h" x="44" y="66">The Next</text>
+<text class="s" x="44" y="92">Runs the game itself</text>
+<text class="s" x="44" y="112">(OpenLara or f2bgl)</text>
+<text class="s" x="44" y="138">The core's drawing unit</text>
+<text class="s" x="44" y="158">fills whole triangles at a time:</text>
+<text class="s" x="44" y="178">walls, floors, Lara, Conrad</text>
+<rect x="366" y="34" width="250" height="170" rx="12" fill="#151518" stroke="#20a64a" stroke-width="2"/>
+<text class="h" x="386" y="66">The Pi Zero</text>
+<text class="s" x="386" y="92">The 3D maths: where every</text>
+<text class="s" x="386" y="112">corner lands, the light on it,</text>
+<text class="s" x="386" y="132">each triangle made ready</text>
+<text class="s" x="386" y="158">Extra memory for levels too</text>
+<text class="s" x="386" y="178">big for the Next's own</text>
+<path d="M282 100h76" stroke="#f6c415" stroke-width="3"/><path d="M350 92l10 8-10 8" fill="none" stroke="#f6c415" stroke-width="3"/>
+<path d="M358 130h-76" stroke="#f6c415" stroke-width="3"/><path d="M290 122l-10 8 10 8" fill="none" stroke="#f6c415" stroke-width="3"/>
+<text class="s" x="320" y="88" text-anchor="middle">work</text>
+<text class="s" x="320" y="150" text-anchor="middle">triangles</text>
+<text class="s" x="320" y="238" text-anchor="middle">Both work at once: the Next gets on with the game while the Pi does the sums</text>
+</svg><figcaption>Who does what for Tomb Raider and Fade to Black.</figcaption></figure>
+<ul><li><strong>The drawing unit:</strong> the core has its own drawing unit that fills whole triangles at a time. It now does nearly all of both games' walls, floors and objects, including the see-through bits. It's quicker at its job too, which helps the Doom family as well.</li>
+<li><strong>The Pi does the sums:</strong> where each corner lands on screen, the light on it, and getting each triangle ready to draw. It does this while the Next gets on with the game, so busy scenes in Fade to Black run about twice as fast.</li>
+<li><strong>The Pi's memory:</strong> it holds what doesn't fit in the Next, so Fade to Black's big levels have somewhere to live.</li></ul>
+<h3>The bumps along the way</h3>
+<ul><li><strong>Pink spots on Lara</strong>, and a much slower game if you started from the title screen, because the level's pictures had ended up in the Pi's memory where the drawing unit can't reach them. Fixed in 0.58.</li>
+<li><strong>A rare freeze</strong> when the Pi and the game reached the same memory at the same moment, so a write could land in the wrong place. Fixed in 0.56.</li>
+<li><strong>Scrambled textures.</strong> 0.61 tried streaming the Next's memory to the Pi in one quick burst. It was faster in testing, but on a real Next the Pi misread too many pages and Lara's world came out scrambled, so 0.63 went back to a word at a time. 0.65 found a safer saving: only the part of a page the Pi needs is sent, about 15% faster in busy views.</li>
+<li><strong>Saving Fade to Black froze it</strong>, because the save went to the card in thousands of tiny pieces. Now it goes in big ones (0.64), and save pictures no longer come out blank late in the game (0.66).</li></ul>
+<figure class="pair"><img src="blog/dosvault-loading.png" alt="A DOS prompt reading NextDOS 6.22, C:\DOSVAULT, loading the vault, with a progress bar" width="640" height="400"><img src="blog/dosvault-more-games.png" alt="More games added every week, with a banana and floppy disks" width="640" height="400"><figcaption>Loading the vault, and the promise I'm keeping. Both from CH 9.</figcaption></figure>
+<h3>Where it's at</h3>
+<p>NEXTDOSVault is at 0.68 in testing, with Tomb Raider and Fade to Black on board. Both need the Pi Zero in your Next. Tomb Raider's films between levels are left out for now, as they're too slow. If you're curious, EXTEND + 3 shows the frame rate and where the time goes. 0.67 also carries its version number for the Next's coming core updates, which I wrote about in the <a href="#version-numbers">versioning post</a>.</p>
+<p>Caffeine supporters get the test builds first. If you fancy raiding a few tombs on your Next before everyone else, <a href="https://buymeacoffee.com/retroportlab">become a supporter</a>.</p>`},
  {id:"cdi-in-development", title:"In development: the Philips CD‑i, and the hunt for error 244", date:"2026-12-22", tags:["In development","CD-i"], colour:"g",
   intro:"NEXTCDi turns the Next into a Philips CD-i, films and all. It's at version 0.65 and in testing, after a long chase through Mad Dog McCree's disc.",
   body:`<p>The Philips CD-i is one of the oddest machines of the early '90s: part games console, part home video player, part interactive encyclopedia, all in a box that looks like a hi-fi separate. NEXTCDi brings it to the Next KS3. It's the Mono-I player, as in the 210/00, 210/05 and 220/20, ported from Slamy's brilliant CDi_MiSTer core.</p>

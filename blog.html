@@ -98,6 +98,52 @@ main{flex:1;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(32px,5vw,60px)}
      body   the post in HTML: <p>, <h3>, <ul><li>, <a href>, <strong>
    --------------------------------------------------------------------------- */
 const posts = [
+ {id:"cdi-in-development", title:"In development: the Philips CD‑i, and the hunt for error 244", date:"2026-12-22", tags:["In development","CD-i"], colour:"g",
+  intro:"NEXTCDi turns the Next into a Philips CD-i, films and all. It's at version 0.65 and in testing, after a long chase through Mad Dog McCree's disc.",
+  body:`<p>The Philips CD-i is one of the oddest machines of the early '90s: part games console, part home video player, part interactive encyclopedia, all in a box that looks like a hi-fi separate. NEXTCDi brings it to the Next KS3. It's the Mono-I player, as in the 210/00, 210/05 and 220/20, ported from Slamy's brilliant CDi_MiSTer core.</p>
+<figure><img src="blog/cdi-220.jpg" alt="A Philips CD-i 220 player, a dark grey hi-fi style box with a disc tray and display" width="1200" height="738" style="image-rendering:auto"><figcaption>The Philips CD-i 220, the player the core's cores-screen picture comes from. Photo: Evan Amos, Wikimedia Commons.</figcaption></figure>
+<h3>What it does so far</h3>
+<ul><li>CD-i discs as <code>.chd</code> files, or <code>.cue</code> with their <code>.bin</code> files, with each game's saves kept next to its disc.</li>
+<li>Games on more than one disc: eject, choose the next disc, and it goes in without a reset, just as the game asks for it on a real player.</li>
+<li>Mega Drive pads or Atari-style sticks, the keyboard, and a PS/2 mouse for the CD-i's pointer.</li>
+<li>HDMI at 720p or 480p (PAL at 576p if you like, all 280 lines), VGA, or 15 kHz RGB, with scanlines and composite blend.</li>
+<li>Audio CDs, and autoplay to skip the CD-i's own menu.</li></ul>
+<h3>Films, courtesy of the Pi</h3>
+<p>The really interesting CD-i discs, such as Video CDs and games like Mad Dog McCree, need the Digital Video Cartridge, an MPEG decoder that plugged into the back of the player. There's no room for that in the Next's FPGA, so the Next's Raspberry Pi does the job, running Slamy's decoder from the MiSTer core. The Pi also unpacks <code>.chd</code> discs on the fly, so you don't need to convert them first.</p>
+<figure><svg viewBox="0 0 640 250" role="img" aria-label="Diagram: the Next's FPGA is the CD-i player itself, and the Raspberry Pi reads CHD discs and decodes the Digital Video Cartridge's films">
+<style>text{font-family:Archivo,sans-serif;fill:#f2f1ee}.h{font:700 17px "Chakra Petch",sans-serif}.s{font-size:13px;fill:#c9c8c4}</style>
+<rect x="24" y="34" width="250" height="160" rx="12" fill="#151518" stroke="#13a9e0" stroke-width="2"/>
+<text class="h" x="44" y="66">The Next's FPGA</text>
+<text class="s" x="44" y="92">The CD-i player itself:</text>
+<text class="s" x="44" y="112">68000, video and sound chips</text>
+<text class="s" x="44" y="132">(Slamy's CDi_MiSTer core)</text>
+<text class="s" x="44" y="152">Reads .cue/.bin discs itself</text>
+<text class="s" x="44" y="176">Menu, saves, pads and mouse</text>
+<rect x="366" y="34" width="250" height="160" rx="12" fill="#151518" stroke="#20a64a" stroke-width="2"/>
+<text class="h" x="386" y="66">Raspberry Pi</text>
+<text class="s" x="386" y="92">Unpacks .chd discs on the fly</text>
+<text class="s" x="386" y="112">(libchdr)</text>
+<text class="s" x="386" y="132">The Digital Video Cartridge:</text>
+<text class="s" x="386" y="152">decodes the MPEG films</text>
+<text class="s" x="386" y="176">(Slamy's decoder, pl_mpeg)</text>
+<path d="M282 100h76" stroke="#f6c415" stroke-width="3"/><path d="M350 92l10 8-10 8" fill="none" stroke="#f6c415" stroke-width="3"/>
+<path d="M358 130h-76" stroke="#f6c415" stroke-width="3"/><path d="M290 122l-10 8 10 8" fill="none" stroke="#f6c415" stroke-width="3"/>
+<text class="s" x="320" y="88" text-anchor="middle">link</text>
+<text class="s" x="320" y="222" text-anchor="middle">Disc sectors and film pictures cross between the two as the game plays</text>
+</svg><figcaption>Who does what in NEXTCDi.</figcaption></figure>
+<p>With a Pi Zero 2 W, films play at full speed. The standard Pi Zero that comes with the Next can't quite keep up, so films are jerkier. Since 0.62, when it falls behind it drops single pictures here and there instead of a run of them every half second, which is much kinder to watch.</p>
+<h3>The hunt for error 244</h3>
+<p>Mad Dog McCree is a cowboy shoot-'em-up made of film, streamed straight off the disc. On the Next it kept stopping a few seconds in with "error 244": the game had asked the disc for something and it hadn't arrived in time. Finding out why took most of the versions in this list:</p>
+<ul><li><strong>0.46 and 0.49:</strong> faster <code>.chd</code> reading, and nearly a second of disc kept ready ahead of the game instead of a fifth.</li>
+<li><strong>0.50:</strong> when the disc is slow, the player now waits for it, as a real drive does, rather than handing the game a gap.</li>
+<li><strong>0.51 to 0.56:</strong> builds that changed nothing about how discs play, but filled the menu with numbers to find out where things went wrong.</li>
+<li><strong>0.58 to 0.61:</strong> a disc log, <code>cdilog.txt</code>, that records every request the game made and how long each read took. Testers played to the error, opened the menu and sent me the file.</li>
+<li><strong>0.60:</strong> the Pi is left alone until a disc needs it, and its programs are copied over a link four times faster.</li>
+<li><strong>0.64:</strong> the logs found it. Jumping back to an earlier part of a big disc file took about a third of a second every time, and Mad Dog jumps at every scene change. Now the jump is instant, and the pauses at scene changes are gone.</li></ul>
+<p>If you read the versioning post, this is exactly why the numbers jump about: 0.21 to 0.48 never left the lab, and plenty of what came after went only to testers. A big thank you to everyone who sat through Mad Dog's opening a dozen times and sent me their logs.</p>
+<figure><img src="blog/cdi-coming-soon.png" alt="RPL TV's Coming soon channel: Philips CDi with Video CD, with a spinning disc" width="640" height="400"><figcaption>Coming soon on CH 4 of RPL TV.</figcaption></figure>
+<h3>Where it's at</h3>
+<p>NEXTCDi is at version 0.65 and in testing. You'll need a KS3 with its Pi, and the same CD-i ROM files as MiSTer's CD-i core, which aren't included. A Pi Zero 2 W is recommended if you want smooth films. Caffeine supporters get the test builds first, so if you fancy riding with Mad Dog, <a href="https://buymeacoffee.com/retroportlab">become a supporter</a>.</p>`},
  {id:"version-numbers", title:"Why my version numbers jump about (and why that's about to be useful)", date:"2026-12-22", tags:["Behind the scenes"], colour:"y",
   intro:"The SNES core went from 0.37 to 0.39. The GX4000 went from 0.9 to 0.15 in one go. No, I can't count, but there's a reason, and it's about to pay off.",
   body:`<p>If you've been following the releases you might have spotted some odd jumps. NEXTSNES went from v0.37 to v0.39, with no 0.38 in sight. NEXTGX4000 went from v0.9 straight to v0.15. And the Atari 7800 core came out as v0.21. So what's going on?</p>

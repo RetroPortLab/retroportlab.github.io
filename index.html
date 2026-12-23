@@ -101,7 +101,7 @@ a{color:inherit}
 <main id="cores" class="band">
  <div class="wrap">
   <div class="intro"><h2>KS3 Cores</h2>
-   <div class="sorter"><p>Latest releases as of 22 December 2026</p>
+   <div class="sorter"><p>Latest releases as of 23 December 2026</p>
     <div class="seg" role="group" aria-label="Sort cores by"><span>Sort by</span><button type="button" data-sort="date" aria-pressed="true">Latest update</button><button type="button" data-sort="name" aria-pressed="false">Name</button></div>
    </div></div>
   <div class="grid" id="grid"></div>
@@ -173,6 +173,16 @@ const cores=[
   url:"https://github.com/RetroPortLab/ZXNEXT-DOSVault/releases/tag/v0.68",all:"https://github.com/RetroPortLab/ZXNEXT-DOSVault/releases",
   notes:["Two new games: Tomb Raider, with its CD music, and Fade to Black, Delphine's follow-up to Flashback","The core now draws most of the 3D picture itself, and the Next's Pi Zero helps with the big levels and the 3D maths (both new games need the Pi)","Doom, Heretic, Hexen, Strife, Wolfenstein 3D, Spear of Destiny, Duke Nukem 3D, Theme Park and Quake, with more DOS games added every week","Internet play for up to eight in Doom, Heretic, Hexen and Strife, and ready for core updates from a future Next firmware"],
   dl:["ZXNEXT-DOSVAULT.v0.68.zip"]},
+ {name:"NEXTMSX",readme:"msx.html",sys:"MSX2+ with turbo · KS3",k:"var(--g)",
+  ver:"v0.8",title:"NEXTMSX v0.8",date:"23 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-MSX/releases/tag/v0.8",all:"https://github.com/RetroPortLab/ZXNEXT-MSX/releases",
+  notes:["An MSX2+ with a V9958 and 512 KB of RAM, which runs MSX2 and MSX1 software too, with a turbo up to 10.74 MHz","Cartridges with the mapper found automatically, disks read and written, tapes, and a hard disk with Nextor","PSG, Konami SCC, MSX-MUSIC, and a second SCC/SCC+ or PSG","Your own system ROMs, or the free C-BIOS; Mega Drive pads, the Next's keyboard, a PS/2 keyboard and the mouse as Arkanoid's paddle"],
+  dl:["ZXNEXT-MSX.v0.8.zip"]},
+ {name:"NEXTVectrex",readme:"vectrex.html",sys:"GCE Vectrex · KS3",k:"var(--y)",
+  ver:"v0.5",title:"NEXTVectrex V0.5",date:"23 Dec 2026",
+  url:"https://github.com/RetroPortLab/ZXNEXT-Vectrex/releases/tag/V0.5",all:"https://github.com/RetroPortLab/ZXNEXT-Vectrex/releases",
+  notes:["The Vectrex's vector picture on HDMI, VGA or 15 kHz RGB, with glow, phosphor trails and a choice of tube colour","Screen overlays matched to the game by name, and the picture turned for a screen stood on its side","Saves for flash and save-chip cartridges, high scores kept, and VecVoice speech","The analogue stick from a d-pad or a PS/2 mouse; Mine Storm built in, with your own Vectrex BIOS"],
+  dl:["ZXNEXT-Vectrex.v0.5.zip"]},
  {name:"NEXTGX4000",readme:"gx4000.html",sys:"Amstrad GX4000 · KS3",k:"var(--c)",
   ver:"v0.15",title:"NEXTGX4000 v0.15",date:"21 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-GX4000/releases/tag/v0.15",all:"https://github.com/RetroPortLab/ZXNEXT-GX4000/releases",
@@ -206,7 +216,7 @@ const card=c=>`
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
   ${c.url?`<div class="btns"><a class="btn rel" href="${c.url}">Latest release</a><a class="btn all" href="${c.all}">All releases</a>${c.readme?`<a class="btn rm" href="${c.readme}">Read me</a>`:''}</div>`:c.all?`<div class="btns"><a class="btn all" href="${c.all}">View on GitHub</a>${c.readme?`<a class="btn rm" href="${c.readme}">Read me</a>`:''}</div>`:c.readme?`<div class="btns"><a class="btn rm" href="${c.readme}">Read me</a></div>`:''}
  </article>`;
-const ISO={"NEXTAmiga 0.12.80, the Bananas build":"2026-12-11T16:00:36Z","AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.39":"2026-12-20T23:33:33Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.69":"2026-12-12T15:50:18Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z","NEXTGX4000 v0.15":"2026-12-21T09:37:11Z","ZXNEXT-Atari7800 v0.21":"2026-12-19T01:59:31Z","NEXT-Oric v0.4":"2026-12-17T12:13:09Z","NEXTDOSVault v0.68":"2026-12-22T16:02:59Z"};
+const ISO={"NEXTAmiga 0.12.80, the Bananas build":"2026-12-11T16:00:36Z","AmigaNext 0.12.15":"2026-12-03T20:08:56Z","ZXNEXT-PCEngine BETA v0.3":"2026-12-01T21:42:27Z","NEXTSNES v0.39":"2026-12-20T23:33:33Z","NEXTNES 0.8":"2026-12-07T18:56:29Z","NEXTNES Lite 0.6":"2026-12-07T23:42:56Z","NEXTMegaCD v0.69":"2026-12-12T15:50:18Z","NEXTMacPlus 0.7.10":"2026-12-11T12:03:55Z","NEXTGX4000 v0.15":"2026-12-21T09:37:11Z","ZXNEXT-Atari7800 v0.21":"2026-12-19T01:59:31Z","NEXT-Oric v0.4":"2026-12-17T12:13:09Z","NEXTMSX v0.8":"2026-12-23T23:56:02Z","NEXTVectrex V0.5":"2026-12-23T23:54:05Z","NEXTDOSVault v0.68":"2026-12-22T16:02:59Z"};
 const when=c=>c.ver&&ISO[c.title]?Date.parse(ISO[c.title]):0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 const sorts={date:(a,b)=>(when(b)-when(a))||byName(a,b),name:byName};

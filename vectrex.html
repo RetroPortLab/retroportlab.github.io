@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTVectrex read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="blog.html">Blog</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTVectrex read me</p>
+  <h1>NEXTVectrex</h1>
+  
+  <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-Vectrex/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-Vectrex">Source on GitHub</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>The GCE Vectrex, the console with its own vector screen, for the ZX Spectrum Next (KS3).</p>
+<ul>
+<li><strong>The picture:</strong> the Vectrex's vector picture drawn at 720p or 480p on HDMI, on VGA, or as 15 kHz RGB, with glow round the lines, phosphor trails and a choice of tube colour.</li>
+<li><strong>Overlays:</strong> MiSTer's Vectrex <code>.art</code> files, matched to the game by name.</li>
+<li><strong>A screen on its side:</strong> the picture turned left or right, with the menu turning to match.</li>
+<li><strong>Saves:</strong> large and flash cartridges (Vectorblade, Telengard), cartridges with a save chip, and high scores kept.</li>
+<li><strong>VecVoice speech</strong>, for the games that talk.</li>
+<li><strong>The analogue stick</strong> from a d-pad (full or gradual push, plus a half-push button), or a PS/2 mouse.</li>
+<li><strong>Controls:</strong> Mega Drive pads or Atari sticks, with every button and key changeable.</li>
+<li><strong>Picture position</strong> settings for HDMI and 15 kHz RGB.</li>
+</ul>
+<p>You need the Vectrex's BIOS (<code>/vectrex/bios3.bin</code>); no ROMs are included. Mine Storm is in the BIOS, so it runs with no cartridge. VecVoice games also need the speech ROM (<code>/vectrex/sp0256.bin</code>).</p></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><p>Copy the zip's folders to the root of your Next's SD card:
+- <code>machines/vectrex/</code> holds the core (<code>core3.bit</code>, <code>core.cfg</code> and <code>core.nxi</code>).
+- <code>vectrex/</code> is for the BIOS, your cartridges and the overlays.</p>
+<p>Then choose <strong>Vectrex</strong> from the Next's cores menu.</p></section><section class="pg" id="sd-card-files" data-title="SD card files"><h2>SD card files</h2><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Vectrex's BIOS (8 KB)</td>
+<td><code>/vectrex/bios3.bin</code> (revision 3), and <code>/vectrex/bios1.bin</code> (revision 1) if you have it</td>
+</tr>
+<tr>
+<td>VecVoice's speech ROM (4 KB), only for VecVoice games</td>
+<td><code>/vectrex/sp0256.bin</code></td>
+</tr>
+<tr>
+<td>Cartridges: <code>.vec</code>, <code>.bin</code>, <code>.gam</code>, <code>.rom</code></td>
+<td><code>/vectrex</code>, or folders in it</td>
+</tr>
+<tr>
+<td>Screen overlays: MiSTer's Vectrex <code>.art</code> files</td>
+<td><code>/vectrex/overlays</code>, or beside the game with the same name</td>
+</tr>
+</tbody>
+</table>
+<p>No ROMs are in this download. The core needs the BIOS to start. Mine Storm is built into it, so with no cartridge you get Mine Storm.</p>
+<p>The speech ROM is the SP0256-AL2's in the expanded 4 KB form that MiSTer's Vectrex core uses, not the chip's own 2 KB. Without it everything else works, and VecVoice stays off.</p>
+<p>The core keeps its settings in <code>/vectrex/nextvectrex.cfg</code> and the games' saves in <code>/vectrex/saves</code>.</p>
+<p><strong>Overlays</strong> are found by the game's name: <code>Star Castle.vec</code> uses <code>Star_Castle.art</code>. Spaces, dashes and anything in brackets don't matter. You can also pick one yourself on the <strong>Overlay</strong> page.</p>
+<p><strong>Saves:</strong> flash cartridges (Vectorblade, Telengard) and cartridges with a save chip (such as Vector Pilot, Vector Patrol, Thrust and Karl Quappe) are saved by themselves, a second or two after the game writes. The high score is also kept for Mine Storm and for most of the original games.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Mega Drive pads are on by default. To use Atari-style sticks, turn <strong>Controls &gt; Mega Drive pads</strong> off.</p>
+<table>
+<thead>
+<tr>
+<th>Pad button</th>
+<th>Vectrex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>Button 1</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Button 2</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Button 3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Button 4 (fire in most games)</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Half push: hold it and the stick only goes half way</td>
+</tr>
+<tr>
+<td>Z, Start, Mode</td>
+<td>nothing (give them a job on the Controls page)</td>
+</tr>
+</tbody>
+</table>
+<p>Player 1 is the right-hand joystick port by default (<strong>Controls &gt; Player 1</strong> changes it).</p>
+<p>To give an action a different button, open <strong>Controls</strong>, choose the action, press Enter, then press the pad button you want. <strong>Default buttons</strong> puts them all back.</p>
+<p><strong>The stick:</strong> the Vectrex's joystick is analogue. <strong>Controls &gt; Stick push</strong> chooses whether the d-pad pushes it all the way at once, or eases it out and back for finer aiming.</p>
+<p><strong>Mouse:</strong> a PS/2 mouse moves player 1's stick directly, and the stick springs back when the mouse rests. The left mouse button is button 4, the right one button 2.</p>
+<p><strong>Keyboard:</strong> every key can be changed on the menu's <strong>Keyboard</strong> page. The keys to start with:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Player 1</th>
+<th>Player 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up, down, left, right</td>
+<td>Cursor keys</td>
+<td>I, K, J, L</td>
+</tr>
+<tr>
+<td>Buttons 1, 2, 3, 4</td>
+<td>A, S, D, F</td>
+<td>5, 6, 7, 8</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2</td>
+<td>Reset</td>
+</tr>
+<tr>
+<td>F3, or the Next's NMI button</td>
+<td>Pause and unpause</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opening the menu:</strong> press F12, the Next's Drive button, Extend + Enter, or Start + Z on a 6-button Mega Drive pad.</p>
+<p>Holding the Next's Reset button for 2 seconds returns to the Next.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
+<li><strong>Cartridge</strong>: choose a game. <strong>Mine Storm (no cartridge)</strong> takes the game out.</li>
+<li><strong>Reset the console</strong>: starts the game again.</li>
+<li><strong>Machine</strong>: the BIOS revision; fast boot (skips the start-up screen); VecVoice speech on controller port 2, and its level; saving by itself, or now; and whether the game pauses while the menu is open.</li>
+<li><strong>Controls</strong> and <strong>Keyboard</strong>: see above.</li>
+<li><strong>Picture</strong>: HDMI as 720p (the default) or 480p; the VGA connector (31 kHz or 15 kHz RGB); and the picture turned left or right, for a screen stood on its side. The picture's position, -50 to +50 each way: HDMI (and 31 kHz VGA) left-right and up-down, and 15 kHz RGB left-right and up-down; Enter puts it back in the middle. In 15 kHz RGB the HDMI picture is black, with sound.</li>
+<li><strong>Tube</strong>: brightness; the beam cut-off (which faint lines still show); the glow round the lines; how long moving lines leave a trail; and the tube's colour.</li>
+<li><strong>Overlay</strong>: which one, on or off, how strongly it tints, and how bright its printing is.</li>
+<li><strong>Sound</strong>: a low-pass filter; HDMI audio on or off.</li>
+<li><strong>At start</strong>: start the last game, or this menu.</li>
+</ul></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<li>Core for the Next, with its vector frame buffer, glow and overlays: Tyke (Retro Port Lab).</li>
+<li>The Vectrex: MiSTer's core, by Dar (darfpga), Sorgelig, Alan Steremberg (alanswx) and Videodr0me. GPL.</li>
+<li>6809: Greg Miller. 6522: Gideon Zweijtzer. AY sound: JT49 by Jose Tejada. SP0256 speech: Dar, after Joseph Zbiciak and Tim Lindner's work.</li>
+<li>The overlay file format and the lists of games that save: Videodr0me.</li>
+<li>Photo of the Vectrex on the cores screen: Evan-Amos (Wikimedia Commons).</li>
+</ul></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

@@ -290,7 +290,7 @@ window.LudicrousShow = (function () {
     oricKit(6 - Math.round(slide * 80), 34, k > 300, s);
     if (k > 300) { raw('READY', 18 - Math.round(slide * 80), 38, '#ffffff', 1); if (Math.floor(s / 300) % 2) { x.fillStyle = '#ffffff'; x.fillRect(18, 45, 3, 5); } }
     var tx = 76 + Math.round(slide * 90);
-    txt('NEXTORIC', tx, 30, '#00ffff', 2); txt('V0.4', tx, 44, '#ffffff', 2);
+    txt('NEXTORIC', tx, 30, '#00ffff', 2); txt('V0.8', tx, 44, '#ffffff', 2);
     if (k > 700) { txt('ATMOS', tx, 59, '#ffff00', 1); txt('ORIC-1', tx + 24, 59, '#ffff00', 1); txt('PRAVETZ 8D', tx, 66, '#ffff00', 1); }
     if (k > 1300) { txt('TAPES DISKS', tx, 75, '#00ff00', 1); txt('SAVE STATES', tx, 82, '#00ff00', 1); }
     var hop = Math.abs(Math.sin(k / 170)) * 8; banK(42, 72 - hop, 1, false);

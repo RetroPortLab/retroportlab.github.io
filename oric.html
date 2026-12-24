@@ -47,7 +47,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
  </div>
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTOric read me</p>
-  <h1>ZXNEXT-Oric v0.4</h1>
+  <h1>ZXNEXT-Oric v0.8</h1>
   
   <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-Oric/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-Oric">Source on GitHub</a></div>
  </div>
@@ -100,16 +100,16 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#opening-the-menu" data-id="opening-the-menu">Opening the menu</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#keys-and-buttons" data-id="keys-and-buttons">Keys and buttons</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>An Oric Atmos and Oric-1 (and the Pravetz 8D) for the ZX Spectrum Next (KS3, board Issue 5).</p>
 <ul>
 <li><strong>Machines:</strong> Oric Atmos (BASIC 1.1), Oric-1 (BASIC 1.0) and Pravetz 8D, each with 64 KB of memory.</li>
-<li><strong>Tapes (<code>.tap</code>):</strong> loaded in a moment (fast or ultra fast), or in real time as from a cassette. <code>CLOAD""</code> is typed for you, and you can hear the tape if you like.</li>
+<li><strong>Tapes (<code>.tap</code>):</strong> loaded in a moment (fast or ultra fast), or in real time as from a cassette. <code>CLOAD""</code> is typed for you, and you can hear the tape if you like. <code>CSAVE</code> works too: programs are saved as <code>.tap</code> files on the SD card.</li>
 <li><strong>Disks (<code>.dsk</code>):</strong> the Microdisc drive, with drives A and B. Both kinds of Oric disk image load as they are, including 80-track double-sided disks, and disks can be written to.</li>
 <li><strong>Snapshots and save states:</strong> load <code>.sna</code> snapshots, and keep four save states for each game on the SD card.</li>
 <li><strong>Picture:</strong> HDMI at 720p or 480p (TV 4:3 shape or sharp square pixels, with scanlines if you like), VGA, or 15 kHz RGB for a TV.</li>
 <li><strong>Sound:</strong> mono or stereo, a low-pass filter for a softer sound, over HDMI and the Next's audio out.</li>
-<li><strong>Controls:</strong> the Next's keyboard or a PS/2 keyboard; Atari joysticks or Mega Drive pads, working as the IJK or PASE joystick interface, with any pad button able to press a key.</li>
+<li><strong>Controls:</strong> the Next's keyboard or a PS/2 keyboard; Atari joysticks or Mega Drive pads, working as the IJK or PASE joystick interface, with any button or direction on the pad able to press any Oric key.</li>
 <li><strong>Menu:</strong> pick tapes, disks and snapshots from both SD cards, from folders of any size. Your settings and your last game are remembered.</li>
 </ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
 <li>Copy the <code>machines</code> folder from this zip to the root of your Next's SD card, and make an <code>oric</code> folder there too.</li>
@@ -119,22 +119,98 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </ol>
 <p>SD cards can be FAT32 or exFAT. The menu's file list shows both cards, and any extra partitions on the first card, at the top of each card.</p>
 <p>Both kinds of Oric <code>.dsk</code> file work: the newer ones (EDSK, the same as the MiSTer Oric core uses) and the older ones made for Oric emulators (MFM_DISK). Formatting a disk from the Oric isn't supported, so to make a new disk, copy an existing <code>.dsk</code> file.</p>
-<p>Some disks don't hold the disk system (Sedoric) themselves, and starting from one shows <code>DOS is altered</code>. Start from a Sedoric disk in drive A and put the other disk in drive B, then use <code>DIR B</code> to see what is on it.</p></section><section class="pg" id="opening-the-menu" data-title="Opening the menu"><h2>Opening the menu</h2><p>F12 on a PS/2 keyboard, EXTEND + ENTER on the Next's keyboard, Start + Z on a Mega Drive pad, or the Drive button.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
-<li><strong>Tape:</strong> choose a <code>.tap</code> file. The Oric resets and loads it. Press left to take the tape out.</li>
-<li><strong>Disk A, Disk B:</strong> choose a <code>.dsk</code> image. A disk in drive A starts the Oric again so it boots from it. Press left to eject.</li>
-<li><strong>Snapshot:</strong> choose a <code>.sna</code> file to carry on from where it was saved.</li>
-<li><strong>Save state / Load state:</strong> left and right choose the slot (1 to 4), Enter saves or loads it. A tape, disk or snapshot must be loaded first. The save states are kept in <code>\oric\saves</code> on the SD card.</li>
-<li><strong>Reset the Oric</strong></li>
-<li><strong>Machine:</strong> the model (Oric Atmos, Oric-1, Pravetz 8D), how tapes load (fast, ultra fast or real time), tape autorun, the tape's sound, rewind the tape (the Oric-1 looks for a named program forwards only, so rewind first if it is earlier on the tape), the disk controller (automatic, off or on), and whether disks can be written to.</li>
-<li><strong>Controls:</strong> the joystick interface (IJK, PASE or none), Mega Drive pads on or off, which port is player 1, the Fire button (press Enter, then the pad button you want), and a key for each other pad button (press Enter, then the key; left clears it). Default buttons puts them back: B is Fire, C is Space, A is Return.</li>
-<li><strong>Picture:</strong> HDMI at 720p or 480p, the picture's shape at 720p (TV 4:3 or sharp, square pixels), scanlines, and the VGA connector (as the Next is set up, 31 kHz, or 15 kHz RGB).</li>
-<li><strong>Sound:</strong> mono or stereo (ABC or ACB, how the three sound channels are spread), a low-pass filter for a softer sound, and HDMI sound on or off.</li>
-<li><strong>At start:</strong> the last game (the core loads your last tape or snapshot, and your disks, when it starts) or BASIC.</li>
-</ul>
-<p>The core remembers your settings, tapes and disks for next time.</p></section><section class="pg" id="keys-and-buttons" data-title="Keys and buttons"><h2>Keys and buttons</h2><p><strong>Keys on the Next's keyboard:</strong>
-- CAPS SHIFT is SHIFT, SYMBOL SHIFT is CTRL, GRAPH is FUNCT, EDIT is ESC, BREAK is the Oric's break (NMI).
-- INV VIDEO is <code>-</code> and TRUE VIDEO is <code>=</code>.
-- EXTEND + V, B, N, M give <code>/</code>, <code>\</code>, <code>[</code> and <code>]</code>.</p>
+<p>Some disks don't hold the disk system (Sedoric) themselves, and starting from one shows <code>DOS is altered</code>. Start from a Sedoric disk in drive A and put the other disk in drive B, then use <code>DIR B</code> to see what is on it.</p></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><p><strong>Open the menu:</strong> F12 on a PS/2 keyboard, EXTEND + ENTER on the Next's keyboard (or CAPS SHIFT + SYMBOL SHIFT + ENTER), Start + Z on a Mega Drive pad, or the Drive button.</p>
+<p><strong>Main menu:</strong>
+- <strong>Tape:</strong> choose a <code>.tap</code> file. The Oric resets and loads it. Press left to take the tape out. <strong>New blank tape</strong> in the list makes an empty tape in the folder you are in (<code>blank.tap</code>, then <code>blank_2.tap</code> and so on) and puts it in.
+- <strong>Disk A, Disk B:</strong> choose a <code>.dsk</code> image. A disk in drive A starts the Oric again so it boots from it. Press left to eject.
+- <strong>Snapshot:</strong> choose a <code>.sna</code> file to carry on from where it was saved.
+- <strong>Save state / Load state:</strong> left and right choose the slot (1 to 4), Enter saves or loads it. A tape, disk or snapshot must be loaded first. The save states are kept in <code>\oric\saves</code> on the SD card.
+- <strong>Reset the Oric</strong>
+- <strong>Machine:</strong> the model (Oric Atmos, Oric-1, Pravetz 8D), how tapes load (fast, ultra fast or real time), tape autorun, the tape's sound, rewind the tape (the Oric-1 looks for a named program forwards only, so rewind first if it is earlier on the tape), the disk controller (automatic, off or on), and whether disks can be written to.
+- <strong>Controls:</strong> the joystick interface (IJK, PASE or none), Mega Drive pads on or off, which port is player 1, how the Next's keyboard types (Spectrum or Oric, see below), the Fire button (press Enter, then the pad button you want; left for none), and <strong>Pad buttons as keys</strong> (see below). Default buttons puts everything back: the directions are the joystick, B is Fire, C is Space, A is Return.
+- <strong>Picture:</strong> HDMI at 720p or 480p, the picture's shape at 720p (TV 4:3 or sharp, square pixels), scanlines, and the VGA connector (as the Next is set up, 31 kHz, or 15 kHz RGB).
+- <strong>Sound:</strong> mono or stereo (ABC or ACB, how the three sound channels are spread), a low-pass filter for a softer sound, and HDMI sound on or off.
+- <strong>At start:</strong> the last game (the core loads your last tape or snapshot, and your disks, when it starts) or BASIC.</p>
+<p>The core remembers your settings, tapes and disks for next time.</p>
+<p><strong>Playing keyboard games with a pad:</strong> in <strong>Controls &gt; Pad buttons as keys</strong>, any button and any direction (Up, Down, Left, Right, B, C, A, X, Y, Z, Start, Mode) can press any key of the Oric.
+- Choose the button in the list, press Enter, then press the key you want on the keyboard. Symbols that need SHIFT work too.
+- Left takes the key away again: a direction goes back to being the joystick, and a button does nothing.
+- A direction with a key no longer moves the joystick, so a game sees only the key. Giving the Fire button a key makes it that key instead of Fire.
+- For SHIFT or CTRL by itself on the Next's keyboard, press and let go of CAPS SHIFT or SYMBOL SHIFT.
+- F1 to F8 on a PS/2 keyboard (EXTEND held + 1 to 8 on the Next's) put saving and loading states on a button.
+- An Atari joystick has the directions and buttons B and C. Both ports use the same keys.</p>
+<p><strong>Saving programs with <code>CSAVE</code>:</strong>
+- With no tape in, <code>CSAVE"HELLO"</code> makes a new tape, <code>HELLO.tap</code>, in the <code>oric</code> folder. If there already is one, the new one is <code>HELLO_2.tap</code>: nothing is written over. To load it again, choose it in the menu.
+- With a tape in, the program is added at the end of that tape. If the tape is full (160 KB) or its file is read only, it goes into a new tape instead.
+- Putting a blank tape in doesn't reset the Oric, so you can do it with your program already typed in. An empty <code>.tap</code> file made on a computer works as a blank tape too.
+- Choosing a tape that has programs on it resets the Oric to load it. To add to one of those without losing what you have typed, turn <strong>Tape autorun</strong> off first (in the Machine page).
+- The next time you open the menu, its bottom line says where the program was saved. Wait a second after <code>Ready</code> comes back before switching off.
+- Saving is quick with fast and ultra fast tape loading, and takes as long as a real cassette in real time.</p>
+<p><strong>Keys on the Next's keyboard:</strong> it types the way a Spectrum does, so every key can also be reached on a keyboard with only the Spectrum's 40 keys.</p>
+<table>
+<thead>
+<tr>
+<th>Press</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAPS SHIFT + a letter</td>
+<td>that letter with SHIFT</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 5, 6, 7, 8 (or the arrow keys)</td>
+<td>the arrows</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 0 (DELETE)</td>
+<td>DEL</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 1 (EDIT)</td>
+<td>ESC</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 2 (CAPS LOCK)</td>
+<td>capitals on or off (the Oric's CTRL + T)</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 3 (TRUE VIDEO)</td>
+<td>SHIFT by itself</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 4 (INV VIDEO)</td>
+<td>FUNCT</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + 9 (GRAPH)</td>
+<td>CTRL: hold it and press the other key, so GRAPH + C is CTRL + C</td>
+</tr>
+<tr>
+<td>CAPS SHIFT + SPACE (BREAK)</td>
+<td>the Oric's break (NMI)</td>
+</tr>
+<tr>
+<td>SYMBOL SHIFT + a key</td>
+<td>the symbol printed on it: 1 to 0 <code>! @ # $ % &amp; ' ( ) _</code>, P <code>"</code>, O <code>;</code>, Z <code>:</code>, C <code>?</code>, V <code>/</code>, B <code>*</code>, N <code>,</code>, M <code>.</code>, H <code>^</code>, J <code>-</code>, K <code>+</code>, L <code>=</code>, R <code>&lt;</code>, T <code>&gt;</code>, X the pound sign</td>
+</tr>
+<tr>
+<td>EXTEND, then a letter</td>
+<td>S <code>\|</code>, D <code>\</code>, F <code>{</code>, G <code>}</code>, Y <code>[</code>, U <code>]</code></td>
+</tr>
+<tr>
+<td>EXTEND held, with 1 to 4 / 5 to 8</td>
+<td>save / load a state in slots 1 to 4</td>
+</tr>
+<tr>
+<td>EXTEND, then ENTER</td>
+<td>the menu</td>
+</tr>
+</tbody>
+</table>
+<p>CAPS SHIFT and SYMBOL SHIFT together are EXTEND too. The Oric shows <code>_</code> as a pound sign. On the Pravetz 8D, <code>^</code>, <code>_</code>, <code>]</code>, <code>}</code> and the pound sign can't be typed.</p>
+<p>Some games use SHIFT or CTRL as a button. For those, choose <strong>Controls &gt; Next keyboard: Oric</strong>: CAPS SHIFT is then SHIFT, SYMBOL SHIFT is CTRL, GRAPH is FUNCT, EDIT is ESC, BREAK is the Oric's break, INV VIDEO is <code>-</code>, TRUE VIDEO is <code>=</code>, and EXTEND + V, B, N, M give <code>/</code>, <code>\</code>, <code>[</code> and <code>]</code>.</p>
 <p><strong>On a PS/2 keyboard:</strong> Alt is FUNCT, F10 is break (NMI), F11 resets the Oric. F1 to F4 save a state in slots 1 to 4 and F5 to F8 load it.</p>
 <p><strong>The Next's buttons:</strong> Drive opens the menu, NMI is the Oric's break, Reset resets the Oric (hold it for two seconds to go back to the Next).</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
 <li>Ported to the ZX Spectrum Next by <strong>Tyke</strong> (Retro Port Lab)</li>

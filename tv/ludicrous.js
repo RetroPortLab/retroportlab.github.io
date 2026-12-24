@@ -9,7 +9,7 @@ window.LudicrousShow = (function () {
     S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',
     Y:'101101010010010',Z:'111001010100111','0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111',
     '4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',
-    '.':'000000000000010','!':'010010010000010','*':'000101010101000',':':'000010000010000','-':'000000111000000','?':'111001011000010',
+    '.':'000000000000010','!':'010010010000010','*':'000101010101000',':':'000010000010000','-':'000000111000000','+':'000010111010000','?':'111001011000010',
     ',':'000000000010100','>':'100010001010100','\\':'100100010001001','_':'000000000000111','%':'101001010100101','/':'001001010100100',"'":'010010000000000',' ':'000000000000000'
   };
   function raw(s, px, py, c, k) { x.fillStyle = c;
@@ -475,6 +475,125 @@ window.LudicrousShow = (function () {
     banK(8, 58 + Math.round(Math.sin(m / 150) * 2), 1, false); banK(136, 58 + Math.round(Math.cos(m / 150) * 2), 1, false);
     x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
   }
+
+  /* ---- scene 2g: NEXTVectrex out now, on CH 82 ---- */
+  var VECV = 'V0.5';
+  var vxImg = new Image(); vxImg.src = 'tv/vectrex.png'; var vxImgS = new Image(); vxImgS.src = 'tv/vectrex-s.png';
+  function vxConsole(px, py, small) { var im = small ? vxImgS : vxImg; if (im.complete && im.naturalWidth) x.drawImage(im, px, py); }
+  function vline(x0, y0, x1, y1, col) {                    /* a vector line, one pixel at a time */
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    var dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, e = dx + dy; x.fillStyle = col;
+    for (var n = 0; n < 400; n++) { x.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; var e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } }
+  function vshape(pts, cx, cy, r, ang, col) { for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length];
+    vline(cx + (a[0] * Math.cos(ang) - a[1] * Math.sin(ang)) * r, cy + (a[0] * Math.sin(ang) + a[1] * Math.cos(ang)) * r,
+          cx + (b[0] * Math.cos(ang) - b[1] * Math.sin(ang)) * r, cy + (b[0] * Math.sin(ang) + b[1] * Math.cos(ang)) * r, col); } }
+  function glow(fn) { fn('rgba(120,200,255,0.25)', 1); fn('rgba(160,220,255,0.45)', 0.5); fn('#e8f6ff', 0); }   /* trails behind, bright line in front */
+  var SHIP = [[0, -1], [0.7, 0.8], [0, 0.4], [-0.7, 0.8]], MINE = [[0, -1], [0.3, -0.3], [1, 0], [0.3, 0.3], [0, 1], [-0.3, 0.3], [-1, 0], [-0.3, -0.3]];
+  function vecAd(c, s) {
+    x.fillStyle = '#000000'; x.fillRect(0, 0, W, H);
+    if (c < 3200) {                                  /* the Vectrex switches on and draws on its own screen */
+      x.fillStyle = '#080816'; x.fillRect(0, 0, W, H); stars();
+      vxConsole(63, 44, false);
+      if (c > 1300) { var on = Math.min(1, (c - 1300) / 300);
+        x.fillStyle = 'rgba(0,0,0,' + on * 0.85 + ')'; x.fillRect(75, 53, 12, 18);
+        vshape(SHIP, 81, 62, 4, c / 300, 'rgba(200,240,255,' + on + ')'); }
+      if (c > 1300 && c < 1600) { x.fillStyle = 'rgba(200,240,255,' + (1 - (c - 1300) / 300) * 0.5 + ')'; x.fillRect(0, 0, W, H); }
+      if (c > 1900) ct('NEXTVECTREX', 8, '#ffffff', 2, '#13a9e0');
+      if (c > 2400) ct('VECTOR GRAPHICS', 26, '#2fc0ff', 1);
+      return;
+    }
+    c -= 3200;
+    if (c < 4400) {                                  /* out now, and what it does */
+      x.fillStyle = '#13a9e0'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
+      ct('OUT NOW!', 4, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 3, '#13a9e0');
+      var slide = Math.max(0, 1 - c / 450);
+      vxConsole(30 - Math.round(slide * 80), 34, true);
+      var tx = 76 + Math.round(slide * 90);
+      txt('NEXTVECTREX', tx, 26, '#2fc0ff', 1); txt(VECV, tx, 33, '#ffffff', 2);
+      var lines = [['VECTOR PICTURE', '#f6c415'], ['GLOW AND TRAILS', '#f6c415'], ['SCREEN OVERLAYS', '#20ff60'], ['VECVOICE SPEECH', '#20ff60'], ['SAVES AND SCORES', '#20ff60']];
+      for (var i = 0; i < lines.length; i++) if (c > 700 + i * 350) txt(lines[i][0], tx, 48 + i * 8, lines[i][1], 1);
+      var hop = Math.abs(Math.sin(c / 170)) * 8; banK(10, 76 - hop, 1, false);
+      return;
+    }
+    c -= 4400;
+    if (c < 4000) {                                  /* a vector minefield, with glow, trails and an overlay */
+      if (c > 1600) { var ov = ['rgba(229,35,27,0.16)', 'rgba(246,196,21,0.14)', 'rgba(32,166,74,0.14)', 'rgba(19,169,224,0.16)'];
+        for (var b = 0; b < 4; b++) { x.fillStyle = ov[b]; x.fillRect(0, 14 + b * 15, W, 15); } }
+      var mines = [[30, 30, 0.7], [126, 24, 1.1], [44, 60, 0.9], [118, 58, 0.6], [80, 22, 1.3]];
+      mines.forEach(function (m, k) { var hit = c > 600 + k * 650 + 300;
+        if (hit) { var f = (c - (600 + k * 650 + 300)) / 400; if (f < 1) for (var d = 0; d < 8; d++) { var aa = d * 0.785; x.fillStyle = 'rgba(232,246,255,' + (1 - f) + ')'; x.fillRect(Math.round(m[0] + Math.cos(aa) * f * 8), Math.round(m[1] + Math.sin(aa) * f * 8), 1, 1); } return; }
+        glow(function (col, lag) { vshape(MINE, m[0] + Math.sin((c - lag * 120) / 600 + k) * 3, m[1] + Math.cos((c - lag * 120) / 700 + k) * 2, 5, (c - lag * 120) / (400 * m[2]), col); }); });
+      var tgt = mines[Math.min(4, Math.floor(c / 650))], sa = Math.atan2(tgt[0] - 80, -(tgt[1] - 44));
+      glow(function (col, lag) { vshape(SHIP, 80, 44, 5, sa - lag * 0.25, col); });
+      var ph = (c - 600) % 650; if (c > 600 && c < 3900 && ph < 300) { var sf = ph / 300; x.fillStyle = '#e8f6ff'; x.fillRect(Math.round(80 + (tgt[0] - 80) * sf), Math.round(44 + (tgt[1] - 44) * sf), 1, 1); }
+      ct('MINE STORM BUILT IN', 3, '#e8f6ff', 1);
+      if (c > 900) ct('GLOW AND PHOSPHOR TRAILS', 76, '#2fc0ff', 1);
+      if (c > 1600) ct('OVERLAYS MATCHED BY NAME', 84, '#f6c415', 1);
+      if (c > 2300) ct('ANALOGUE FROM A D-PAD', 92, '#20ff60', 1);
+      return;
+    }
+    var m2 = c - 4000;                                /* closer */
+    x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H); stars();
+    ct('THE VECTREX', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
+    vxConsole(63, 36, false); x.fillStyle = '#000000'; x.fillRect(75, 45, 12, 18); vshape(MINE, 81, 54, 4, m2 / 300, '#e8f6ff');
+    banK(30, 58 + Math.round(Math.sin(m2 / 150) * 2), 1, false); banK(114, 58 + Math.round(Math.cos(m2 / 150) * 2), 1, false);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+  }
+
+  /* ---- scene 2h: NEXTMSX out now, on CH 88 ---- */
+  var MSXV = 'V0.8';
+  var mxImg = new Image(); mxImg.src = 'tv/msx.png'; var mxImgS = new Image(); mxImgS.src = 'tv/msx-s.png';
+  function mxConsole(px, py, small) { var im = small ? mxImgS : mxImg; if (im.complete && im.naturalWidth) x.drawImage(im, px, py); }
+  function msxAd(c, s) {
+    x.fillStyle = '#000000'; x.fillRect(0, 0, W, H);
+    if (c < 3200) {                                  /* switch on: the MSX2+ start-up screen, then the core's name */
+      x.fillStyle = '#10101e'; x.fillRect(0, 0, W, H);
+      if (c > 1300) { x.fillStyle = '#5455ed'; x.fillRect(0, 0, W, 50);
+        var k = Math.min(1, (c - 1300) / 500); ct('MSX', 6 + Math.round((1 - k) * 30), '#ffffff', 3);
+        if (c > 1800) ct('MSX BASIC VER 3.0', 28, '#ffffff', 1);
+        if (c > 2200) ct('OK', 38, '#ffffff', 1); if (c > 2200 && Math.floor(s / 300) % 2) { x.fillStyle = '#ffffff'; x.fillRect(89, 38, 3, 5); } }
+      mxConsole(26, 54, false);
+      if (c > 1300) { x.fillStyle = Math.floor(s / 200) % 2 ? '#ff3030' : '#a01010'; x.fillRect(34, 82, 2, 2); }
+      if (c > 2500) { x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 88, W, 12); ct('NEXTMSX', 90, '#f6c415', 1, '#c41a12'); }
+      return;
+    }
+    c -= 3200;
+    if (c < 4400) {                                  /* out now, and what it does */
+      x.fillStyle = '#5455ed'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
+      ct('OUT NOW!', 4, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 3, '#5455ed');
+      var slide = Math.max(0, 1 - c / 450);
+      mxConsole(1 - Math.round(slide * 90), 40, true);
+      var tx = 80 + Math.round(slide * 90);
+      txt('NEXTMSX', tx, 26, '#2fc0ff', 1); txt(MSXV, tx, 33, '#ffffff', 2);
+      var lines = [['MSX2+ AND V9958', '#f6c415'], ['512 KB RAM', '#f6c415'], ['TURBO 10.74 MHZ', '#20ff60'], ['SCC AND FM SOUND', '#20ff60'], ['DISKS AND NEXTOR', '#20ff60']];
+      for (var i = 0; i < lines.length; i++) if (c > 700 + i * 350) txt(lines[i][0], tx, 48 + i * 8, lines[i][1], 1);
+      var hop = Math.abs(Math.sin(c / 170)) * 8; banK(32, 76 - hop, 1, false);
+      return;
+    }
+    c -= 4400;
+    if (c < 4000) {                                  /* turbo: the clock winds up and the banana runs faster */
+      x.fillStyle = '#5455ed'; x.fillRect(0, 0, W, H);
+      ct('TURBO MODE', 3, '#ffffff', 2, '#1d1d80');
+      var f = Math.min(1, c / 2200), mhz = 3.58 + (10.74 - 3.58) * f;
+      x.fillStyle = '#1d1d80'; x.fillRect(20, 20, 120, 8); x.fillStyle = f < 1 ? '#f6c415' : '#20ff60'; x.fillRect(21, 21, Math.round(118 * f), 6);
+      ct(mhz.toFixed(2) + ' MHZ', 31, '#ffffff', 2, '#1d1d80');
+      var sp = 1 + f * 4, gx2 = (c * sp / 20) % W;
+      x.fillStyle = '#20a64a'; x.fillRect(0, 62, W, 10);
+      for (var lx = 0; lx < W; lx += 16) { x.fillStyle = '#167a36'; x.fillRect(((lx - gx2) % W + W) % W, 64, 6, 2); }
+      if (f > 0.3) for (var sl = 0; sl < 4; sl++) { x.fillStyle = 'rgba(255,255,255,0.6)'; x.fillRect(48 - Math.round(f * 20) - sl * 3, 50 + sl * 3, Math.round(f * 14), 1); }
+      banK(60, 46 + Math.round(Math.abs(Math.sin(c * sp / 300)) * -3), 1, false);
+      if (c > 900) ct('CARTS DISKS AND TAPES', 76, '#ffffff', 1, '#1d1d80');
+      if (c > 1600) ct('SCC AND MSX-MUSIC', 84, '#f6c415', 1, '#1d1d80');
+      if (c > 2300) ct('C-BIOS OR YOUR OWN ROMS', 92, '#20ff60', 1, '#1d1d80');
+      return;
+    }
+    var m3 = c - 4000;                                /* closer */
+    x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H); stars();
+    ct('THE MSX2+', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
+    mxConsole(26, 36, false);
+    banK(4, 60 + Math.round(Math.sin(m3 / 150) * 2), 1, false); banK(140, 60 + Math.round(Math.cos(m3 / 150) * 2), 1, false);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+  }
   /* ---- scene 3: also coming soon, Philips CDi and PC-Engine ---- */
   function disc(cx, cy, r, ang) {
     for (var y = -r; y <= r; y++) for (var xx = -r; xx <= r; xx++) { var d = Math.sqrt(xx * xx + y * y); if (d > r + 0.3) continue;
@@ -499,29 +618,19 @@ window.LudicrousShow = (function () {
       txt('PC-ENGINE', tx2, 34, '#ffffff', 2); txt('ONE CORE FOR', tx2, 49, '#ffffff', 1); txt('HU-CARDS', tx2, 57, '#2fc0ff', 1); txt('SUPERGRAFX', tx2, 64, '#2fc0ff', 1); txt('AND SUPER CDS', tx2, 71, '#f6c415', 1); }
   }
 
-  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, A78 = 14000, GX = 14000, SOON = 11000, LOOP = HQ + STORM + RACE + CAFE + ORIC + DOSV + A78 + GX + SOON;
+  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, A78 = 14000, GX = 14000, VEC = 14000, MSX = 14000, SOON = 11000;
+  var SEGS = [[HQ, null], [STORM, null], [RACE, null], [CAFE, 'CH 7'], [ORIC, 'CH 6'], [DOSV, 'CH 9'], [A78, 'CH 78'], [GX, 'CH 40'], [VEC, 'CH 82'], [MSX, 'CH 88'], [SOON, 'CH 4']];
+  var LOOP = SEGS.reduce(function (a, g) { return a + g[0]; }, 0);
+  var DRAW = [hq, storm, race, coffee, oricAd, dosAd, a78Ad, gxAd, vecAd, msxAd, coming];
   function draw() { var s = t % LOOP;
     if (s < 30) { smoke = []; dust = []; puffs = []; splash = []; }
-    if (s < HQ) hq(s);
-    else if (s < HQ + STORM) storm(s - HQ);
-    else if (s < HQ + STORM + RACE) race(s - HQ - STORM);
-    else if (s < HQ + STORM + RACE + CAFE) coffee(s - HQ - STORM - RACE, s);
-    else if (s < HQ + STORM + RACE + CAFE + ORIC) oricAd(s - HQ - STORM - RACE - CAFE, s);
-    else if (s < HQ + STORM + RACE + CAFE + ORIC + DOSV) dosAd(s - HQ - STORM - RACE - CAFE - ORIC, s);
-    else if (s < HQ + STORM + RACE + CAFE + ORIC + DOSV + A78) a78Ad(s - HQ - STORM - RACE - CAFE - ORIC - DOSV, s);
-    else if (s < HQ + STORM + RACE + CAFE + ORIC + DOSV + A78 + GX) gxAd(s - HQ - STORM - RACE - CAFE - ORIC - DOSV - A78, s);
-    else coming(s - HQ - STORM - RACE - CAFE - ORIC - DOSV - A78 - GX, s);
+    var st = 0, k = 0; while (k < SEGS.length - 1 && s >= st + SEGS[k][0]) { st += SEGS[k][0]; k++; }
+    var c = s - st;
+    if (k < 3) [hq, storm, race][k](c); else DRAW[k](c, s);
     /* channel changes into each ad */
-    var ca = s - HQ - STORM - RACE, co = ca - CAFE, cd = co - ORIC, ce = cd - DOSV, cg = ce - A78, cs = cg - GX;
-    function small(str) { osd(str); }
-    if (s < 450 || (ca >= 0 && ca < 450) || (co >= 0 && co < 450) || (cd >= 0 && cd < 450) || (ce >= 0 && ce < 450) || (cg >= 0 && cg < 450) || (cs >= 0 && cs < 450)) staticNoise();
-    else if (co >= 450 && co < 1800) small('CH 6');
-    else if (cd >= 450 && cd < 1800) small('CH 9');
-    else if (ce >= 450 && ce < 1800) small('CH 78');
-    else if (cg >= 450 && cg < 1800) small('CH 40');
-    else if (s < 1800) small('CH 2');
-    else if (ca >= 450 && ca < 1800) small('CH 7');
-    else if (cs >= 450 && cs < 1800) small('CH 4'); }
+    if (s < 450 || (k >= 3 && c < 450)) staticNoise();
+    else if (s < 1800) osd('CH 2');
+    else if (k >= 3 && c < 1800) osd(SEGS[k][1]); }
   return {
     W: W, H: H, LENGTH: LOOP,
     start: function (canvas) { cv = canvas; cv.width = W; cv.height = H; x = cv.getContext('2d'); t = 0; draw(); },

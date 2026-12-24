@@ -161,7 +161,7 @@ window.LudicrousShow = (function () {
     if (reveal) { var r = s - T.reveal; if (!puffs.length) makePuffs();
       x.fillStyle = 'rgba(47,192,255,0.12)'; x.fillRect(0, 0, W, H);
       ct('INTRODUCING', 3, '#ffffff', 2);
-      if (r > 700) { ct('LUDICROUS', 17, Math.floor(s / 500) % 2 ? '#2fc0ff' : '#ffffff', 3, '#063a52'); ct('MODE', 35, '#f6c415', 3, '#5a3d0a'); }
+      if (r > 700) { ct('LUDICROUS', 17, Math.floor(s / 500) % 2 ? '#2fc0ff' : '#ffffff', 3, '#063a52'); ct('CORE', 35, '#f6c415', 3, '#5a3d0a'); }
       var yb = 55 + Math.round(Math.sin(s / 220) * 2); flame(80, yb + 30, 14, 7, [0, -1]); banK(64, yb, 2, true);
       x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 90, W, 10); txt('NEXTAMIGA -', 34, 93, '#ffffff', 1); txt('COMING SOON', 82, 93, Math.floor(s / 450) % 2 ? '#f6c415' : '#ffffff', 1);
       var kp = Math.min(1, r / 3200);
@@ -221,7 +221,7 @@ window.LudicrousShow = (function () {
       ct(n >= 3 ? 'GO!' : 'READY', 24, n >= 3 ? '#20a64a' : '#f6c415', 2); }
     else if (r < 8000) ct('WHOOSH!', 8, Math.floor(r / 400) % 2 ? '#2fc0ff' : '#ffffff', 3);
     else if (r < 13000) { band(0, 40); ct('46X', 2, Math.floor(r / 500) % 2 ? '#2fc0ff' : '#ffffff', 4); ct('A STOCK A1200', 24, '#ffffff', 1); ct('BANANAS WAS ONLY 6X', 32, '#f6c415', 1); }
-    else { band(2, 39); ct('COMING SOON', 5, Math.floor(r / 500) % 2 ? '#2fc0ff' : '#ffffff', 2); ct('NEXTAMIGA', 19, '#ffffff', 1); ct('LUDICROUS MODE', 27, '#2fc0ff', 2); } }
+    else { band(2, 39); ct('COMING SOON', 5, Math.floor(r / 500) % 2 ? '#2fc0ff' : '#ffffff', 2); ct('NEXTAMIGA', 19, '#ffffff', 1); ct('LUDICROUS CORE', 27, '#2fc0ff', 2); } }
 
 
   /* ---- scene 2b: caffeine supporter ad on CH 7, using the mug from the Supporters page ---- */

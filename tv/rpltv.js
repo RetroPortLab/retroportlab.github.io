@@ -59,12 +59,12 @@
   var L = window.LudicrousShow, B = window.BananasShow, G = window.BugHunt, A = window.LudAudio;
   var END = A.LENGTH;
   var CH = [
+    { n: 82, name: 'VECTREX', label: 'Vectrex out now', mod: L, r: [114100, 128100], own: 1 },
+    { n: 88, name: 'MSX2+', label: 'MSX2+ out now', mod: L, r: [128100, 142100], own: 1 },
     { n: 6, name: 'ORIC', label: 'Oric out now', mod: L, r: [63600, 70600], own: 1 },
     { n: 9, name: 'DOSVAULT', label: 'DOSVault out now', mod: L, r: [70600, 86100], own: 1 },
     { n: 78, name: 'ATARI 7800', label: 'Atari 7800 out now', mod: L, r: [86100, 100100], own: 1 },
     { n: 40, name: 'GX4000', label: 'GX4000 out now', mod: L, r: [100100, 114100], own: 1 },
-    { n: 82, name: 'VECTREX', label: 'Vectrex out now', mod: L, r: [114100, 128100], own: 1 },
-    { n: 88, name: 'MSX2+', label: 'MSX2+ out now', mod: L, r: [128100, 142100], own: 1 },
     { n: 2, name: 'LUDICROUS', label: 'Ludicrous', mod: L, r: [0, END], own: 1 },
     { n: 3, name: 'BANANAS', label: 'Bananas', mod: B, r: [0, B.LENGTH], ban: 1 },
     { n: 4, name: 'COMING SOON', label: 'Coming soon', mod: L, r: [142100, END], own: 1 },
@@ -148,8 +148,8 @@
     if (flip > 0) { flip -= dt; for (var y = 0; y < 100; y += 2) for (var x = 0; x < 160; x += 2) { var v = Math.random() * 255 | 0; ox.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ox.fillRect(x, y, 2, 2); } }
     if (osdT > 0 && !CH[cur].own) { osdT -= dt; otext('CH ' + CH[cur].n, 14, 82, '#20ff60', 2); } }
 
-  /* switch on at the Oric out now channel */
-  tune(Math.max(0, CH.findIndex(function (c) { return c.n === 6; })));
+  /* switch on at the Vectrex out now channel, then MSX2+ */
+  tune(Math.max(0, CH.findIndex(function (c) { return c.n === 82; })));
   /* the TV changes channel by itself when a show ends; Bug Hunt gets a while in demo mode, and stays while someone plays */
   var onFor = 0, DEMO = 40000;
   var _tune = tune; tune = function (i) { onFor = 0; _tune(i); };

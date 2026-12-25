@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#machine" data-id="machine">Machine</a></li><li><a href="#mouse-and-joystick" data-id="mouse-and-joystick">Mouse and joystick</a></li><li><a href="#picture-and-sound" data-id="picture-and-sound">Picture and sound</a></li><li><a href="#keys-and-buttons" data-id="keys-and-buttons">Keys and buttons</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTMacPlus turns a ZX Spectrum Next KS3 (board Issue 5) into an Apple Macintosh Plus. It runs as a core of its own, with its own on-screen menu for disks, models and settings.</p>
 <p><strong>Macs</strong></p>
 <ul>
@@ -139,16 +140,140 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
    - hard disks: <code>.img</code>, <code>.vhd</code>, <code>.hda</code> or <code>.hdv</code>. Put a hard disk image you start the Mac from on SCSI disk 6. HD20 is for HD20 images only.</li>
 <li>Choose <strong>Mac Plus</strong> from the Next's cores menu.</li>
 </ol>
-<p>SD cards can be FAT32 or exFAT. The menu's file list shows both cards, and any extra partitions on them, at the top of each card.</p></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><p><strong>Open the menu:</strong> F12 on a PS/2 keyboard, EXTEND + ENTER on the Next's keyboard, or the Drive button.</p>
-<p>In the menu, choose a drive to pick a disk image for it. To eject a floppy or hard disk, select its drive and press left (or choose Eject at the top of its file list). The core remembers your disks and settings for next time.</p>
-<p><strong>Menu items:</strong>
-- Floppy 1, Floppy 2, SCSI disk 6, SCSI disk 5, HD20
-- Reset the Mac
-- Machine: model, CPU speed (8 MHz real, or 16 MHz), floppy writes on or off, memory (1 MB or 4 MB on the Plus and SE; 512 KB or 4 MB on the 512Ke)
-- Mouse and joystick: mouse speed, joystick as mouse
-- Picture and sound: screen colour, HDMI 720p or 480p, scanlines (720p), HDMI sound, VGA (as Next, 31 kHz or 15 kHz RGB), deflicker (15 kHz)
-- Disks at start: the last ones, or none</p>
-<p><strong>Next keyboard:</strong>
+<p>SD cards can be FAT32 or exFAT. The menu's file list shows both cards, and any extra partitions on them, at the top of each card.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>The menu opens with <strong>F12</strong> on a PS/2 keyboard, <strong>EXTEND + ENTER</strong> on the Next's keyboard, or the <strong>Drive</strong> button. Move with the cursor keys; <strong>Enter</strong> chooses, <strong>Esc</strong> goes back. On the settings pages, <strong>left</strong> and <strong>right</strong> change a setting.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Floppy 1, Floppy 2</strong></td>
+<td>Enter chooses a floppy disk image for that drive (<code>.dsk</code>, 400 KB or 800 KB). Left ejects it, or choose Eject at the top of its file list.</td>
+</tr>
+<tr>
+<td><strong>SCSI disk 6, SCSI disk 5</strong></td>
+<td>Enter chooses a hard disk image (<code>.img</code>, <code>.vhd</code>, <code>.hda</code> or <code>.hdv</code>). Left ejects it. Put the one you start the Mac from on SCSI disk 6.</td>
+</tr>
+<tr>
+<td><strong>HD20</strong></td>
+<td>Enter chooses an image for Apple's HD20 hard disk, which plugged into the floppy port. It is for HD20 images only.</td>
+</tr>
+<tr>
+<td><strong>Reset the Mac</strong></td>
+<td>Restarts the Mac (the Next's NMI button does the same).</td>
+</tr>
+<tr>
+<td><strong>Machine</strong></td>
+<td>The settings page for the Mac itself. It shows the model in use.</td>
+</tr>
+<tr>
+<td><strong>Mouse and joystick, Picture and sound</strong></td>
+<td>The other settings pages, described on the next pages.</td>
+</tr>
+<tr>
+<td><strong>Disks at start</strong></td>
+<td><strong>the last ones</strong> or none: whether the core puts your last disks back in when it starts.</td>
+</tr>
+<tr>
+<td><strong>Exit menu</strong></td>
+<td>Closes the menu (as Esc does).</td>
+</tr>
+</tbody>
+</table>
+<p>The core remembers your disks and settings for next time.</p></section><section class="pg" id="machine" data-title="Machine"><h2>Machine</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td><strong>Mac Plus</strong>, Mac SE, Mac 512K, Mac 128K, Mac 512Ke</td>
+<td>Which Mac, with its own ROM. Older software sometimes wants an older model; most runs on the Plus.</td>
+</tr>
+<tr>
+<td><strong>CPU speed</strong></td>
+<td><strong>8 MHz (real)</strong>, 16 MHz</td>
+<td>The 68000's speed. 16 MHz makes everything twice as quick, but games and sound timed to the real Mac can run too fast.</td>
+</tr>
+<tr>
+<td><strong>Floppy writes</strong></td>
+<td><strong>off (protected)</strong>, allowed</td>
+<td>Whether the Mac can write to floppy images. Off keeps your disk images as they are.</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td><strong>1 MB</strong>, 4 MB (Plus, SE, 512Ke)</td>
+<td>The Mac's memory. The 128K and 512K have 128 KB and 512 KB; the Plus and SE can have 1 MB or 4 MB, and the 512Ke 512 KB or 4 MB.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="mouse-and-joystick" data-title="Mouse and joystick"><h2>Mouse and joystick</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mouse slowness</strong></td>
+<td>1 to 16 (<strong>8</strong>, normal)</td>
+<td>How far the PS/2 mouse has to move for the Mac's pointer to move. Lower is faster.</td>
+</tr>
+<tr>
+<td><strong>Joystick as mouse</strong></td>
+<td><strong>on</strong>, off</td>
+<td>A joystick or pad moves the pointer, and either fire button is the mouse button.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="picture-and-sound" data-title="Picture and sound"><h2>Picture and sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Screen</strong></td>
+<td><strong>white</strong>, amber, green, paper</td>
+<td>The colour of the Mac's black-and-white screen: white as the real one, amber or green as old monitors, or a softer paper white.</td>
+</tr>
+<tr>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 480p</td>
+<td>The HDMI picture. When the VGA connector gives 15 kHz RGB, HDMI is 480p.</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>At 720p: dark lines between the picture's lines.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off for a monitor that shows no picture when HDMI carries sound.</td>
+</tr>
+<tr>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
+</tr>
+<tr>
+<td><strong>Deflicker</strong></td>
+<td><strong>on</strong>, off</td>
+<td>With 15 kHz RGB: the Mac's picture has more lines than a TV can show at once, so they are mixed in pairs to stop it flickering.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="keys-and-buttons" data-title="Keys and buttons"><h2>Keys and buttons</h2><p><strong>Next keyboard:</strong>
 - CAPS SHIFT is Shift, SYMBOL SHIFT is Command, GRAPH is Option
 - EXTEND + V / B / N / M type / \ [ ]</p>
 <p><strong>Buttons:</strong>

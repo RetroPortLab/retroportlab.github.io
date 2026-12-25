@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#console-switches" data-id="console-switches">Console switches</a></li><li><a href="#machine" data-id="machine">Machine</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#keyboard" data-id="keyboard">Keyboard</a></li><li><a href="#ports" data-id="ports">Ports</a></li><li><a href="#picture" data-id="picture">Picture</a></li><li><a href="#sound" data-id="sound">Sound</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTAtari7800 turns a ZX Spectrum Next KS3 (board Issue 5) into an Atari 7800 ProSystem, with the Atari 2600 inside it. It runs as a core of its own, with its own on-screen menu for games and settings.</p>
 <p><strong>Games</strong></p>
 <ul>
@@ -148,7 +149,162 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <p>The core also keeps these files in <code>/a7800</code>:
 - <code>next7800.cfg</code>: your settings.
 - <code>hsc.sav</code>: the High Score Cartridge's scores. As on a real one, it is one file shared by every game.
-- <code>savekey.sav</code>: the SaveKey's contents, which homebrew games save to. Also one file shared by every game, as with a real SaveKey.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Mega Drive pads are on by default. To use Atari sticks, turn <strong>Controls &gt; Mega Drive pads</strong> off.</p>
+- <code>savekey.sav</code>: the SaveKey's contents, which homebrew games save to. Also one file shared by every game, as with a real SaveKey.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>The menu opens with <strong>F12</strong>, the Next's <strong>Drive</strong> button, <strong>Extend + Enter</strong>, or <strong>Start + Z</strong> on a six-button Mega Drive pad (hold both a moment; let go before pressing them again to close it). Move with the cursor keys or a pad; <strong>Enter</strong> chooses, <strong>Esc</strong> goes back. On the settings pages, <strong>left</strong> and <strong>right</strong> change a setting. The Next's NMI button is Pause; holding its Reset button for two seconds returns to the Next.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cartridge</strong></td>
+<td>Enter chooses a 7800 or 2600 game.</td>
+</tr>
+<tr>
+<td><strong>Reset the console</strong></td>
+<td>Starts the game again.</td>
+</tr>
+<tr>
+<td><strong>Console switches</strong></td>
+<td>The console's difficulty switches and the 2600's TV type switch (next page).</td>
+</tr>
+<tr>
+<td><strong>Machine, Controls, Keyboard, Ports, Picture, Sound</strong></td>
+<td>The settings pages, described on the next pages.</td>
+</tr>
+<tr>
+<td><strong>At start</strong></td>
+<td><strong>the last game</strong> or this menu: what the core does when it starts.</td>
+</tr>
+<tr>
+<td><strong>Exit menu</strong></td>
+<td>Closes the menu (as Esc does).</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="console-switches" data-title="Console switches"><h2>Console switches</h2><p>The switches on the console itself. They can also be given to pad buttons and keys.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Left difficulty</strong></td>
+<td><strong>B (novice)</strong>, A (pro)</td>
+<td>Player 1's difficulty switch. Games use it for harder play or a different game mode; see the game's instructions.</td>
+</tr>
+<tr>
+<td><strong>Right difficulty</strong></td>
+<td><strong>B (novice)</strong>, A (pro)</td>
+<td>Player 2's difficulty switch.</td>
+</tr>
+<tr>
+<td><strong>TV type (2600)</strong></td>
+<td><strong>colour</strong>, black &amp; white</td>
+<td>The 2600's TV type switch. Many 2600 games use it as a pause or options switch.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="machine" data-title="Machine"><h2>Machine</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Region</strong></td>
+<td><strong>automatic</strong>, NTSC, PAL</td>
+<td>An American (60 Hz) or European (50 Hz) console. Automatic goes by the game.</td>
+</tr>
+<tr>
+<td><strong>7800 BIOS</strong></td>
+<td><strong>off (skipped)</strong>, on</td>
+<td>Starts 7800 games through the console's BIOS and its Atari logo, from your own <code>/a7800/boot0.rom</code>. Without the file this shows "(no boot0.rom)".</td>
+</tr>
+<tr>
+<td><strong>High Score Cart</strong></td>
+<td><strong>automatic</strong>, on, off</td>
+<td>Atari's High Score Cartridge, which keeps high score tables for the games that support it.</td>
+</tr>
+<tr>
+<td><strong>POKEY at $440</strong></td>
+<td><strong>automatic</strong>, always on</td>
+<td>The second POKEY sound chip, for games and homebrews that use one at $440.</td>
+</tr>
+<tr>
+<td><strong>Sound chip IRQs</strong></td>
+<td><strong>automatic</strong>, on, off</td>
+<td>Interrupts from the POKEY and YM2151 sound chips. Automatic goes by the game's header.</td>
+</tr>
+<tr>
+<td><strong>2600 cartridge type</strong></td>
+<td><strong>automatic</strong>, or one of 28 types</td>
+<td>How a 2600 cartridge switches its banks (F8, F6, E0, 3F, DPC+, CDF and the rest). Automatic shows the type it found; choose another if a game doesn't start.</td>
+</tr>
+<tr>
+<td><strong>Flicker blend (2600)</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Many 2600 games draw objects on alternate frames, so they flicker. On blends the frames, as a TV's glow did.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td><strong>warm</strong>, cool, hot</td>
+<td>The console's colours, as different TVs showed them.</td>
+</tr>
+<tr>
+<td><strong>Overscan (7800)</strong></td>
+<td><strong>hidden</strong>, shown</td>
+<td>The edges of a 7800 picture, which TVs hid.</td>
+</tr>
+<tr>
+<td><strong>RAM at start</strong></td>
+<td><strong>zero</strong>, random</td>
+<td>What the console's memory holds when it starts. A real console's is random, and a few games use that for their random numbers.</td>
+</tr>
+<tr>
+<td><strong>Pause with the menu</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Stops the game while the menu is open.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads (three or six buttons). Off for Atari joysticks.</td>
+</tr>
+<tr>
+<td><strong>Player 1</strong></td>
+<td><strong>left port</strong>, right port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
+</tr>
+<tr>
+<td><strong>Fire 1, Fire 2, Pause / B&amp;W, Select, Reset, Left difficulty, Right difficulty</strong></td>
+<td>a pad button each</td>
+<td>Which pad buttons do each job. Choose a job with Enter, then press the button; left clears it.</td>
+</tr>
+<tr>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts the buttons back as they were (below).</td>
+</tr>
+</tbody>
+</table>
 <p>Default buttons:</p>
 <table>
 <thead>
@@ -188,13 +344,28 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </tr>
 </tbody>
 </table>
-<p>To give an action a different button, open <strong>Controls</strong>, choose the action, press Enter, then press the pad button you want. <strong>Default buttons</strong> puts them all back.</p>
-<p><strong>Ports:</strong> 7800 games say in their header what they need in each port, so leaving <strong>Ports &gt; Port 1</strong> and <strong>Port 2</strong> on <em>as the game says</em> is usually right. Change it for 2600 games, or for a game whose header is wrong:
-- <strong>Paddles:</strong> the d-pad turns the paddle, and Fire 1 is its button. A PS/2 mouse also turns player 1's paddle. Astroblast and Demons to Diamonds use paddle B of port 1, and Tac Scan paddle B of port 2. For those, set that port's paddles to <em>A, B swapped</em>.
-- <strong>Light gun:</strong> aim with a PS/2 mouse and fire with its left button. A crosshair shows where you're aiming; its size, or none, is set on the Ports page.
-- <strong>Trakball:</strong> roll the mouse; either mouse button is fire.
-- <strong>SaveKey:</strong> set the port the game expects it in.</p>
-<p><strong>Keyboard:</strong> both players can play on the keyboard, and every key can be changed on the menu's <strong>Keyboard</strong> page. The keys to start with:</p>
+<p>The line under the list shows the buttons of both pads as you press them, to check a pad.</p></section><section class="pg" id="keyboard" data-title="Keyboard"><h2>Keyboard</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keys for</strong></td>
+<td><strong>player 1</strong>, player 2, the console</td>
+<td>Which keys to set. For a player: Up, Down, Left, Right, Fire 1 and Fire 2. For the console: Select, Reset, Pause / B&amp;W and the two difficulty switches. Choose one with Enter and press the key; Backspace leaves it without a key, Esc gives up.</td>
+</tr>
+<tr>
+<td><strong>Default keys</strong></td>
+<td></td>
+<td>Puts the keys back as they were (below).</td>
+</tr>
+</tbody>
+</table>
+<p>The keys to start with:</p>
 <table>
 <thead>
 <tr>
@@ -254,53 +425,128 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <td>Pause and unpause the game</td>
 </tr>
 </tbody>
+</table></section><section class="pg" id="ports" data-title="Ports"><h2>Ports</h2><p>What is plugged into each controller port.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Port 1, Port 2</strong></td>
+<td><strong>as the game says</strong>, joystick, paddles, light gun, trakball, SaveKey</td>
+<td>7800 games say in their header what they need in each port, so "as the game says" is usually right. Change it for 2600 games, or for a game whose header is wrong.</td>
+</tr>
+<tr>
+<td><strong>Port 1 paddles, Port 2 paddles</strong></td>
+<td><strong>A, B</strong>, A, B swapped</td>
+<td>Which of a port's two paddles player 1 turns.</td>
+</tr>
+<tr>
+<td><strong>Light gun crosshair</strong></td>
+<td><strong>small</strong>, medium, big, none</td>
+<td>The crosshair that shows where the light gun is aimed.</td>
+</tr>
+<tr>
+<td><strong>Light gun aim</strong></td>
+<td>−2 to +5 (<strong>0</strong>)</td>
+<td>If your shots land left of the crosshair, raise it; if they land right of it, lower it. Enter puts it back to 0.</td>
+</tr>
+</tbody>
 </table>
-<p><strong>Opening the menu:</strong> press F12, the Next's Drive button, Extend + Enter, or Start + Z on a 6-button Mega Drive pad (hold both a moment; let go before pressing them again to close it).</p>
-<p><strong>Other Next buttons:</strong>
-- NMI is Pause.
-- Holding the Reset button for 2 seconds returns to the Next.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
-<li><strong>Cartridge</strong>: choose a game.</li>
-<li><strong>Reset the console</strong>: starts the game again.</li>
-<li><strong>Console switches</strong>: the two difficulty switches and the 2600's colour / black &amp; white switch.</li>
-<li><strong>Machine</strong>:</li>
-<li>Region: automatic, NTSC or PAL.</li>
-<li>The 7800 BIOS.</li>
-<li>The High Score Cartridge: automatic, on or off.</li>
-<li>POKEY at $440 (the second POKEY): automatic, or always on.</li>
-<li>Sound chip interrupts (POKEY and YM2151): automatic, on or off.</li>
-<li>2600 cartridge type: automatic (showing what was found), or one chosen by hand.</li>
-<li>2600 flicker blend.</li>
-<li>The palette: warm, cool or hot.</li>
-<li>Overscan (7800): shown or hidden.</li>
-<li>RAM at start: zero or random.</li>
-<li>Pause with the menu.</li>
-<li><strong>Controls</strong>:</li>
-<li>Mega Drive pads.</li>
-<li>Which port is player 1.</li>
-<li>The buttons' actions.</li>
-<li><strong>Keyboard</strong>: the keys for player 1, player 2 and the console's switches. Choose an action, press Enter, then press its key (Esc gives up, Backspace leaves it without a key). <strong>Default keys</strong> puts them all back.</li>
-<li>A line at the bottom shows the pads' buttons as the core reads them (B C Z Y X A Start Mode), to check a pad.</li>
-<li><strong>Ports</strong>:</li>
-<li>What is plugged into each port: what the game says, joystick, paddles, light gun, trakball or SaveKey.</li>
-<li>Each port's paddles A and B, swapped or not.</li>
-<li>The light gun's crosshair: small, medium, big or none.</li>
-<li>The light gun's aim, -2 to +5: if your shots land left of the crosshair, raise it; if they land right of it, lower it. Enter puts it back to 0.</li>
-<li><strong>Picture</strong>:</li>
-<li>HDMI 720p or 480p.</li>
-<li>Shape (4:3 or wide) and sharp pixels, at 720p.</li>
-<li>Scanlines.</li>
-<li>Composite blend, which helps games such as Tower Toppler.</li>
-<li>PAL games at 576p.</li>
-<li>VGA: 31 kHz or 15 kHz RGB.</li>
-<li>The picture's position, -50 to +50 each way: HDMI (and 31 kHz VGA) left-right and up-down, and 15 kHz RGB left-right and up-down. Enter puts it back in the middle.</li>
-<li><strong>Sound</strong>:</li>
-<li>Stereo or mono.</li>
-<li>The TIA's two voices left and right, or both in the middle.</li>
-<li>Two POKEYs left and right, or both in the middle.</li>
-<li>Low-pass filter.</li>
-<li>HDMI audio on or off.</li>
-<li><strong>At start</strong>: start the last game, or open this menu.</li>
-</ul></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<p><strong>Ports:</strong> 7800 games say in their header what they need in each port, so leaving <strong>Ports &gt; Port 1</strong> and <strong>Port 2</strong> on <em>as the game says</em> is usually right. Change it for 2600 games, or for a game whose header is wrong:
+- <strong>Paddles:</strong> the d-pad turns the paddle, and Fire 1 is its button. A PS/2 mouse also turns player 1's paddle. Astroblast and Demons to Diamonds use paddle B of port 1, and Tac Scan paddle B of port 2. For those, set that port's paddles to <em>A, B swapped</em>.
+- <strong>Light gun:</strong> aim with a PS/2 mouse and fire with its left button. A crosshair shows where you're aiming; its size, or none, is set on the Ports page.
+- <strong>Trakball:</strong> roll the mouse; either mouse button is fire.
+- <strong>SaveKey:</strong> set the port the game expects it in.</p></section><section class="pg" id="picture" data-title="Picture"><h2>Picture</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 480p</td>
+<td>The HDMI picture. When the VGA connector gives 15 kHz RGB, HDMI is 480p.</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>TV (4:3)</strong>, wide</td>
+<td>At 720p: the shape of an old TV, or wider.</td>
+</tr>
+<tr>
+<td><strong>Pixels</strong></td>
+<td><strong>smooth</strong>, sharp (whole)</td>
+<td>At 720p: pixels smoothed, or every pixel the same whole size, which is sharper.</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
+</tr>
+<tr>
+<td><strong>Composite blend</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Mixes each pixel with the one before it, as a TV did, which helps games such as Tower Toppler that relied on it.</td>
+</tr>
+<tr>
+<td><strong>PAL games</strong></td>
+<td><strong>as NTSC</strong>, 576p 50 Hz (480p)</td>
+<td>At 480p: whether PAL games are shown at 60 Hz, or at their own 50 Hz as 576p.</td>
+</tr>
+<tr>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
+</tr>
+<tr>
+<td><strong>HDMI left-right, HDMI up-down, RGB left-right, RGB up-down</strong></td>
+<td>−50 to +50</td>
+<td>Move the picture.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="sound" data-title="Sound"><h2>Sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sound</strong></td>
+<td><strong>stereo</strong>, mono</td>
+<td>Stereo, or mono for one speaker.</td>
+</tr>
+<tr>
+<td><strong>TIA voices</strong></td>
+<td><strong>in the middle</strong>, left and right</td>
+<td>Where the TIA sound chip's two voices sit.</td>
+</tr>
+<tr>
+<td><strong>Two POKEYs</strong></td>
+<td><strong>left and right</strong>, in the middle</td>
+<td>With two POKEY sound chips, one on each side, or both in the middle.</td>
+</tr>
+<tr>
+<td><strong>Low-pass filter</strong></td>
+<td><strong>off</strong>, light, strong</td>
+<td>Softens the top of the sound.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off for a monitor that shows no picture when HDMI carries sound.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
 <li>Port to the ZX Spectrum Next: Tyke (Retro Port Lab).</li>
 <li>Atari 7800 and 2600 core: <a href="https://github.com/MiSTer-devel/Atari7800_MiSTer">Atari7800_MiSTer</a> by Kitrinx (Jamie Blanks) and contributors, MIT licence. It includes:</li>
 <li>the light gun from the MiSTer project.</li>

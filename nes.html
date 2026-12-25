@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#game-genie" data-id="game-genie">Game Genie</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#15-khz-rgb" data-id="15-khz-rgb">15 kHz RGB</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#video" data-id="video">Video</a></li><li><a href="#sound" data-id="sound">Sound</a></li><li><a href="#game-genie" data-id="game-genie">Game Genie</a></li><li><a href="#15-khz-rgb" data-id="15-khz-rgb">15 kHz RGB</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTNES turns a ZX Spectrum Next KS3 (board Issue 5) into an NES / Famicom,
 with the Famicom Disk System and NSF music. It runs as a core of its own,
 started from the Next's "Select Core" screen, with its own on-screen menu for
@@ -240,8 +241,7 @@ saves are untouched.</p></section><section class="pg" id="using-it" data-title="
 </ol>
 <p>In the game list: up and down move a line, left and right move a page, and a
 letter key jumps to the first game starting with that letter. The list opens
-at the game you last played. Long names scroll on the selected line.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>Move with the cursor keys or a joystick; Enter or fire 1 chooses, fire 2 goes
-back. Greyed lines don't apply at the moment and are skipped.</p>
+at the game you last played. Long names scroll on the selected line.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>Move with the cursor keys or a joystick; <strong>Enter</strong> or fire 1 chooses, fire 2 goes back. On settings, <strong>left</strong> and <strong>right</strong> change them. Greyed lines don't apply at the moment and are skipped.</p>
 <table>
 <thead>
 <tr>
@@ -251,182 +251,92 @@ back. Greyed lines don't apply at the moment and are skipped.</p>
 </thead>
 <tbody>
 <tr>
-<td>Game</td>
-<td>Opens the game list</td>
+<td><strong>Game</strong></td>
+<td>Opens the game list (<code>.nes</code> and Famicom Disk System <code>.fds</code> files).</td>
 </tr>
 <tr>
-<td>FDS disk side</td>
-<td>Disk System games: auto (as the game asks), or 1A, 1B, 2A, 2B</td>
+<td><strong>FDS disk side</strong></td>
+<td>Disk System games: <strong>auto</strong> (as the game asks), or 1A, 1B, 2A, 2B.</td>
 </tr>
 <tr>
-<td>FDS eject / next side</td>
-<td>Disk System games: ejects the disk, then puts the next side in</td>
+<td><strong>FDS eject / next side</strong></td>
+<td>Disk System games: ejects the disk, then puts the next side in.</td>
 </tr>
 <tr>
-<td>Save game now</td>
-<td>Writes the battery save to the card now</td>
+<td><strong>Save game now</strong></td>
+<td>Writes a battery-backed game's save to the SD card now.</td>
 </tr>
 <tr>
-<td>Reset</td>
-<td>Restarts the current game</td>
+<td><strong>Reset</strong></td>
+<td>Restarts the current game (the Next's NMI button does the same).</td>
 </tr>
 <tr>
-<td>Cold reset (reload)</td>
-<td>Loads the game again from the card, as if switched off and on</td>
+<td><strong>Cold reset (reload)</strong></td>
+<td>Loads the game again from the card, as if switched off and on.</td>
 </tr>
 <tr>
-<td>Invert mirroring</td>
-<td>For the odd badly made <code>.nes</code> file whose scrolling is wrong; reloads the game</td>
+<td><strong>Invert mirroring</strong></td>
+<td><strong>off</strong>, on: for the odd badly made <code>.nes</code> file whose scrolling is wrong; reloads the game.</td>
 </tr>
 <tr>
-<td>Game Genie</td>
-<td>The game's codes on or off (see <a href="#game-genie">Game Genie</a>)</td>
+<td><strong>Game Genie</strong></td>
+<td>The game's Game Genie codes on or off (see <a href="#game-genie">Game Genie</a>).</td>
 </tr>
 <tr>
-<td>Pause in menu</td>
-<td>Holds the game still while the menu is open (the picture behind the menu goes black)</td>
+<td><strong>Pause in menu</strong></td>
+<td><strong>yes</strong>, no: holds the game still while the menu is open (the picture behind the menu goes black).</td>
 </tr>
 <tr>
-<td>Controls, Video, Sound</td>
-<td>Open those pages (below)</td>
+<td><strong>Controls, Video, Sound</strong></td>
+<td>The settings pages, described on the next pages.</td>
 </tr>
 <tr>
-<td>Exit menu</td>
-<td>Back to the game</td>
+<td><strong>Exit menu</strong></td>
+<td>Back to the game.</td>
 </tr>
 </tbody>
-</table>
-<p>The <strong>Controls</strong> page:</p>
-<table>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
 <thead>
 <tr>
-<th>Item</th>
+<th>Setting</th>
+<th>Choices</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Mega Drive pads</td>
-<td>On to read 3- and 6-button pads (the default); off for plain joysticks</td>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads (three or six buttons). Off for plain joysticks.</td>
 </tr>
 <tr>
-<td>Player 1</td>
-<td>Which joystick port is player 1</td>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
 </tr>
 <tr>
-<td>NES A, NES B, NES Select, NES Start</td>
-<td>The pad button each NES button uses</td>
+<td><strong>NES A, NES B, NES Select, NES Start</strong></td>
+<td>a pad button each</td>
+<td>The pad button each NES button uses. Move to its line, press Enter or fire, then press the pad button you want (on either port; any key cancels). Left and right step through the choices instead. To start with: A is the pad's B, B is C, Select is A and Start is Start.</td>
 </tr>
 <tr>
-<td>Turbo A, Turbo B</td>
-<td>A pad button that presses A or B 15 times a second while held, or off (default Y and Z)</td>
+<td><strong>Turbo A, Turbo B</strong></td>
+<td>a pad button, or off (<strong>Y</strong> and <strong>Z</strong>)</td>
+<td>A pad button that presses A or B 15 times a second while held.</td>
 </tr>
 <tr>
-<td>Default buttons</td>
-<td>Puts the usual layout back</td>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts the usual layout back.</td>
 </tr>
 <tr>
-<td>Keyboard</td>
-<td>The keys for A, B, Select and Start: Enter on a line, then press the key (Esc keeps the old one). The cursor keys are always the d-pad</td>
+<td><strong>Keyboard</strong></td>
+<td></td>
+<td>The keys for A, B, Select and Start: Enter on a line, then press the key (Esc keeps the old one). The cursor keys are always the d-pad.</td>
 </tr>
 </tbody>
 </table>
-<p>To remap a pad button, move to its line and press Enter or fire, then press the
-pad button you want for it (on either port; any key cancels). Left and right
-on the line step through the choices instead.</p>
-<p>The <strong>Video</strong> page:</p>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>System</td>
-<td>NTSC, PAL or Dendy (PAL and Dendy run at 50 Hz)</td>
-</tr>
-<tr>
-<td>Palette</td>
-<td>15 built in, or Custom: your own <code>\nes\palette.pal</code> (64 colours of 3 bytes, the usual <code>.pal</code> file; a 512-colour one works too)</td>
-</tr>
-<tr>
-<td>Scanlines</td>
-<td>Off, 25 %, 50 % or 75 %</td>
-</tr>
-<tr>
-<td>Overscan</td>
-<td>Shown, or black at the top and bottom, the left edge, both, all four edges, or more (16 lines top and bottom)</td>
-</tr>
-<tr>
-<td>HDMI video</td>
-<td>480p, or 720p (the VGA connector is off at 720p)</td>
-</tr>
-<tr>
-<td>Aspect ratio</td>
-<td>4:3, 8:7 pixels (the NES's own shape), 1:1 square pixels, or at 720p "4 pixels a dot" (sharpest, wider)</td>
-</tr>
-<tr>
-<td>Pixel edges</td>
-<td>Sharp, or soft: where the dots come out a pixel wider or narrower than each other, their edges are blended so the unevenness doesn't show</td>
-</tr>
-<tr>
-<td>VGA output</td>
-<td>480p, or 15 kHz RGB (480p mode only)</td>
-</tr>
-<tr>
-<td>15 kHz sync</td>
-<td>Composite on the HSYNC pin, or separate H and V syncs</td>
-</tr>
-</tbody>
-</table>
-<p>The <strong>Sound</strong> page:</p>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Square 1, Square 2, Triangle, Noise, DMC</td>
-<td>Each of the NES's sound channels on or off</td>
-</tr>
-<tr>
-<td>Cartridge sound</td>
-<td>The cartridges' extra sound chips: off, 50, 75, 100, 125 or 150 %</td>
-</tr>
-<tr>
-<td>Stereo spread</td>
-<td>Off (mono), light or wide: square 1 to the left, square 2 to the right</td>
-</tr>
-<tr>
-<td>Filter</td>
-<td>Off, NES (as a front-loading NES's output: 90 Hz and 440 Hz high-pass, 14 kHz low-pass) or Famicom (37 Hz high-pass, 14 kHz low-pass)</td>
-</tr>
-<tr>
-<td>HDMI audio</td>
-<td>On, or off to send plain DVI for screens that need it</td>
-</tr>
-<tr>
-<td>HDMI volume, Jack volume</td>
-<td>0 to 100 % in 8 steps</td>
-</tr>
-<tr>
-<td>Jack output</td>
-<td>The Next's audio jack on or off</td>
-</tr>
-</tbody>
-</table>
-<p>A first start with no settings file uses 720p HDMI (the VGA connector is
-off: choose 480p in the menu for a VGA monitor), 4:3, NTSC, and sound as the
-chips make it.</p></section><section class="pg" id="game-genie" data-title="Game Genie"><h2>Game Genie</h2><p>Put the codes for a game in <code>\nes\cheats\&lt;game&gt;.txt</code>, named like the game
-(<code>Super Mario Bros.nes</code> -&gt; <code>\nes\cheats\Super Mario Bros.txt</code>): one 6- or
-8-letter Game Genie code a line, anything after the code ignored, <code>#</code> for a
-comment line. Up to 8 are used. They're read when the game loads; <strong>Game
-Genie</strong> in the menu turns them on and off.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Default pad layout:</p>
+<p>Default pad layout:</p>
 <table>
 <thead>
 <tr>
@@ -489,7 +399,112 @@ can be changed on the Controls page's Keyboard line):</p>
 <td>Enter</td>
 </tr>
 </tbody>
-</table></section><section class="pg" id="15-khz-rgb" data-title="15 kHz RGB"><h2>15 kHz RGB</h2><p><strong>Video and sound → VGA output: 15 kHz RGB.</strong> The VGA port then gives the
+</table></section><section class="pg" id="video" data-title="Video"><h2>Video</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System</strong></td>
+<td><strong>NTSC</strong>, PAL, Dendy</td>
+<td>An American or Japanese NES (60 Hz), a European one (50 Hz), or the Dendy, the Russian Famicom clone (50 Hz, timed for Famicom games). A game made for one runs too fast or too slow on another.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td><strong>Digital Prime</strong>, Smooth (FBX), Unsaturated V6, FCEUX, NES Classic, Composite Direct, PC-10, PVM, Wavebeam, Reality C, Sony CXA, YUV (Nestopia), Greyscale, Rockman 9, Nintendulator, Custom</td>
+<td>The NES's colours. The NES made its colours as a TV signal, so there is no one true palette; these are different people's and emulators' versions. Custom is your own <code>\nes\palette.pal</code> (64 colours of 3 bytes, the usual <code>.pal</code> file; a 512-colour one works too).</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
+</tr>
+<tr>
+<td><strong>Overscan</strong></td>
+<td><strong>shown</strong>, top + bottom, left edge, top/bottom + left, all edges, more (16 lines)</td>
+<td>Blacks out the picture's edges, which TVs hid and where some games show glitches as they scroll.</td>
+</tr>
+<tr>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 480p</td>
+<td>The HDMI picture. The VGA connector is off at 720p: choose 480p for a VGA monitor.</td>
+</tr>
+<tr>
+<td><strong>Aspect ratio</strong></td>
+<td><strong>4:3</strong>, 8:7 pixels, 1:1 square, 4 pixels a dot</td>
+<td>The picture's shape: a TV's 4:3, the NES's own 8:7 pixels, square pixels, or at 720p "4 pixels a dot" (sharpest, wider).</td>
+</tr>
+<tr>
+<td><strong>Pixel edges</strong></td>
+<td><strong>sharp</strong>, soft</td>
+<td>Where the dots come out a pixel wider or narrower than each other, soft blends their edges so the unevenness doesn't show.</td>
+</tr>
+<tr>
+<td><strong>VGA output</strong></td>
+<td><strong>480p</strong>, 15 kHz RGB</td>
+<td>What the VGA connector gives in 480p mode: 480p for a VGA monitor, or 15 kHz RGB for a TV or monitor with RGB (SCART) in (see <a href="#15-khz-rgb">15 kHz RGB</a>).</td>
+</tr>
+<tr>
+<td><strong>15 kHz sync</strong></td>
+<td><strong>composite</strong>, separate H + V</td>
+<td>For 15 kHz RGB: composite sync on the HSYNC pin, or separate H and V syncs.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="sound" data-title="Sound"><h2>Sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Square 1, Square 2, Triangle, Noise, DMC (samples)</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Each of the NES's five sound channels, to hear one part of a tune on its own.</td>
+</tr>
+<tr>
+<td><strong>Cartridge sound</strong></td>
+<td>off, 50%, 75%, <strong>100%</strong>, 125%, 150%</td>
+<td>The extra sound chips in some cartridges and the Disk System (VRC6, Namco 163, Sunsoft 5B and others), against the NES's own sound.</td>
+</tr>
+<tr>
+<td><strong>Stereo spread</strong></td>
+<td><strong>off (mono)</strong>, light, wide</td>
+<td>Square 1 to the left and square 2 to the right.</td>
+</tr>
+<tr>
+<td><strong>Filter</strong></td>
+<td><strong>off</strong>, NES, Famicom</td>
+<td>The filters on a real console's sound output: a front-loading NES (90 Hz and 440 Hz high-pass, 14 kHz low-pass) or a Famicom (37 Hz high-pass, 14 kHz low-pass). Off is the chips as they make it.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off to send plain DVI, for screens that need it.</td>
+</tr>
+<tr>
+<td><strong>HDMI volume, Jack volume</strong></td>
+<td>0% to <strong>100%</strong>, in 8 steps</td>
+<td>The volume over HDMI and from the Next's audio jack.</td>
+</tr>
+<tr>
+<td><strong>Jack output</strong></td>
+<td><strong>on</strong>, off</td>
+<td>The Next's audio jack.</td>
+</tr>
+</tbody>
+</table>
+<p>A first start with no settings file uses 720p HDMI (the VGA connector is off: choose 480p in the menu for a VGA monitor), 4:3, NTSC, and sound as the chips make it.</p></section><section class="pg" id="game-genie" data-title="Game Genie"><h2>Game Genie</h2><p>Put the codes for a game in <code>\nes\cheats\&lt;game&gt;.txt</code>, named like the game
+(<code>Super Mario Bros.nes</code> -&gt; <code>\nes\cheats\Super Mario Bros.txt</code>): one 6- or
+8-letter Game Genie code a line, anything after the code ignored, <code>#</code> for a
+comment line. Up to 8 are used. They're read when the game loads; <strong>Game
+Genie</strong> in the menu turns them on and off.</p></section><section class="pg" id="15-khz-rgb" data-title="15 kHz RGB"><h2>15 kHz RGB</h2><p><strong>Video and sound → VGA output: 15 kHz RGB.</strong> The VGA port then gives the
 NES's own picture: 256 x 240, 15.7 kHz lines, 60 Hz (50 Hz for PAL and Dendy),
 with no line doubling, as an RGB monitor or a SCART TV wants it. The menu
 appears on that picture; HDMI keeps showing the game at 480p without it.</p>

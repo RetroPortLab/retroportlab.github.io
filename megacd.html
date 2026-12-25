@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#chd-discs" data-id="chd-discs">CHD discs</a></li><li><a href="#fitting-the-fpga" data-id="fitting-the-fpga">Fitting the FPGA</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#console-options" data-id="console-options">Console options</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#chd-discs" data-id="chd-discs">CHD discs</a></li><li><a href="#fitting-the-fpga" data-id="fitting-the-fpga">Fitting the FPGA</a></li><li><a href="#building-from-source" data-id="building-from-source">Building from source</a></li><li><a href="#how-it-works" data-id="how-it-works">How it works</a></li><li><a href="#licence" data-id="licence">Licence</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTMegaCD turns a ZX Spectrum Next KS3 (board Issue 5) into a Mega Drive with
 a Mega CD attached. It runs as a core of its own, started from the Next's
 "Select Core" screen, with its own on-screen menu for choosing discs and
@@ -235,68 +236,169 @@ to <code>Sonic CD (USA).chd</code>). The RAM cartridge's <code>ramcart.brm</code
 <thead>
 <tr>
 <th>Item</th>
+<th>Choices</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Disc</td>
-<td>Opens the disc list (<code>.cue</code> files)</td>
+<td><strong>Disc</strong></td>
+<td>—</td>
+<td>Opens the list of discs (<code>.cue</code> and <code>.chd</code>) and Mega Drive cartridges (<code>.md</code> and <code>.gen</code>). With a cartridge in, this line is <strong>Cartridge</strong>.</td>
 </tr>
 <tr>
-<td>Eject disc</td>
-<td>Takes the disc out (the BIOS's CD player then shows no disc)</td>
+<td><strong>Eject disc</strong></td>
+<td>—</td>
+<td>Takes the disc out (the BIOS's CD player then shows no disc). With a cartridge in, <strong>Remove cartridge</strong>.</td>
 </tr>
 <tr>
-<td>Reset console</td>
-<td>Restarts the console</td>
+<td><strong>Reset console</strong></td>
+<td>—</td>
+<td>Restarts the console. The Next's NMI button does the same.</td>
 </tr>
 <tr>
-<td>BIOS</td>
-<td>Opens a list of BIOS files (<code>.bin</code>, <code>.rom</code>, up to 256 KB) and restarts the console with the one chosen, kept in the settings. Left goes back to <code>boot.rom</code></td>
+<td><strong>BIOS</strong></td>
+<td><strong><code>boot.rom</code></strong>, or one you choose</td>
+<td>Opens a list of BIOS files (<code>.bin</code>, <code>.rom</code>, up to 256 KB) and restarts the console with the one chosen, kept in the settings. Left goes back to <code>boot.rom</code>.</td>
 </tr>
 <tr>
-<td>Controls</td>
-<td>Mega Drive pads on or off, 3- or 6-button pads for games, which port is player 1, <strong>Remap buttons</strong> (0.67)</td>
+<td><strong>Controls, Console options</strong></td>
+<td>—</td>
+<td>The settings pages, described on the next pages.</td>
 </tr>
 <tr>
-<td>Console options</td>
-<td>Sprite limit (normal / high), FM chip (YM2612 / YM3438), CRAM dots, backup RAM cartridge (128 KB, kept per game as <code>&lt;game&gt;.cart.brm</code>), border (the VDP's border, framed as a TV shows it), composite blend, H32 width (stretched / narrow as a TV), 720p scaling (smooth / sharp whole pixels), audio filter (off / soft ~5 kHz / Model 1-like ~3.6 kHz), audio boost (off / x2 / x4)</td>
+<td><strong>Region</strong></td>
+<td><strong>Auto</strong>, USA (NTSC), Europe (PAL), Japan (NTSC)</td>
+<td>Auto goes by what the BIOS says, and shows which it chose. Europe runs at 50 Hz. A disc from one region may refuse to start, or run at the wrong speed, on another.</td>
 </tr>
 <tr>
-<td>Region</td>
-<td>Auto (as the BIOS says), USA, Europe (PAL 50 Hz) or Japan</td>
+<td><strong>Aspect ratio</strong></td>
+<td><strong>4:3</strong>, wider</td>
+<td>At 720p: a TV's 4:3, or wider. 480p is always 4:3.</td>
 </tr>
 <tr>
-<td>Aspect ratio</td>
-<td>At 720p: 4:3, or wider. 480p is always 4:3</td>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
 </tr>
 <tr>
-<td>Scanlines</td>
-<td>Off, 25 %, 50 % or 75 %</td>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off to send plain DVI, for screens that need it.</td>
 </tr>
 <tr>
-<td>HDMI audio</td>
-<td>On, or off to send plain DVI</td>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 480p, 480p with PAL 576p</td>
+<td>720p (720p50 for PAL games; the VGA connector is off at 720p), 480p, or 480p with PAL games at 720 × 576p 50 Hz.</td>
 </tr>
 <tr>
-<td>HDMI video</td>
-<td>720p (the default on a new install; the VGA connector is off at 720p; standard 750-line 720p60 from 0.35, 720p50 for PAL games), 480p, or 480p with PAL games at 720 x 576p 50 Hz (0.34)</td>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
 </tr>
 <tr>
-<td>VGA</td>
-<td>As the Next is set up, 31 kHz, or 15 kHz RGB</td>
+<td><strong>Start last game</strong></td>
+<td><strong>yes</strong>, no</td>
+<td>Starts the last disc or cartridge at power-on.</td>
 </tr>
 <tr>
-<td>Start last disc</td>
-<td>Starts the last disc at power-on</td>
-</tr>
-<tr>
-<td>Exit menu</td>
-<td>Back to the game</td>
+<td><strong>Exit menu</strong></td>
+<td>—</td>
+<td>Back to the game.</td>
 </tr>
 </tbody>
-</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>A Mega Drive pad works as itself. Keyboard (cursor keys move), by default:</p>
+</table></section><section class="pg" id="console-options" data-title="Console options"><h2>Console options</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sprite limit</strong></td>
+<td><strong>normal</strong>, high (less flicker)</td>
+<td>The real console shows at most 20 sprites on a line, so busy games flicker. High lets more through.</td>
+</tr>
+<tr>
+<td><strong>FM chip</strong></td>
+<td><strong>YM2612 (MD 1)</strong>, YM3438 (MD 2)</td>
+<td>The FM sound chip of the first Mega Drive, with its slightly gritty sound, or the cleaner one of the Mega Drive 2.</td>
+</tr>
+<tr>
+<td><strong>CRAM dots</strong></td>
+<td><strong>off</strong>, on</td>
+<td>The dots a real console shows when a game changes its colours in the middle of a line. A few demos rely on them.</td>
+</tr>
+<tr>
+<td><strong>Backup RAM cart</strong></td>
+<td><strong>none</strong>, 128 KB</td>
+<td>A backup RAM cartridge, for more save space. It is kept for each game, as <code>&lt;game&gt;.cart.brm</code>.</td>
+</tr>
+<tr>
+<td><strong>Border</strong></td>
+<td><strong>off</strong>, on</td>
+<td>The VDP's border round the picture, framed as a TV shows it.</td>
+</tr>
+<tr>
+<td><strong>Composite blend</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Mixes each pixel with the one before it, as a TV on the composite output did, so the dithered patterns many games used for transparency blend.</td>
+</tr>
+<tr>
+<td><strong>H32 width</strong></td>
+<td><strong>stretched</strong>, narrow (as TV)</td>
+<td>Games in the narrower 256-pixel mode: stretched to the full width, or narrower, as a TV showed them.</td>
+</tr>
+<tr>
+<td><strong>720p scaling</strong></td>
+<td><strong>smooth</strong>, sharp (whole)</td>
+<td>At 720p: pixels smoothed, or every pixel the same whole size, which is sharper.</td>
+</tr>
+<tr>
+<td><strong>Audio filter</strong></td>
+<td><strong>off</strong>, soft (5k), Model 1 (3.6k)</td>
+<td>A low-pass filter: soft cuts from about 5 kHz; "Model 1" from about 3.6 kHz, like the first Mega Drive's muffled output.</td>
+</tr>
+<tr>
+<td><strong>Audio boost</strong></td>
+<td><strong>off</strong>, x2, x4</td>
+<td>Makes the sound louder, for quiet discs.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off (sticks)</td>
+<td>Reads Mega Drive pads. Off for Atari-style joysticks.</td>
+</tr>
+<tr>
+<td><strong>Pads for games</strong></td>
+<td><strong>6 buttons</strong>, 3 buttons</td>
+<td>What the games see: six-button pads, or three-button ones, for the few old games that go wrong with a six-button pad.</td>
+</tr>
+<tr>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
+</tr>
+<tr>
+<td><strong>Remap buttons</strong></td>
+<td></td>
+<td>Each Mega Drive button's key and pad button (below).</td>
+</tr>
+</tbody>
+</table>
+<p>A Mega Drive pad works as itself. Keyboard (cursor keys move), by default:</p>
 <table>
 <thead>
 <tr>
@@ -339,7 +441,8 @@ to <code>Sonic CD (USA).chd</code>). The RAM cartridge's <code>ramcart.brm</code
 </tr>
 </tbody>
 </table>
-<p><strong>Remap buttons</strong> (Controls, 0.67) lists the twelve Mega Drive buttons, each
+<h3>Remap buttons</h3>
+<p><strong>Remap buttons</strong> lists the twelve Mega Drive buttons, each
 with its key and its pad button. Choose one and press the key or pad button
 you want for it: the menu listens for either, and the first one pressed
 wins (Esc cancels). Each button has one key (for player 1) and one pad

@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#special-chip-games" data-id="special-chip-games">Special-chip games</a></li><li><a href="#msu-1" data-id="msu-1">MSU-1</a></li><li><a href="#4-mb-games" data-id="4-mb-games">4 MB games</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#picture" data-id="picture">Picture</a></li><li><a href="#sound" data-id="sound">Sound</a></li><li><a href="#special-chip-games" data-id="special-chip-games">Special-chip games</a></li><li><a href="#msu-1" data-id="msu-1">MSU-1</a></li><li><a href="#4-mb-games" data-id="4-mb-games">4 MB games</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTSNES turns a ZX Spectrum Next KS3 (board Issue 5) into a Super Nintendo.
 It runs as a core of its own, started from the Next's "Select Core" screen,
 with its own on-screen menu for choosing games and settings. It is a port of
@@ -245,162 +246,100 @@ letter key jumps to the first game starting with that letter. The list opens
 at the game you last played. File names longer than 128 characters are not
 supported.</p>
 <p>Game saves need nothing from you: when a game writes to its battery RAM the
-core writes <code>&lt;game&gt;.srm</code> a moment later.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>Move with the cursor keys or a joystick; Enter or fire 1 chooses, fire 2 goes
-back.</p>
+core writes <code>&lt;game&gt;.srm</code> a moment later.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>Move with the cursor keys or a joystick; <strong>Enter</strong> or fire 1 chooses, fire 2 goes back. On settings, <strong>left</strong> and <strong>right</strong> change them.</p>
 <table>
 <thead>
 <tr>
 <th>Item</th>
+<th>Choices</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Game</td>
-<td>Opens the game list</td>
+<td><strong>Game</strong></td>
+<td>—</td>
+<td>Opens the game list.</td>
 </tr>
 <tr>
-<td>Reset console</td>
-<td>Restarts the current game</td>
+<td><strong>Reset console</strong></td>
+<td>—</td>
+<td>Restarts the current game.</td>
 </tr>
 <tr>
-<td>Controls</td>
-<td>Opens the Controls page</td>
+<td><strong>Controls, Picture, Sound</strong></td>
+<td>—</td>
+<td>The settings pages, described on the next pages.</td>
 </tr>
 <tr>
-<td>Picture</td>
-<td>Opens the Picture page</td>
+<td><strong>Video region</strong></td>
+<td><strong>Auto</strong>, NTSC 60 Hz, PAL 50 Hz</td>
+<td>Auto goes by what the cartridge says. NTSC 60 Hz also runs a PAL game at 60 Hz, faster than it was made for. Restarts the game.</td>
 </tr>
 <tr>
-<td>Sound</td>
-<td>Opens the Sound page</td>
+<td><strong>Super FX turbo</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Runs the Super FX chip (Star Fox, Yoshi's Island, Doom and others) at full speed, with no waits, for a smoother frame rate.</td>
 </tr>
 <tr>
-<td>Video region</td>
-<td>Auto (as the cartridge says), NTSC 60 Hz or PAL 50 Hz. NTSC 60 Hz also runs a PAL game at 60 Hz</td>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 480p</td>
+<td>The HDMI picture. The VGA connector is off at 720p: choose 480p for a VGA monitor.</td>
 </tr>
 <tr>
-<td>Super FX turbo</td>
-<td>Runs the Super FX chip at full speed for a smoother frame rate (off by default)</td>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
 </tr>
 <tr>
-<td>HDMI video</td>
-<td>480p, or 720p (the VGA connector is off at 720p)</td>
+<td><strong>Start last game</strong></td>
+<td><strong>yes</strong>, no</td>
+<td>Starts the last game at power-on instead of the menu.</td>
 </tr>
 <tr>
-<td>VGA</td>
-<td>As the Next is set up, 31 kHz, or 15 kHz RGB</td>
-</tr>
-<tr>
-<td>Start last game</td>
-<td>Starts the last game at power-on instead of the menu</td>
-</tr>
-<tr>
-<td>Exit menu</td>
-<td>Back to the game</td>
+<td><strong>Exit menu</strong></td>
+<td>—</td>
+<td>Back to the game.</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>Picture</strong> page:</p>
-<table>
+<p>A first start with no settings file uses 720p HDMI (the VGA connector is off: choose 480p in the menu for a VGA monitor) and Auto region.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
 <thead>
 <tr>
-<th>Item</th>
+<th>Setting</th>
+<th>Choices</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Force 256px</td>
-<td>Shows high-resolution lines as 256 pixels</td>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads (three or six buttons). Off for plain joysticks.</td>
 </tr>
 <tr>
-<td>Aspect ratio</td>
-<td>At 720p: 4:3, or "sharp, wider" (every dot 4 pixels). 480p is always 4:3</td>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
 </tr>
 <tr>
-<td>Hires blend</td>
-<td>Blends pseudo-high-resolution lines, which some games use for transparency</td>
+<td><strong>Autofire</strong></td>
+<td><strong>off</strong>, SNES A, B, X, Y, L or R</td>
+<td>One SNES button that fires 15 times a second while held.</td>
 </tr>
 <tr>
-<td>Scanlines</td>
-<td>Off, 25 %, 50 % or 75 %</td>
+<td><strong>SNES A, B, X, Y, L, R, Select, Start</strong></td>
+<td>a pad button each</td>
+<td>The pad button each SNES button uses. Move to its line, press Enter or fire, then press the pad button you want (on either port; any key cancels). Left and right step through the choices instead.</td>
 </tr>
 <tr>
-<td>HDMI left-right, HDMI up-down</td>
-<td>Moves the picture on HDMI (and VGA at 31 kHz), -50 to +50. + moves it right or down</td>
-</tr>
-<tr>
-<td>RGB left-right, RGB up-down</td>
-<td>Moves the picture on a 15 kHz RGB screen (TV or monitor), -50 to +50. + moves it right or down. Dimmed when the VGA connector isn't giving 15 kHz RGB</td>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts the usual layout back (below).</td>
 </tr>
 </tbody>
 </table>
-<p>On a position line, left and right move the picture a step, and Enter puts
-it back in the middle (0).</p>
-<p>The <strong>Sound</strong> page:</p>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>HDMI audio</td>
-<td>On, or off to send plain DVI for screens that need it</td>
-</tr>
-<tr>
-<td>Low-pass filter</td>
-<td>Off, light or strong: softens the top of the sound, as a real console's output does</td>
-</tr>
-<tr>
-<td>MSU-1 volume</td>
-<td>An MSU-1 track at 100, 75, 50 or 25 % of the level the game sets, to balance it against the game's own sound</td>
-</tr>
-<tr>
-<td>Channels</td>
-<td>Stereo, mono, or left and right swapped</td>
-</tr>
-</tbody>
-</table>
-<p>The <strong>Controls</strong> page:</p>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mega Drive pads</td>
-<td>On to read 3- and 6-button pads (the default); off for plain joysticks</td>
-</tr>
-<tr>
-<td>Player 1</td>
-<td>Which joystick port is player 1</td>
-</tr>
-<tr>
-<td>Autofire</td>
-<td>Off, or one SNES button (A, B, X, Y, L or R) that fires 15 times a second while held</td>
-</tr>
-<tr>
-<td>B, A, Y, X, L, R, Select, Start</td>
-<td>The pad button each SNES button uses</td>
-</tr>
-<tr>
-<td>Default buttons</td>
-<td>Puts the usual layout back</td>
-</tr>
-</tbody>
-</table>
-<p>To remap a button, move to its line and press Enter or fire, then press the
-pad button you want for it (on either port; any key cancels). Left and right
-on the line step through the choices instead.</p>
-<p>A first start with no settings file uses 720p HDMI (the VGA connector is
-off: choose 480p in the menu for a VGA monitor) and Auto region.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Default pad layout (Mega Drive 6-button pad):</p>
+<p>Default pad layout (Mega Drive 6-button pad):</p>
 <table>
 <thead>
 <tr>
@@ -487,6 +426,76 @@ off: choose 480p in the menu for a VGA monitor) and Auto region.</p></section><s
 <tr>
 <td>Start</td>
 <td>Enter</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="picture" data-title="Picture"><h2>Picture</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force 256px</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Shows the high-resolution (512-pixel) lines some games use as 256 pixels, which can look cleaner on some screens.</td>
+</tr>
+<tr>
+<td><strong>Aspect ratio</strong></td>
+<td><strong>4:3</strong>, sharp, wider</td>
+<td>At 720p: a TV's 4:3, or "sharp, wider", with every dot 4 pixels. 480p is always 4:3.</td>
+</tr>
+<tr>
+<td><strong>Hires blend</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Blends the pseudo-high-resolution lines that some games (such as Kirby's Dream Land 3) use for transparency, so they look as they did on a TV.</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
+</tr>
+<tr>
+<td><strong>HDMI left-right, HDMI up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the picture on HDMI (and VGA at 31 kHz). + moves it right or down; Enter puts it back in the middle.</td>
+</tr>
+<tr>
+<td><strong>RGB left-right, RGB up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the picture on a 15 kHz RGB screen. Dimmed when the VGA connector isn't giving 15 kHz RGB.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="sound" data-title="Sound"><h2>Sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off to send plain DVI, for screens that need it.</td>
+</tr>
+<tr>
+<td><strong>Low-pass filter</strong></td>
+<td><strong>off</strong>, light, strong</td>
+<td>Softens the top of the sound, as a real console's output does: light cuts from about 13 kHz, strong from about 6.7 kHz.</td>
+</tr>
+<tr>
+<td><strong>MSU-1 volume</strong></td>
+<td><strong>100%</strong>, 75%, 50%, 25%</td>
+<td>An MSU-1 track at a share of the level the game sets, to balance it against the game's own sound (see <a href="#msu-1">MSU-1</a>).</td>
+</tr>
+<tr>
+<td><strong>Channels</strong></td>
+<td><strong>stereo</strong>, mono, swapped</td>
+<td>Stereo, mono for one speaker, or left and right swapped.</td>
 </tr>
 </tbody>
 </table></section><section class="pg" id="special-chip-games" data-title="Special-chip games"><h2>Special-chip games</h2><ul>

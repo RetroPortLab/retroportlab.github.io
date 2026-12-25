@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#machine" data-id="machine">Machine</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#keyboard" data-id="keyboard">Keyboard</a></li><li><a href="#picture" data-id="picture">Picture</a></li><li><a href="#sound" data-id="sound">Sound</a></li><li><a href="#tips-and-extras" data-id="tips-and-extras">Tips and extras</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>An MSX2+ for the ZX Spectrum Next (KS3, board Issue 5): a core by Tyke (Retro Port Lab).</p>
 <ul>
 <li><strong>The machine:</strong> an MSX2+ with a V9958 and 512 KB of RAM, which also runs MSX2 and MSX1 software.</li>
@@ -117,21 +118,249 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <li>Put cartridges, disks, tapes and hard disk images anywhere in <code>\msx</code>.</li>
 <li>Start the Next, hold <strong>C</strong> for the cores list, and choose <strong>MSX2+</strong>.</li>
 </ol>
-<p>The free C-BIOS is at cbios.sourceforge.net. It starts cartridges; it has no BASIC and no disk drives.</p></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><p><strong>The menu</strong> opens with <strong>F12</strong>, the Next's <strong>Drive</strong> button, or <strong>Start + Z</strong> on a Mega Drive pad. Move with the cursor keys or a pad; Enter (or the fire button) chooses, Esc goes back.</p>
-<ul>
-<li><strong>Cartridge 1 / 2, Disk A / B, Hard disk, Tape</strong>: Enter chooses a file, left takes it out. Changing a cartridge or the hard disk restarts the MSX. Disks and tapes can be changed while it runs.</li>
-<li><strong>Reset the MSX</strong>. The Next's Reset button does the same; held for two seconds it goes back to the Next.</li>
-<li><strong>Machine</strong>: the system ROMs, processor speed, 50 or 60 Hz, MSX-MUSIC, an SCC or SCC+ in slot 2 when it is empty, a second PSG, each slot's mapper (if a game doesn't start, choose it here), the mouse, the border, pause with the menu, what is loaded at start, and "New blank disk in A".</li>
-<li><strong>Controls</strong>: Mega Drive pads or Atari sticks, which port is player 1, and which pad button does what (choose a job, then press the button).</li>
-<li><strong>Keyboard</strong>: keys that work as a joystick, and how the symbol keys are read.</li>
-<li><strong>Picture</strong> and <strong>Sound</strong>.</li>
-</ul>
-<p><strong>Keyboard.</strong> F1 to F5 are the MSX's; F7 is SELECT, F8 (or End) is STOP, left Alt is GRAPH, right Alt is CODE / KANA, Home, Insert and Delete are themselves. With "Symbol keys: as printed", a symbol key types what is printed on your PC keyboard (UK or US), whichever MSX keyboard the ROMs expect. The Next's own keyboard works too, with Symbol Shift for the symbols.</p>
-<p><strong>Arkanoid's paddle.</strong> On the Machine page set Mouse to "paddle, port 1" (or port 2). A PS/2 mouse then moves the bat, and its left button (or the pad's fire button) fires. Set it back to "none" for joystick games.</p>
+<p>The free C-BIOS is at cbios.sourceforge.net. It starts cartridges; it has no BASIC and no disk drives.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>The menu opens with <strong>F12</strong>, the Next's <strong>Drive</strong> button, or <strong>Start + Z</strong> on a Mega Drive pad. Move with the cursor keys or a pad; <strong>Enter</strong> (or fire) chooses, <strong>Esc</strong> goes back. On the settings pages, <strong>left</strong> and <strong>right</strong> change a setting.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cartridge 1, Cartridge 2</strong></td>
+<td>Enter chooses a <code>.rom</code> cartridge for that slot; left takes it out. Changing a cartridge restarts the MSX. With slot 2 empty, it shows the SCC or SCC+ in it, if there is one (see Machine).</td>
+</tr>
+<tr>
+<td><strong>Disk A, Disk B</strong></td>
+<td>Enter chooses a <code>.dsk</code> disk, read and written; left takes it out. Disks can be changed while the MSX runs.</td>
+</tr>
+<tr>
+<td><strong>Hard disk</strong></td>
+<td>Enter chooses a <code>.vhd</code> hard disk image, used with Nextor (see <a href="#tips-and-extras">Tips and extras</a>). It takes cartridge slot 2 and restarts the MSX.</td>
+</tr>
+<tr>
+<td><strong>Tape</strong></td>
+<td>Enter chooses a <code>.cas</code> tape; left takes it out, right rewinds it.</td>
+</tr>
+<tr>
+<td><strong>Reset the MSX</strong></td>
+<td>Restarts the MSX. The Next's Reset button does the same; held for two seconds it goes back to the Next.</td>
+</tr>
+<tr>
+<td><strong>Machine, Controls, Keyboard, Picture, Sound</strong></td>
+<td>The settings pages, described on the next pages.</td>
+</tr>
+<tr>
+<td><strong>Exit menu</strong></td>
+<td>Closes the menu (as Esc does).</td>
+</tr>
+</tbody>
+</table>
+<p>The line under the list shows what the MSX is running. Settings are kept in <code>\msx\nextmsx.cfg</code>.</p></section><section class="pg" id="machine" data-title="Machine"><h2>Machine</h2><p>The MSX itself. Some of these need the MSX to start again, and it does when you leave the page.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System ROMs</strong></td>
+<td>a folder in <code>\msx\system</code></td>
+<td>Which machine's ROMs to start with: each folder of your own in <code>\msx\system</code> holds one machine's ROMs (an MSX2+, an MSX2 or an MSX1), or the free C-BIOS, which starts cartridges but has no BASIC and no disk drives.</td>
+</tr>
+<tr>
+<td><strong>Processor</strong></td>
+<td><strong>3.58 MHz</strong>, 5.37 MHz, 7.16 MHz, 10.74 MHz</td>
+<td>The Z80's speed. 3.58 MHz is a real MSX's; the faster ones speed up BASIC, loading and slow games, but make most action games too fast.</td>
+</tr>
+<tr>
+<td><strong>Frame rate</strong></td>
+<td><strong>as the program</strong>, 60 Hz, 50 Hz</td>
+<td>Whether the picture runs at 60 Hz (Japanese MSXs) or 50 Hz (European ones). "As the program" lets the ROMs and the program choose, as on a real MSX. A game made for one runs too fast or too slow at the other.</td>
+</tr>
+<tr>
+<td><strong>MSX-MUSIC</strong></td>
+<td><strong>on</strong>, off</td>
+<td>The FM sound chip (a Yamaha YM2413) built into an MSX2+, used by many later games and music programs.</td>
+</tr>
+<tr>
+<td><strong>Slot 2 when empty</strong></td>
+<td><strong>nothing</strong>, SCC, SCC+</td>
+<td>Puts Konami's SCC sound chip (or its SCC+) in cartridge slot 2 while it is empty, so that a game in slot 1, or a disk, can use it.</td>
+</tr>
+<tr>
+<td><strong>Second PSG</strong></td>
+<td>on, <strong>off</strong></td>
+<td>A second PSG sound chip (at ports 10h to 13h), for the few programs that use six PSG voices.</td>
+</tr>
+<tr>
+<td><strong>Mapper 1, Mapper 2</strong></td>
+<td><strong>found from the ROM</strong>, plain, ASCII 8K, ASCII 16K, Konami, Konami SCC, ASCII 8K + SRAM, ASCII 16K + SRAM, SCC+, 8K banks</td>
+<td>How each slot's cartridge switches its banks. The core works this out from the ROM, but if a game doesn't start or goes wrong, choose its type here.</td>
+</tr>
+<tr>
+<td><strong>Mouse</strong></td>
+<td><strong>none</strong>, mouse in port 1 or 2, paddle in port 1 or 2</td>
+<td>A PS/2 mouse as an MSX mouse, or as Arkanoid's paddle, in the joystick port you choose. Set it back to "none" for joystick games.</td>
+</tr>
+<tr>
+<td><strong>Border</strong></td>
+<td><strong>shown</strong>, hidden</td>
+<td>The MSX's border round the picture.</td>
+</tr>
+<tr>
+<td><strong>Pause with the menu</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Stops the MSX while the menu is open.</td>
+</tr>
+<tr>
+<td><strong>At start</strong></td>
+<td><strong>nothing in</strong>, as it was left</td>
+<td>Whether the core starts with no cartridges or disks, or with the ones that were in when you left.</td>
+</tr>
+<tr>
+<td><strong>New blank disk in A</strong></td>
+<td></td>
+<td>Makes a new, empty disk on the SD card and puts it in drive A, to save to.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads (three or six buttons). Off for Atari-style joysticks.</td>
+</tr>
+<tr>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
+</tr>
+<tr>
+<td><strong>Trigger A, Trigger B, Pause, Reset</strong></td>
+<td>a pad button each</td>
+<td>Which pad buttons do each job. Choose a job with Enter, then press the button; left clears it. To start with, <strong>A</strong> is trigger A and <strong>B</strong> is trigger B.</td>
+</tr>
+<tr>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts the buttons back as they were.</td>
+</tr>
+</tbody>
+</table>
+<p>The line under the list shows the buttons of both pads as you press them, to check a pad.</p></section><section class="pg" id="keyboard" data-title="Keyboard"><h2>Keyboard</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Joystick keys for</strong></td>
+<td><strong>player 1</strong>, player 2, the MSX</td>
+<td>Which keys to set. For a player: Up, Down, Left, Right, Trigger A and Trigger B. For the MSX: Reset and Pause. Choose one with Enter and press the key; Backspace clears it.</td>
+</tr>
+<tr>
+<td><strong>Symbol keys</strong></td>
+<td><strong>as printed</strong>, by position</td>
+<td>"As printed" types the symbol on the key you press, whichever MSX keyboard the ROMs expect. "By position" makes each key the MSX key in the same place, for games that use the keyboard as controls.</td>
+</tr>
+<tr>
+<td><strong>PC keyboard</strong></td>
+<td><strong>UK</strong>, US</td>
+<td>The layout of a PS/2 keyboard, for typing symbols as printed.</td>
+</tr>
+<tr>
+<td><strong>No joystick keys</strong></td>
+<td></td>
+<td>Takes all the joystick keys away.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Keyboard.</strong> F1 to F5 are the MSX's; F7 is SELECT, F8 (or End) is STOP, left Alt is GRAPH, right Alt is CODE / KANA, Home, Insert and Delete are themselves. With "Symbol keys: as printed", a symbol key types what is printed on your PC keyboard (UK or US), whichever MSX keyboard the ROMs expect. The Next's own keyboard works too, with Symbol Shift for the symbols.</p></section><section class="pg" id="picture" data-title="Picture"><h2>Picture</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 576p at 50 Hz, 480p</td>
+<td>The HDMI picture. 576p suits a 50 Hz MSX best. When the VGA connector gives 15 kHz RGB, HDMI is 480p.</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>TV (4:3)</strong>, wide, whole pixels</td>
+<td>At 720p: the picture the shape of an old TV, or a little wider with every MSX pixel the same size, which is sharper.</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
+</tr>
+<tr>
+<td><strong>Composite blend</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Mixes each pixel with the one before it, as a TV on the MSX's composite output did, so that games' checkered and striped patterns blend into the colours they were meant to make.</td>
+</tr>
+<tr>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
+</tr>
+<tr>
+<td><strong>HDMI left-right, HDMI up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the HDMI picture.</td>
+</tr>
+<tr>
+<td><strong>RGB left-right, RGB up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the 15 kHz RGB picture.</td>
+</tr>
+</tbody>
+</table>
+<p>The bottom line shows the number of lines in each frame, which tells you whether the MSX is running at 50 or 60 Hz.</p></section><section class="pg" id="sound" data-title="Sound"><h2>Sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Low-pass filter</strong></td>
+<td><strong>off</strong>, light, strong</td>
+<td>Softens the top of the sound.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off for a monitor that shows no picture when HDMI carries sound.</td>
+</tr>
+</tbody>
+</table>
+<p>MSX-MUSIC, the SCC and the second PSG are on the <a href="#machine">Machine</a> page.</p></section><section class="pg" id="tips-and-extras" data-title="Tips and extras"><h2>Tips and extras</h2><p><strong>Arkanoid's paddle.</strong> On the Machine page set Mouse to "paddle, port 1" (or port 2). A PS/2 mouse then moves the bat, and its left button (or the pad's fire button) fires. Set it back to "none" for joystick games.</p>
 <p><strong>Tapes.</strong> Choose a .cas file, then in BASIC type <code>RUN"CAS:"</code> (a BASIC program), <code>BLOAD"CAS:",R</code> (machine code) or <code>CLOAD</code> then <code>RUN</code>, as the game's instructions say. On the Tape line of the menu, right rewinds the tape. Saving to tape isn't supported.</p>
 <p><strong>Hard disk.</strong> Get Nextor's kernel for the Sunrise IDE interface (a file named like <code>Nextor-2.1.2.SunriseIDE.ROM</code>, from Nextor's releases page on GitHub: Konamiman/Nextor) and put it in <code>\msx\system</code> (not in a machine's folder). Then choose a .vhd on the Hard disk line. The interface takes cartridge slot 2 while a hard disk is chosen. The image is a plain one, with FAT16 or FAT12 partitions as Nextor wants them.</p>
-<p><strong>Games with battery memory</strong> have their saves written beside the ROM as a <code>.sav</code> file when the menu is opened.</p>
-<p>Settings are kept in <code>\msx\nextmsx.cfg</code>.</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<p><strong>Games with battery memory</strong> have their saves written beside the ROM as a <code>.sav</code> file when the menu is opened.</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
 <li>NEXTMSX: Tyke (Retro Port Lab).</li>
 <li>V9958: the ESE-VDP by the ESE Artists' Factory and KdL, with the changes made for MiSTer's MSX core (GPL; not to be sold or used commercially, so this core is a free download only).</li>
 <li>Z80: T80 by Daniel Wallner and others. MSX-MUSIC: IKAOPLL by Sehyeon Kim (Raki). PSG: JT49 by Jose Tejada. 8255: JT8255 by Jose Tejada. Disk controller: from MiSTer's WD1793. Clock chip: from MiSTer's MSX core. Hard disk: for Nextor by Konamiman, on the Sunrise IDE interface's design.</li>

@@ -96,6 +96,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
@@ -216,65 +217,80 @@ pads need <strong>Mega Drive pads: on</strong> in the menu.</p>
 <p>The menu: the Next's <strong>Drive</strong> button, <strong>Extend + Enter</strong>, or <strong>F12</strong> on a PS/2
 keyboard. In the menu a joystick works too (fire 1 = choose, fire 2 = back).
 <strong>NMI</strong> resets the console; holding the Next's <strong>Reset</strong> for 2 seconds goes
-back to NextZXOS.</p></section><section class="pg" id="menu" data-title="Menu"><h2>Menu</h2><table>
+back to NextZXOS.</p></section><section class="pg" id="menu" data-title="Menu"><h2>Menu</h2><p>The menu opens with the Next's <strong>Drive</strong> button, <strong>Extend + Enter</strong>, or <strong>F12</strong> on a PS/2 keyboard. In the menu a joystick works too (fire 1 chooses, fire 2 goes back); <strong>left</strong> and <strong>right</strong> change a setting.</p>
+<table>
 <thead>
 <tr>
-<th>Line</th>
-<th></th>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Game</td>
-<td>Choose a <code>.pce</code> / <code>.sgx</code> HuCard or a <code>.cue</code> CD</td>
+<td><strong>Game</strong></td>
+<td>a HuCard or CD</td>
+<td>Choose a <code>.pce</code> or <code>.sgx</code> HuCard, or a <code>.cue</code> CD.</td>
 </tr>
 <tr>
-<td>Reset console</td>
+<td><strong>Reset console</strong></td>
 <td></td>
+<td>Restarts the console (the Next's NMI button does the same).</td>
 </tr>
 <tr>
-<td>Multitap</td>
-<td>5 pads (two of them on the Next's ports); off for games that dislike it</td>
+<td><strong>Multitap</strong></td>
+<td><strong>on</strong> (5 pads), off</td>
+<td>The multitap, for up to five players (two of them on the Next's ports). Off for the few games that go wrong with it.</td>
 </tr>
 <tr>
-<td>Mega Drive pads</td>
-<td>Scan Mega Drive pads (A = Select, Start = Run)</td>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads: A is Select and Start is Run. Off for 2-button joysticks.</td>
 </tr>
 <tr>
-<td>Fire 1+2</td>
-<td>Run, or both buttons as themselves</td>
+<td><strong>Fire 1+2</strong></td>
+<td><strong>Run</strong>, both buttons</td>
+<td>On a 2-button joystick, both fire buttons together press Run; or each button as itself.</td>
 </tr>
 <tr>
-<td>Player 1</td>
-<td>Right or left joystick port</td>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
 </tr>
 <tr>
-<td>Scanlines</td>
-<td>off, 25 %, 50 %, 75 %</td>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
 </tr>
 <tr>
-<td>Picture top</td>
-<td>Which PC Engine line is the top of the 480p picture</td>
+<td><strong>Picture top</strong></td>
+<td>a line number</td>
+<td>Which PC Engine line is the top of the 480p picture, to centre games that sit high or low.</td>
 </tr>
 <tr>
-<td>HDMI audio</td>
-<td>off sends plain DVI, for screens that dislike HDMI</td>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off sends plain DVI, for screens that dislike HDMI.</td>
 </tr>
 <tr>
-<td>HDMI video</td>
-<td>720p (1280x720, 60 Hz, each line tripled, 4:3 in the middle; the default) or 480p (720x480, 60 Hz). In 720p the VGA connector is off: pick 480p for a VGA monitor. In 15 kHz RGB mode HDMI is always 480p</td>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong>, 480p</td>
+<td>720p (1280 × 720, 60 Hz, each line tripled, 4:3 in the middle) or 480p (720 × 480, 60 Hz). In 720p the VGA connector is off: pick 480p for a VGA monitor. In 15 kHz RGB mode HDMI is always 480p.</td>
 </tr>
 <tr>
-<td>Arcade Card</td>
-<td>The Arcade Card's 2 MB for the games that use it (PC Engine core)</td>
+<td><strong>Arcade Card</strong></td>
+<td><strong>on</strong>, off</td>
+<td>The Arcade Card's 2 MB, for the CD games that use it (PC Engine core).</td>
 </tr>
 <tr>
-<td>CD seek time</td>
-<td>real (as the drive) or none (faster loading) (PC Engine core)</td>
+<td><strong>CD seek time</strong></td>
+<td><strong>real</strong>, none (fast)</td>
+<td>Real waits as the drive did; none loads faster, but can upset a game timed to the drive (PC Engine core).</td>
 </tr>
 <tr>
-<td>Start last game</td>
-<td>At power-on, start the last game without the menu</td>
+<td><strong>Start last game</strong></td>
+<td><strong>yes</strong>, no</td>
+<td>At power-on, starts the last game without the menu.</td>
 </tr>
 </tbody>
 </table>

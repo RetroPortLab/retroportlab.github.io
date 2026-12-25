@@ -48,6 +48,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTAmiga read me</p>
   <h1>NEXTAmiga: Amiga cores for the ZX Spectrum Next KS3</h1>
+  
   <div class="links"><a class="btn" href="https://github.com/RetroPortLab/ZXNEXT-Amiga/releases">Releases</a><a class="btn alt" href="https://github.com/RetroPortLab/ZXNEXT-Amiga">Source on GitHub</a></div>
  </div>
 </header>
@@ -95,13 +96,13 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#download" data-id="download">Download</a></li><li><a href="#quick-start" data-id="quick-start">Quick start</a></li><li><a href="#help-me" data-id="help-me">Help me</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#building-the-cores-windows" data-id="building-the-cores-windows">Building the cores (Windows)</a></li><li><a href="#installing-on-the-next" data-id="installing-on-the-next">Installing on the Next</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#floppies-hard-disks-and-kickstarts" data-id="floppies-hard-disks-and-kickstarts">Floppies, hard disks and Kickstarts</a></li><li><a href="#cd32-aga-core" data-id="cd32-aga-core">CD32 (AGA core)</a></li><li><a href="#video-options" data-id="video-options">Video options</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#limits-and-coming-soon" data-id="limits-and-coming-soon">Limits and coming soon</a></li><li><a href="#thank-you" data-id="thank-you">Thank you</a></li></ol><p class="grp">For developers</p><ol><li><a href="#core-pictures-core-nxi" data-id="core-pictures-core-nxi">Core pictures (core.nxi)</a></li><li><a href="#simulation-linux" data-id="simulation-linux">Simulation (Linux)</a></li><li><a href="#pi-memory" data-id="pi-memory">Pi memory</a></li><li><a href="#how-it-is-put-together" data-id="how-it-is-put-together">How it is put together</a></li><li><a href="#licences" data-id="licences">Licences</a></li></ol></nav>
-  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2>
-<p>NEXTAmiga turns a ZX Spectrum Next KS3 (board Issue 5) into a Commodore Amiga. It is a port of MiSTer's Minimig core, by Tyke. It comes as two cores, started from the Next's cores screen, each with its own on-screen menu: install both, side by side.</p>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#download" data-id="download">Download</a></li><li><a href="#quick-start" data-id="quick-start">Quick start</a></li><li><a href="#help-me" data-id="help-me">Help me</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#building-the-cores-windows" data-id="building-the-cores-windows">Building the cores (Windows)</a></li><li><a href="#installing-on-the-next" data-id="installing-on-the-next">Installing on the Next</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#floppies-hard-disks-and-kickstarts" data-id="floppies-hard-disks-and-kickstarts">Floppies, hard disks and Kickstarts</a></li><li><a href="#cd32-aga-core" data-id="cd32-aga-core">CD32 (AGA core)</a></li><li><a href="#video-options" data-id="video-options">Video options</a></li><li><a href="#drives-and-system" data-id="drives-and-system">Drives and system</a></li><li><a href="#controls-and-audio" data-id="controls-and-audio">Controls and audio</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a href="#limits-and-coming-soon" data-id="limits-and-coming-soon">Limits and coming soon</a></li><li><a href="#thank-you" data-id="thank-you">Thank you</a></li></ol><p class="grp">For developers</p><ol><li><a href="#core-pictures-core-nxi" data-id="core-pictures-core-nxi">Core pictures (core.nxi)</a></li><li><a href="#simulation-linux" data-id="simulation-linux">Simulation (Linux)</a></li><li><a href="#pi-memory" data-id="pi-memory">Pi memory</a></li><li><a href="#how-it-is-put-together" data-id="how-it-is-put-together">How it is put together</a></li><li><a href="#licences" data-id="licences">Licences</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTAmiga turns a ZX Spectrum Next KS3 (board Issue 5) into a Commodore Amiga. It is a port of MiSTer's Minimig core, by Tyke. It comes as two cores, started from the Next's cores screen, each with its own on-screen menu: install both, side by side.</p>
 <p><strong>Two cores</strong></p>
 <ul>
 <li><strong>A500 core:</strong> a cycle-exact 68000 with the OCS and ECS chipsets, as an A500, A500+ or A600. Best for older games and demos that need exact timing.</li>
@@ -110,7 +111,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <p><strong>Ready-made machines</strong></p>
 <ul>
 <li>Pick a stock Amiga in one go from Machine in the menu, or set Kickstart, chipset, chip RAM, extra RAM and CPU by hand.</li>
-<li><strong>Bananas</strong> (AGA core): around 6&times; the speed of a stock A1200. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and 64 MB of Pi memory, everything at its fastest. Made for AmigaVision and big WHDLoad collections.</li>
+<li><strong>Bananas</strong> (AGA core): around 6× the speed of a stock A1200. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and 64 MB of Pi memory, everything at its fastest. Made for AmigaVision and big WHDLoad collections.</li>
 <li><strong>Banana Split:</strong> the same machine at normal speed, with 4 MB of Pi memory, for games Bananas upsets.</li>
 <li><strong>Baby Bananas:</strong> Bananas for a Next without a Pi.</li>
 <li><strong>Yankee:</strong> an American A1200 at 60 Hz.</li>
@@ -125,13 +126,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <ul>
 <li>Floppy disks (<code>.adf</code>) in DF0 and DF1, with normal or turbo loading and optional drive head sounds.</li>
 <li>Hard disk images (<code>.hdf</code>) in DH0 and DH1, including images over 4 GB.</li>
-<li>CD32 discs (<code>.cue</code>/<code>.bin</code>) at normal, 2&times;, 4&times; or maximum drive speed.</li>
+<li>CD32 discs (<code>.cue</code>/<code>.bin</code>) at normal, 2×, 4× or maximum drive speed.</li>
 <li>Eject floppies, CDs and hard disks from the menu.</li>
 <li>FAT32 or exFAT cards, every partition on a card, <code>/amiga</code> on either SD card, and folders of any size in the file lists.</li>
 </ul>
 <p><strong>Picture</strong></p>
 <ul>
-<li>HDMI at 720 &times; 576, 50 Hz, or 720 &times; 480, 60 Hz for NTSC screens, with sound. DblPAL, Multiscan and other 27-31 kHz modes are sent at their own timing.</li>
+<li>HDMI at 720 × 576, 50 Hz, or 720 × 480, 60 Hz for NTSC screens, with sound. DblPAL, Multiscan and other 27-31 kHz modes are sent at their own timing.</li>
 <li>Interlaced screens such as AmigaVision's menu shown steady, or as real 576i or 480i.</li>
 <li>A choice of HDMI timings (progressive, interlaced, classic or exact) for fussy screens, and Force PAL to keep HDMI at 50 Hz.</li>
 <li>VGA at 31 kHz, or 15 kHz RGB for SCART, following the Next's own display setting.</li>
@@ -153,8 +154,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <ul>
 <li>A colour menu with icons and a help bar, opened with the Drive button, Extend + Enter, F12 or Start + Z on a 6-button pad.</li>
 <li>Settings are kept in a config file, and the Next's cores screen shows a photo of each machine with its details.</li>
-</ul>
-</section><section class="pg" id="download" data-title="Download"><svg class="banana" viewBox="0 0 13 8" shape-rendering="crispEdges" role="img" aria-label="A pixel banana"><path fill="#f6c415" d="M10 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#c9950c" d="M11 3h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#5a3d0a" d="M11 0h1v1h-1zM12 0h1v1h-1zM11 1h1v1h-1zM0 5h1v1h-1z"/></svg><div class="bnote"><p class="bkick">Out now · 0.12.80</p><h3>The Bananas build</h3><p>Three new machines for the AGA core, picked from <b>Machine</b> in the menu:</p><ul><li><b>Bananas</b>: around <b>6&times; the speed of a stock A1200</b>. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and a <b>64 MB Zorro III</b> memory board at $40000000 on the Next&rsquo;s Pi: about 65 MB of fast RAM in all, everything at its fastest. Made for AmigaVision and big WHDLoad collections on a Next with the Pi fitted.</li><li><b>Banana Split</b>: the same machine at normal speed, with a <b>4 MB Zorro II</b> Pi memory board at $600000, for games that misbehave or run too fast on Bananas.</li><li><b>Baby Bananas</b>: Bananas with 1 MB slow RAM and no Pi memory, for a Next without a Pi.</li></ul><h3 class="also">Also new since 0.12.15</h3><ul><li><b>Pi memory:</b> the Next&rsquo;s Pi Zero becomes fast RAM for the AGA core, as a 4 MB Zorro II or 64 MB Zorro III board, set up by itself with AlpineNext or NextPi.</li><li><b>Faster 68020 turbo:</b> a 4096-word cache that reads ahead, with quicker fast RAM and Kickstart reads.</li><li><b>HDMI:</b> NTSC (60 Hz) screens, steady interlaced screens such as AmigaVision&rsquo;s menu, DblPAL and Multiscan modes, a choice of HDMI timings for fussy screens and <b>Force PAL</b>.</li><li><b>Sound:</b> cleaner 48 kHz HDMI audio, the Amiga&rsquo;s LED filter, a quieter audio jack, a stereo mix for headphones, and optional floppy drive sounds.</li><li><b>Disks and cards:</b> exFAT cards, every partition on a card, hard disk images over 4 GB, and folders of any size.</li><li><b>Controls:</b> remap pad buttons by pressing them, put Amiga keys on pad buttons, and Extend + a letter on the Next keyboard.</li></ul><p><a href="#help-me">Which machine to choose, and setting up AmigaVision</a> &middot; <a href="#about">All the features</a></p><p class="tybtn"><a href="#thank-you"><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><span>Thank you to my testers</span><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg></a></p></div><h2>Download</h2><p>Get the newest <strong><code>NEXTAmiga</code></strong> zip from the <a href="https://github.com/RetroPortLab/ZXNEXT-Amiga/releases">Releases page</a>
+</ul></section><section class="pg" id="download" data-title="Download"><svg class="banana" viewBox="0 0 13 8" shape-rendering="crispEdges" role="img" aria-label="A pixel banana"><path fill="#f6c415" d="M10 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#c9950c" d="M11 3h1v1h-1zM10 4h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#5a3d0a" d="M11 0h1v1h-1zM12 0h1v1h-1zM11 1h1v1h-1zM0 5h1v1h-1z"/></svg><div class="bnote"><p class="bkick">Out now · 0.12.80</p><h3>The Bananas build</h3><p>Three new machines for the AGA core, picked from <b>Machine</b> in the menu:</p><ul><li><b>Bananas</b>: around <b>6&times; the speed of a stock A1200</b>. A 68020 turbo with 2 MB chip RAM, 1 MB fast RAM and a <b>64 MB Zorro III</b> memory board at $40000000 on the Next&rsquo;s Pi: about 65 MB of fast RAM in all, everything at its fastest. Made for AmigaVision and big WHDLoad collections on a Next with the Pi fitted.</li><li><b>Banana Split</b>: the same machine at normal speed, with a <b>4 MB Zorro II</b> Pi memory board at $600000, for games that misbehave or run too fast on Bananas.</li><li><b>Baby Bananas</b>: Bananas with 1 MB slow RAM and no Pi memory, for a Next without a Pi.</li></ul><h3 class="also">Also new since 0.12.15</h3><ul><li><b>Pi memory:</b> the Next&rsquo;s Pi Zero becomes fast RAM for the AGA core, as a 4 MB Zorro II or 64 MB Zorro III board, set up by itself with AlpineNext or NextPi.</li><li><b>Faster 68020 turbo:</b> a 4096-word cache that reads ahead, with quicker fast RAM and Kickstart reads.</li><li><b>HDMI:</b> NTSC (60 Hz) screens, steady interlaced screens such as AmigaVision&rsquo;s menu, DblPAL and Multiscan modes, a choice of HDMI timings for fussy screens and <b>Force PAL</b>.</li><li><b>Sound:</b> cleaner 48 kHz HDMI audio, the Amiga&rsquo;s LED filter, a quieter audio jack, a stereo mix for headphones, and optional floppy drive sounds.</li><li><b>Disks and cards:</b> exFAT cards, every partition on a card, hard disk images over 4 GB, and folders of any size.</li><li><b>Controls:</b> remap pad buttons by pressing them, put Amiga keys on pad buttons, and Extend + a letter on the Next keyboard.</li></ul><p><a href="#help-me">Which machine to choose, and setting up AmigaVision</a> &middot; <a href="https://github.com/RetroPortLab/ZXNEXT-Amiga#whats-new">Full list of changes</a></p><p class="tybtn"><a href="#thank-you"><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><span>Thank you to my testers</span><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg><svg viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg></a></p></div><h2>Download</h2><p>Get the newest <strong><code>NEXTAmiga</code></strong> zip from the <a href="https://github.com/RetroPortLab/ZXNEXT-Amiga/releases">Releases page</a>
 (the source here is 0.12.80; a release zip may be a version or two behind it).
 It holds two ready-built core folders, <code>Amiga</code> and <code>Amiga AGA</code>. Copy both into
 <code>/machines/</code> on the Next's SD card, add your Kickstarts and disks to <code>/amiga/</code>
@@ -693,7 +693,6 @@ memory, and the CD32's Akiko chip with its CD drive.</p>
 <li>Put the CD32 ROMs in <code>/amiga/</code>: <code>kick40060.CD32</code> and <code>cd32_ext.rom</code> (the extended ROM, renamed), or one 1 MB <code>cd32.rom</code>.</li>
 <li>Copy each game's <code>.cue</code> and all its <code>.bin</code> files into one folder under <code>/amiga/</code>.</li>
 <li>In the menu, choose <strong>Machine: CD32</strong>.</li>
-<li>On the <strong>Kick</strong> line, select the CD32 Kickstart (<code>kick40060.CD32</code>, or <code>cd32.rom</code> if you have the single 1 MB file).</li>
 <li>On the <strong>CD:</strong> line, pick the game's <code>.cue</code>.</li>
 <li>Wait about 10 seconds: like a real CD32, the drive "spins up", then the CD32 animation plays and the game loads.</li>
 </ol>
@@ -798,7 +797,114 @@ to <em>interlaced</em>: then they are sent as 576i or 480i). The KS3 has no memo
 </tr>
 </tbody>
 </table>
-<p><strong>HDMI audio</strong> is on the Options page. Turning it off sends plain DVI, which some displays accept more readily.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p><strong>Next keyboard.</strong> Letters, digits, Space and Enter work as labelled, plus:</p>
+<p><strong>HDMI audio</strong> is on the <a href="#controls-and-audio">Controls and audio</a> page. Turning it off sends plain DVI, which some displays accept more readily.</p></section><section class="pg" id="drives-and-system" data-title="Drives and system"><h2>Drives and system</h2><p>The <strong>Drives and system</strong> page, from the main menu. Changes here restart the Amiga when you choose <strong>Apply changes and reset</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Floppy speed</strong></td>
+<td><strong>normal</strong>, turbo</td>
+<td>Turbo reads floppies many times faster. Some games' loaders and copy protection need normal.</td>
+</tr>
+<tr>
+<td><strong>Floppy drives</strong></td>
+<td>DF0 only, <strong>DF0 and DF1</strong></td>
+<td>How many floppy drives the Amiga sees. A few games only work with one drive.</td>
+</tr>
+<tr>
+<td><strong>Drive sounds</strong></td>
+<td><strong>off</strong>, quiet, loud</td>
+<td>The clicks and whirr of a real floppy drive.</td>
+</tr>
+<tr>
+<td><strong>TV standard</strong></td>
+<td><strong>PAL</strong>, NTSC</td>
+<td>A European (50 Hz) or American (60 Hz) Amiga. Most Amiga games were made for PAL; NTSC games run at the right speed only at 60 Hz.</td>
+</tr>
+<tr>
+<td><strong>NTSC clock</strong></td>
+<td>PAL, <strong>NTSC</strong></td>
+<td>Whether NTSC screens run from the NTSC clock, as an American Amiga, or from the PAL clock throughout.</td>
+</tr>
+<tr>
+<td><strong>Force PAL</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Keeps the picture at 50 Hz even when a program switches the Amiga to NTSC.</td>
+</tr>
+<tr>
+<td><strong>Controllers</strong></td>
+<td><strong>joysticks</strong>, CD32 pads</td>
+<td>Joysticks, or CD32 pads with their extra buttons, for games that use them. A CD32 always has CD32 pads.</td>
+</tr>
+<tr>
+<td><strong>68020 chip RAM</strong></td>
+<td><strong>fast</strong>, at bus speed</td>
+<td>AGA core with a 68020: reads chip RAM past the chip bus, which is faster. At bus speed is how a real A1200 behaves, for games timed to it.</td>
+</tr>
+<tr>
+<td><strong>68020 Kickstart</strong></td>
+<td><strong>fast</strong>, at bus speed</td>
+<td>The same for the Kickstart ROM.</td>
+</tr>
+<tr>
+<td><strong>CD speed</strong></td>
+<td><strong>normal</strong>, 2x, 4x, maximum</td>
+<td>The CD32's drive: normal as a real CD32, or faster, which cuts loading but can upset games that stream from the disc.</td>
+</tr>
+<tr>
+<td><strong>Cache test</strong></td>
+<td>normal, <strong>no chip RAM</strong>, no recent words, no look-ahead</td>
+<td>How the 68020 turbo's cache works, for testing a game that goes wrong with the turbo. Leave it as it is unless asked.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls-and-audio" data-title="Controls and audio"><h2>Controls and audio</h2><p>The <strong>Controls and audio</strong> page, from the main menu. These take effect at once.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ports</strong></td>
+<td><strong>Next 2 = Amiga 2</strong>, Next 1 = Amiga 2</td>
+<td>Which of the Next's joystick ports is the Amiga's joystick port (port 2). Nearly every game reads only that port.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off sends plain DVI, which some displays accept more readily.</td>
+</tr>
+<tr>
+<td><strong>Stereo mix</strong></td>
+<td><strong>off</strong>, 25%, 50%, mono</td>
+<td>The Amiga plays two voices on the left and two on the right, which sounds odd on headphones. The mix blends some of each side into the other, or makes it mono.</td>
+</tr>
+<tr>
+<td><strong>Right, Left, Down, Up, Fire 1, Fire 2, CD32 Yellow, Green, Forward, Reverse, Play</strong></td>
+<td>a pad button each</td>
+<td>The pad buttons that do each of the Amiga joystick's (and CD32 pad's) functions. To start with, Fire 1 is B and Fire 2 is C. See <a href="#controls">Controls</a>.</td>
+</tr>
+<tr>
+<td><strong>Key lines (four)</strong></td>
+<td>an Amiga key on a pad button</td>
+<td>Puts an Amiga key on a pad button: Enter, press the Amiga key, then the pad button. Delete clears the line.</td>
+</tr>
+<tr>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts every button back as it was.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p><strong>Next keyboard.</strong> Letters, digits, Space and Enter work as labelled, plus:</p>
 <table>
 <thead>
 <tr>
@@ -937,7 +1043,7 @@ extra buttons reach the Amiga in every mode.</p>
 <ul>
 <li>Next port 2 is the Amiga's joystick port (port 2). Next port 1 is the mouse port (port 1).</li>
 <li>Nearly every game reads the joystick port only, so plug your stick into Next port 2.</li>
-<li>To use Next port 1 for the joystick instead, set <strong>Joysticks</strong> on the Options page to "Next 1 = Amiga 2".</li>
+<li>To use Next port 1 for the joystick instead, set <strong>Ports</strong> on the Controls and audio page to "Next 1 = Amiga 2".</li>
 <li>In the mouse port, pressing fire switches the port to the joystick; a mouse click switches it back.</li>
 </ul>
 <p><strong>Moving the pad's buttons.</strong> On the <strong>Controls and audio</strong> page, each of the

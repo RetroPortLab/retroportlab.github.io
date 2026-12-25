@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#sd-card-files" data-id="sd-card-files">SD card files</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#machine" data-id="machine">Machine</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#keyboard" data-id="keyboard">Keyboard</a></li><li><a href="#picture" data-id="picture">Picture</a></li><li><a href="#sound" data-id="sound">Sound</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>NEXTGX4000 turns a ZX Spectrum Next KS3 (board Issue 5) into an Amstrad GX4000, the 1990 games console built on the CPC Plus. It runs as a core of its own, with its own on-screen menu for cartridges and settings.</p>
 <p><strong>The console</strong></p>
 <ul>
@@ -136,7 +137,107 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </ul></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><p>Copy the zip's folders to the root of your Next's SD card:
 - <code>machines/gx4000/</code> holds the core (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code>).
 - <code>gx4000/</code> is for your cartridges.</p>
-<p>Then choose <strong>GX4000</strong> from the Next's cores menu.</p></section><section class="pg" id="sd-card-files" data-title="SD card files"><h2>SD card files</h2><p>Put your cartridges in <code>/gx4000</code> as <code>.cpr</code> files (subfolders are fine). The core keeps its settings there too, in <code>nextgx4000.cfg</code>.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Mega Drive pads are on by default. To use Atari-style sticks, turn <strong>Controls &gt; Mega Drive pads</strong> off.</p>
+<p>Then choose <strong>GX4000</strong> from the Next's cores menu.</p></section><section class="pg" id="sd-card-files" data-title="SD card files"><h2>SD card files</h2><p>Put your cartridges in <code>/gx4000</code> as <code>.cpr</code> files (subfolders are fine). The core keeps its settings there too, in <code>nextgx4000.cfg</code>.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>The menu opens with <strong>F12</strong>, the Next's <strong>Drive</strong> button, <strong>Extend + Enter</strong>, or <strong>Start + Z</strong> on a six-button Mega Drive pad. Move with the cursor keys or a pad; <strong>Enter</strong> chooses, <strong>Esc</strong> goes back. On the settings pages, <strong>left</strong> and <strong>right</strong> change a setting. Holding the Next's Reset button for two seconds returns to the Next.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cartridge</strong></td>
+<td>Enter chooses a game (<code>.cpr</code>).</td>
+</tr>
+<tr>
+<td><strong>Reset the console</strong></td>
+<td>Starts the game again (F2 does the same).</td>
+</tr>
+<tr>
+<td><strong>Machine, Controls, Keyboard, Picture, Sound</strong></td>
+<td>The settings pages, described on the next pages.</td>
+</tr>
+<tr>
+<td><strong>At start</strong></td>
+<td><strong>the last game</strong> or this menu: what the core does when it starts.</td>
+</tr>
+<tr>
+<td><strong>Exit menu</strong></td>
+<td>Closes the menu (as Esc does).</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="machine" data-title="Machine"><h2>Machine</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Border</strong></td>
+<td><strong>hidden</strong>, shown</td>
+<td>The border round the picture. Hidden makes the picture bigger.</td>
+</tr>
+<tr>
+<td><strong>Light gun</strong></td>
+<td><strong>off</strong>, on (the mouse)</td>
+<td>The Trojan Light Phazer, for Skeet Shoot and The Enforcer. Aim with a PS/2 mouse; its left button is the trigger.</td>
+</tr>
+<tr>
+<td><strong>Light gun crosshair</strong></td>
+<td><strong>small</strong>, medium, big, none</td>
+<td>The crosshair that shows where the gun is aimed.</td>
+</tr>
+<tr>
+<td><strong>Light gun aim</strong></td>
+<td>−2 to +5 (<strong>0</strong>)</td>
+<td>Moves where the gun's shots land, if they land beside the crosshair.</td>
+</tr>
+<tr>
+<td><strong>Analogue joystick</strong></td>
+<td><strong>off</strong>, on (P1 d-pad, mouse)</td>
+<td>The GX4000's analogue joystick, for the games that use one. Player 1's d-pad, or a PS/2 mouse, drives it.</td>
+</tr>
+<tr>
+<td><strong>Pause with the menu</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Stops the game while the menu is open.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads (three or six buttons). Off for Atari-style joysticks.</td>
+</tr>
+<tr>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
+</tr>
+<tr>
+<td><strong>Fire 1, Fire 2, Pause, Reset</strong></td>
+<td>a pad button each</td>
+<td>Which pad buttons do each job. Choose a job with Enter, then press the button; left clears it.</td>
+</tr>
+<tr>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts the buttons back as they were (below).</td>
+</tr>
+</tbody>
+</table>
 <p>Default buttons:</p>
 <table>
 <thead>
@@ -160,10 +261,33 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </tr>
 </tbody>
 </table>
-<p>Player 1 is the right-hand joystick port by default (<strong>Controls &gt; Player 1</strong> changes it).</p>
-<p>To give an action a different button, open <strong>Controls</strong>, choose the action, press Enter, then press the pad button you want. <strong>Default buttons</strong> puts them all back.</p>
 <p><strong>Light gun</strong> (the Trojan Light Phazer, for Skeet Shoot and The Enforcer): turn on <strong>Machine &gt; Light gun</strong>, aim with a PS/2 mouse and fire with its left button.</p>
-<p><strong>Analogue joystick:</strong> turn on <strong>Machine &gt; Analogue joystick</strong>. Player 1's d-pad, or a PS/2 mouse, then drives it.</p>
+<p><strong>Analogue joystick:</strong> turn on <strong>Machine &gt; Analogue joystick</strong>. Player 1's d-pad, or a PS/2 mouse, then drives it.</p></section><section class="pg" id="keyboard" data-title="Keyboard"><h2>Keyboard</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keys for</strong></td>
+<td><strong>player 1</strong>, player 2, the console</td>
+<td>Which keys to set. For a player: Up, Down, Left, Right, Fire 1 and Fire 2. For the console: Reset and Pause. Choose one with Enter and press the key; Backspace clears it.</td>
+</tr>
+<tr>
+<td><strong>Next keyboard</strong></td>
+<td><strong>Spectrum</strong>, CPC</td>
+<td>How the Next's keyboard types. Spectrum: Caps Shift and Symbol Shift work as on a Spectrum, so a 40-key keyboard types everything (below). CPC: Caps Shift is Shift, Symbol Shift is Control, and each key is itself.</td>
+</tr>
+<tr>
+<td><strong>Default keys</strong></td>
+<td></td>
+<td>Puts the keys back as they were (below).</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Keyboard:</strong> both players can play on the keyboard, and every key can be changed on the menu's <strong>Keyboard</strong> page. The keys to start with:</p>
 <table>
 <thead>
@@ -284,18 +408,98 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <td>Pause and unpause the game</td>
 </tr>
 </tbody>
+</table></section><section class="pg" id="picture" data-title="Picture"><h2>Picture</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 576p 50 Hz, 480p</td>
+<td>The HDMI picture. 576p runs at the GX4000's own 50 Hz. When the VGA connector gives 15 kHz RGB, HDMI is 480p.</td>
+</tr>
+<tr>
+<td><strong>Rate</strong></td>
+<td><strong>50 Hz (as the GX4000)</strong>, 60 Hz (frame buffer)</td>
+<td>50 Hz keeps the picture in step with the console, for the smoothest scrolling. 60 Hz goes through a frame buffer, for TVs and monitors that won't show 50 Hz.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td><strong>fit whole picture</strong>, normal (x3)</td>
+<td>At 720p: the whole picture scaled to fit the screen (at 50 or 60 Hz), or three times the console's lines. With 15 kHz RGB: the whole picture, or normal.</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>TV (4:3)</strong>, wide</td>
+<td>At 720p: the shape of an old TV, or wider.</td>
+</tr>
+<tr>
+<td><strong>Pixels</strong></td>
+<td><strong>smooth</strong>, sharp (whole)</td>
+<td>At 720p: pixels smoothed, or every pixel the same whole size, which is sharper.</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
+</tr>
+<tr>
+<td><strong>Composite blend</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Mixes each pixel with the one before it, as a TV did, so checkered and striped patterns blend.</td>
+</tr>
+<tr>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
+</tr>
+<tr>
+<td><strong>HDMI left-right, HDMI up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the HDMI picture.</td>
+</tr>
+<tr>
+<td><strong>RGB left-right, RGB up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the 15 kHz RGB picture.</td>
+</tr>
+</tbody>
 </table>
-<p><strong>Opening the menu:</strong> press F12, the Next's Drive button, Extend + Enter, or Start + Z on a 6-button Mega Drive pad.</p>
-<p>Holding the Next's Reset button for 2 seconds returns to the Next.</p></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
-<li><strong>Cartridge</strong>: choose a game.</li>
-<li><strong>Reset the console</strong>: starts the game again.</li>
-<li><strong>Machine</strong>: the border (shown or hidden), the light gun (its crosshair and aim), the analogue joystick, and whether the game pauses while the menu is open.</li>
-<li><strong>Controls</strong>: Mega Drive pads, which port is player 1, and the pad buttons' actions.</li>
-<li><strong>Keyboard</strong>: the keys for each player and for the console, and how the Next's keyboard types (Spectrum or CPC).</li>
-<li><strong>Picture</strong>: the rate (50 Hz as the GX4000, or 60 Hz through a frame buffer for monitors that need it); the size (at 720p: normal, three times the console's lines, or fit the whole picture to the screen, at 50 or 60 Hz; in RGB mode: normal, or the whole picture); HDMI as 720p (the default), 576p 50 Hz (the GX4000's own speed) or 480p; the 720p shape and sharp pixels; scanlines; composite blend; the VGA connector (31 kHz or 15 kHz RGB); and the picture's position.</li>
-<li><strong>Sound</strong>: stereo or mono; where the AY's three voices sit (A left, B middle, C right; A left, C middle, B right; or all in the middle); a low-pass filter; HDMI audio on or off.</li>
-<li><strong>At start</strong>: start the last game, or this menu.</li>
-</ul></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<p>The bottom line shows the number of lines in each frame.</p></section><section class="pg" id="sound" data-title="Sound"><h2>Sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sound</strong></td>
+<td><strong>stereo</strong>, mono</td>
+<td>Stereo, as the GX4000's own output, or mono for one speaker.</td>
+</tr>
+<tr>
+<td><strong>AY voices</strong></td>
+<td><strong>A left, B mid, C right</strong>, A left, C mid, B right, all in the middle</td>
+<td>Where the AY sound chip's three voices sit in stereo.</td>
+</tr>
+<tr>
+<td><strong>Low-pass filter</strong></td>
+<td><strong>off</strong>, light, strong</td>
+<td>Softens the top of the sound.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off for a monitor that shows no picture when HDMI carries sound.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
 <li>Core for the Next, and its Plus ASIC: Tyke (Retro Port Lab).</li>
 <li>Amstrad CPC parts (Z80, CRTC, gate array, AY, PPI): MiSTer's Amstrad core by Sorgelig and Gyorgy Szombathelyi (gyurco), from CoreAmstrad by Renaud Hélias, with the T80 by Daniel Wallner. GPL.</li>
 <li>Gate array after Gerald's 40010 schematics.</li>

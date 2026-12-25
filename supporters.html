@@ -100,7 +100,7 @@ header{padding:20px max(5vw,16px) 0}
 {
 const achievers=["Steve Elbows"];
 /* how many coffees each supporter has bought, when it's more than one: a cup for each */
-const cups={"Paul Watson":3,"Relax and Reminisce":2,"Karim":2,"Ste":2,"Λευτέρης Μητρίτσας":3};
+const cups={"Paul Watson":4,"Relax and Reminisce":2,"Karim":2,"Ste":2,"Λευτέρης Μητρίτσας":3};
 const CUP='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 0h1v1H2zM5 0h1v1H5zM1 1h1v1H1zM4 1h1v1H4zM2 2h1v1H2zM5 2h1v1H5zM0 3h7v1H0zM0 4h9v1H0zM0 5h7v1H0zM8 5h1v1H8zM0 6h7v1H0zM8 6h1v1H8zM0 7h9v1H0zM1 8h5v1H1zM0 9h8v1H0z"/></svg>';
 const cupsFor=(n,side)=>cups[n]>1?`<span class="cups ${side}"${side==='r'?` role="img" aria-label="${cups[n]} coffees"`:' aria-hidden="true"'}>${CUP.repeat(cups[n])}</span>`:'';
 const supporters=["John Sammons","Fatroom","Paul Watson","Darren Long","David Wilson","Simon Gildener","Ste","NetSlut","Karim","Ronnie Simpson","Mark Baron","Mark Mussett","Karlos_Fandango","Gert Glaser","Ali B","Andrew Norris","Relax and Reminisce","Λευτέρης Μητρίτσας","Peter Dampier","Ed Connolly","Jim Weil","José Soares","Stephen Stuttard","Ben Moynihan","Dave Cole"];

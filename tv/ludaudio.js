@@ -60,6 +60,37 @@ window.LudAudio = (function () {
   function crash(ms) { nz(ms, 1.6, 0.35, 'highpass', 5000); }
   function arp(ms, chord, dur, vol) { for (var a = 0, k = 0; a < dur; a += 20, k++) tone('square', chord[k % 3], ms + a, 0.022, vol); }
 
+  /* ---- a SID chip: pulse waves with sweeping width, 50 Hz arpeggios, a resonant filter and noise drums ---- */
+  function sidPulse(m, ms, dur, vol, o) { var t = at(ms); if (t === null) return; o = o || {};
+    var f0 = hz(m), osc = keep(ctx.createOscillator()); osc.type = 'sawtooth'; osc.frequency.setValueAtTime(o.from ? hz(o.from) : f0, t);
+    if (o.from) osc.frequency.exponentialRampToValueAtTime(f0, t + 0.04);                     /* a quick slide into the note */
+    var dl = ctx.createDelay(0.05), inv = ctx.createGain(), mix = ctx.createGain(), env = ctx.createGain();
+    inv.gain.value = -1; dl.delayTime.setValueAtTime((o.w || 0.3) / f0, t);                  /* saw minus delayed saw = a pulse wave */
+    var pw = keep(ctx.createOscillator()), pg = ctx.createGain(); pw.frequency.value = o.pwr || 1.3; pg.gain.value = 0.18 / f0;   /* width sweep */
+    pw.connect(pg); pg.connect(dl.delayTime);
+    osc.connect(mix); osc.connect(dl); dl.connect(inv); inv.connect(mix);
+    var last = mix;
+    if (o.cut) { var fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.Q.value = o.q || 8;        /* the SID's filter, swept down */
+      fl.frequency.setValueAtTime(o.cut[0], t); fl.frequency.exponentialRampToValueAtTime(o.cut[1], t + Math.min(dur, o.cut[2] || dur)); mix.connect(fl); last = fl; }
+    if (o.vib) { var lf = keep(ctx.createOscillator()), lg = ctx.createGain(); lf.frequency.value = 6.2;    /* vibrato that comes in late */
+      lg.gain.setValueAtTime(0, t); lg.gain.setValueAtTime(0, t + 0.16); lg.gain.linearRampToValueAtTime(f0 * 0.025, t + 0.3); lf.connect(lg); lg.connect(osc.frequency); lf.start(t); lf.stop(t + dur + 0.05); }
+    env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(vol, t + 0.003);
+    env.gain.linearRampToValueAtTime(vol * (o.sus === undefined ? 0.75 : o.sus), t + 0.09); env.gain.setValueAtTime(vol * (o.sus === undefined ? 0.75 : o.sus), t + Math.max(0.1, dur - 0.03));
+    env.gain.linearRampToValueAtTime(0.0001, t + dur);
+    last.connect(env); env.connect(out); osc.start(t); pw.start(t); osc.stop(t + dur + 0.05); pw.stop(t + dur + 0.05); }
+  function sidArp(chord, ms, dur, vol) { var t = at(ms); if (t === null) return;                     /* one voice, three notes at 50 Hz */
+    var osc = keep(ctx.createOscillator()), g = ctx.createGain(); osc.type = 'square';
+    for (var a = 0, k = 0; a < dur; a += 0.02, k++) osc.frequency.setValueAtTime(hz(chord[k % chord.length]), t + a);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.003); g.gain.setValueAtTime(vol * 0.8, t + dur * 0.8); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(out); osc.start(t); osc.stop(t + dur + 0.05); }
+  function sidKick(ms, v) { var t = at(ms); if (t === null) return; v = v || 0.3;
+    var o = keep(ctx.createOscillator()), g = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.07);
+    g.gain.setValueAtTime(v, t); g.gain.linearRampToValueAtTime(0.0001, t + 0.12); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.15);
+    nz(ms, 0.012, v * 0.6, 'lowpass', 3000); }
+  function sidSnare(ms, v) { v = v || 0.25; nz(ms, 0.13, v, 'bandpass', 2400, 900, 0.6);
+    tone('square', 220, ms, 0.03, v * 0.35, 110); }
+  function sidHat(ms, v) { nz(ms, 0.025, v || 0.06, 'highpass', 9000); }
+
   /* a simple step sequencer for the music cues: notes are [midi, beats] */
   function brass(m, ms, dur, vol) { var t = at(ms); if (t === null) return; var f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.Q.value = 1;
     f.frequency.setValueAtTime(600, t); f.frequency.linearRampToValueAtTime(2200, t + 0.06); f.frequency.linearRampToValueAtTime(1400, t + dur);
@@ -71,7 +102,7 @@ window.LudAudio = (function () {
 
   function schedule() {
     /* channel changes into each segment */
-    [0, 57600, 63600, 70600, 86100, 100100, 114100, 128100, 142100].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
+    [0, 57600, 63600, 70600, 86100, 100100, 114100, 128100, 142100, 156100].forEach(function (c) { tone('square', 2400, c, 0.02, 0.12); nz(c, 0.45, 0.28, 'highpass', 1200); });
     /* ---- HQ, 0 to 6 s ---- */
     bed(1200, 24400, 0.16, 'bandpass', 2600, 3400, 0.6);                    /* rain, until the reveal */
     [[69, 0, 600], [72, 600, 600], [76, 1200, 600], [74, 1800, 400], [72, 2200, 400], [71, 2600, 800], [67, 3400, 400], [69, 3800, 1400]]
@@ -230,9 +261,38 @@ window.LudAudio = (function () {
     var MC = MO + 8400;
     [[72, .5], [76, .5], [79, .5], [84, 1.5], [83, .5], [84, 2]].reduce(function (ms, n) { bell(n[0], ms, n[1] * 0.5 * 1.4, 0.08); return ms + n[1] * 500; }, MC + 200);
     [[48, 0], [53, 1500], [48, 3000]].forEach(function (n) { tone('triangle', n[0], MC + 200 + n[1], 1.4, 0.12, null, 0.05); });
-    comingSoon(142100, 3500);
+    /* ---- NEXTC64 out now, 142.1 to 156.1 s: a SID tune ---- */
+    var CX = 142100;
+    for (var kp = 0; kp < 17; kp++) nz(CX + 700 + kp * 55, 0.02, 0.18, 'bandpass', 2200, null, 4);          /* typing LOAD */
+    for (var dk = 0; dk < 10; dk++) { nz(CX + 1700 + dk * 100, 0.05, 0.25, 'lowpass', 700); }                 /* the 1541 seeking */
+    for (var ld = 0; ld < 20; ld++) tone('square', [48, 55, 60, 64][ld % 4] + 24, CX + 1900 + ld * 50, 0.045, 0.03);   /* loader chirps */
+    var CO = CX + 3200; nz(CO, 0.6, 0.22, 'highpass', 4000, 9000);
+    /* three voices and drums, Hubbard style: a bouncing octave bass, 50 Hz chord arpeggios and a pulse lead with vibrato */
+    var BT = 60000 / 138, Q = BT / 4;                                                              /* a beat and a sixteenth */
+    var prog = [[45, [57, 60, 64]], [41, [57, 60, 65]], [43, [55, 59, 62]], [40, [55, 59, 64]], [45, [57, 60, 64]]];
+    for (var st = 0; CO + st * Q < CO + 8400; st++) { var bar = prog[Math.floor(st / 16) % prog.length], sm = CO + st * Q, ph = st % 16;
+      var bn = bar[0] + ([0, 12, 0, 0, 12, 0, 7, 12, 0, 12, 0, 0, 12, 0, 10, 12][ph]);
+      sidPulse(bn, sm, Q / 1000 * 0.9, 0.16, { w: 0.25, pwr: 0.9, cut: [2600, 380, 0.1], q: 9, sus: 0.5 });   /* bass, filter plucked each note */
+      if (ph % 4 === 0) sidArp(bar[1], sm, BT / 1000 * 0.95, 0.045);                                       /* chords */
+      if (ph === 0 || ph === 6 || ph === 10) sidKick(sm, 0.32); if (ph === 4 || ph === 12) sidSnare(sm, 0.24); if (ph % 2 === 1) sidHat(sm, 0.05); }
+    var lead = [[69, 1], [72, .5], [76, .5], [74, 1], [72, .5], [71, .5],
+                [72, 1.5], [69, .5], [77, 1], [76, 1],
+                [74, .5], [76, .5], [74, .5], [71, .5], [67, 1], [71, 1],
+                [76, 3], [74, .5], [76, .5],
+                [81, 2], [79, .5], [76, .5], [72, 1]];
+    var lm = CO + BT * 0.0, prev = null;
+    lead.forEach(function (n) { if (lm < CO + 8400 - 60) sidPulse(n[0], lm, Math.min(n[1] * BT, CO + 8400 - lm) / 1000 * 0.95, 0.075,
+      { w: 0.18, pwr: 1.7, vib: n[1] >= 1, from: prev && Math.abs(prev - n[0]) <= 2 ? prev : null }); prev = n[0]; lm += n[1] * BT; });
+    /* the echo: the lead again, quieter, an eighth later, as SID tunes fake a delay */
+    lm = CO + BT / 2; lead.forEach(function (n) { if (lm < CO + 8400 - 60) sidPulse(n[0] + 12, lm, Math.min(n[1] * BT, CO + 8400 - lm) / 1000 * 0.6, 0.02, { w: 0.4, pwr: 2.3 }); lm += n[1] * BT; });
+    var CC = CO + 8400;
+    [[69, .5], [72, .5], [76, .5], [81, 1.5], [79, .5], [81, 2]].reduce(function (ms, n) { sidPulse(n[0], ms, n[1] * 0.5 * 0.95, 0.08, { w: 0.2, vib: n[1] > 1 }); return ms + n[1] * 500; }, CC + 200);
+    [[45, [57, 60, 64], 0], [41, [57, 60, 65], 1000], [43, [55, 59, 62], 1500], [45, [57, 61, 64], 2500]].forEach(function (n) {
+      sidPulse(n[0], CC + 200 + n[2], n[2] === 2500 ? 1.6 : 0.95, 0.15, { w: 0.25, cut: [2000, 300, 0.4], q: 8 }); sidArp(n[1], CC + 200 + n[2], n[2] === 2500 ? 1.6 : 0.95, 0.04); });
+    sidKick(CC + 200, 0.32); sidKick(CC + 2700, 0.32); nz(CC + 2700, 1.2, 0.15, 'highpass', 5000);
+    comingSoon(156100, 3500);
     /* PC Engine and Oric on the end of Also coming soon */
-    var E = 142100 + 7000;
+    var E = 156100 + 7000;
     nz(E, 0.25, 0.2, 'bandpass', 900, 300, 3); tone('square', 1200, E + 700, 0.04, 0.08);                 /* whoosh, then the HuCard clicks in */
     tone('sine', 200, E + 200, 3.6, 0.03, 300);                                                         /* CD spinning */
     [[64, 0], [67, 1], [71, 2], [76, 3]].forEach(function (n) { bell(n[0] + 12, E + 1200 + n[1] * 220, 0.5, 0.06); });
@@ -278,7 +338,7 @@ window.LudAudio = (function () {
     });
   }
   return {
-    LENGTH: 153100,
+    LENGTH: 167100,
     sfx: sfx,
     playBananas: function (fromMs) { init(); if (ctx.state === 'suspended') ctx.resume(); this.stop(); out = bus(); P = Math.max(0, fromMs || 0); T0 = ctx.currentTime + 0.05; bananas(); },
     resume: function () { init(); if (ctx.state === 'suspended') ctx.resume(); },

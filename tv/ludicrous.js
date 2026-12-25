@@ -9,7 +9,7 @@ window.LudicrousShow = (function () {
     S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',
     Y:'101101010010010',Z:'111001010100111','0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111',
     '4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',
-    '.':'000000000000010','!':'010010010000010','*':'000101010101000',':':'000010000010000','-':'000000111000000','+':'000010111010000','?':'111001011000010',
+    '.':'000000000000010','!':'010010010000010','*':'000101010101000',':':'000010000010000','-':'000000111000000','+':'000010111010000','"':'101101000000000','?':'111001011000010',
     ',':'000000000010100','>':'100010001010100','\\':'100100010001001','_':'000000000000111','%':'101001010100101','/':'001001010100100',"'":'010010000000000',' ':'000000000000000'
   };
   function raw(s, px, py, c, k) { x.fillStyle = c;
@@ -298,7 +298,8 @@ window.LudicrousShow = (function () {
   }
 
   /* ---- scene 2d: NEXTDOSVault out now, on CH 9 ---- */
-  var GAMES = ['DOOM', 'HERETIC', 'HEXEN', 'STRIFE', 'WOLFENSTEIN 3D', 'SPEAR OF DESTINY', 'DUKE NUKEM 3D', 'THEME PARK', 'QUAKE', 'TOMB RAIDER', 'FADE TO BLACK'];
+  var GAMES = ['DOOM', 'HERETIC', 'HEXEN', 'STRIFE', 'WOLFENSTEIN 3D', 'SPEAR OF DESTINY', 'DUKE NUKEM 3D', 'QUAKE', 'THEME PARK', 'TOMB RAIDER', 'FADE TO BLACK', 'MAGIC CARPET', 'SYSTEM SHOCK', 'REBEL ASSAULT 1+2', '11 LUCASARTS GAMES'];
+  var DVNEW = '   NEW THIS WEEK: MAGIC CARPET ... SYSTEM SHOCK ... REBEL ASSAULT 1 AND 2 ... MANIAC MANSION ... ZAK MCKRACKEN ... LOOM ... MONKEY ISLAND 1 AND 2 ... INDIANA JONES ... DAY OF THE TENTACLE ... SAM AND MAX ... FULL THROTTLE ... THE DIG ...   ';
   function nextBox(px, py, lit) { x.fillStyle = '#1c1c22'; x.fillRect(px, py, 20, 9); x.fillStyle = '#3a3a44'; x.fillRect(px, py + 9, 20, 2);
     RAIN.forEach(function (c, i) { x.fillStyle = c; x.fillRect(px + 12 + i * 2, py + 2, 2, 5); });
     x.fillStyle = '#9a9aa6'; for (var k = 0; k < 4; k++) x.fillRect(px + 2 + k * 2, py + 3, 1, 1); x.fillStyle = lit ? '#20ff60' : '#0f4020'; x.fillRect(px + 2, py + 6, 2, 1); }
@@ -328,9 +329,9 @@ window.LudicrousShow = (function () {
       var k = c - 2500;
       x.fillStyle = '#e5231b'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
       ct('NEXTDOSVAULT', 4, '#2fc0ff', 2); ct('OUT NOW!', 16, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 2, '#e5231b');
-      var shown = Math.min(GAMES.length, Math.floor(k / 260) + 1);
-      for (var g = 0; g < shown; g++) { var col = g < 6 ? 0 : 1, row = g < 6 ? g : g - 6; txt(GAMES[g], col ? 84 : 8, 31 + row * 9, ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][g % 4], 1); }
-      if (k > 3200) ct('ON YOUR NEXT', 88, '#ffffff', 1);
+      var shown = Math.min(GAMES.length, Math.floor(k / 190) + 1);
+      for (var g = 0; g < shown; g++) { var col = g < 8 ? 0 : 1, row = g < 8 ? g : g - 8; txt(GAMES[g], col ? 82 : 6, 29 + row * 7, g >= 11 ? (Math.floor(s / 300) % 2 ? '#ffffff' : '#ff6bd6') : ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][g % 4], 1); }
+      if (k > 3000) ct('NEW FOR CHRISTMAS IN PINK', 88, '#ff6bd6', 1);
       return;
     }
     if (c < 10400) {                                  /* the big one: online play */
@@ -359,7 +360,9 @@ window.LudicrousShow = (function () {
     ct('MORE GAMES', 10, '#ffffff', 3); ct('ADDED EVERY WEEK', 32, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
     for (var fl = 0; fl < 5; fl++) { var fx = 18 + fl * 30, fy = ((m / 12) + fl * 23) % 60 + 48; x.fillStyle = '#1d3fd1'; x.fillRect(fx, fy, 10, 10); x.fillStyle = '#c9ccd6'; x.fillRect(fx + 2, fy, 5, 4); x.fillStyle = '#f4f4f4'; x.fillRect(fx + 1, fy + 6, 8, 3); }
     banK(72, 60 + Math.round(Math.sin(m / 150) * 2), 1, false);
-    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 89, W, 9); ct('RETROPORTLAB.GITHUB.IO', 91, '#ffffff', 1);
+    x.fillStyle = 'rgba(0,0,0,0.8)'; x.fillRect(0, 79, W, 19);
+    var dvo = Math.floor(m / 12); for (var dk = 0; dk < 42; dk++) txt(DVNEW[(Math.floor(dvo / 4) + dk) % DVNEW.length], dk * 4 - (dvo % 4), 81, '#f6c415', 1);
+    ct('RETROPORTLAB.GITHUB.IO', 91, '#ffffff', 1);
   }
 
   /* ---- scene 2e: NEXTAtari7800 out now, on CH 78 ---- */
@@ -594,6 +597,71 @@ window.LudicrousShow = (function () {
     banK(4, 60 + Math.round(Math.sin(m3 / 150) * 2), 1, false); banK(140, 60 + Math.round(Math.cos(m3 / 150) * 2), 1, false);
     x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
   }
+
+  /* ---- scene 2i: NEXTC64 out now, on CH 64 ---- */
+  var C64V = 'V0.15';
+  var c6Img = new Image(); c6Img.src = 'tv/c64.png'; var c6ImgS = new Image(); c6ImgS.src = 'tv/c64-s.png';
+  function c6Console(px, py, small) { var im = small ? c6ImgS : c6Img; if (im.complete && im.naturalWidth) x.drawImage(im, px, py); }
+  var C6PAL = ['#000000', '#ffffff', '#883932', '#67b6bd', '#8b3f96', '#55a049', '#40318d', '#bfce72', '#8b5429', '#574200', '#b86962', '#505050', '#787878', '#94e089', '#7869c4', '#9f9f9f'];
+  function c6Screen(bord) {                         /* the light blue border and dark blue screen */
+    x.fillStyle = bord || '#7869c4'; x.fillRect(0, 0, W, H); x.fillStyle = '#40318d'; x.fillRect(6, 6, W - 12, H - 12); }
+  function c6Ad(c, s) {
+    x.fillStyle = '#000000'; x.fillRect(0, 0, W, H);
+    if (c < 3200) {                                  /* switch on, type LOAD, and the loading stripes */
+      if (c < 300) return;
+      var loading = c > 1900 && c < 2900;
+      c6Screen();
+      if (loading) for (var yb = 0; yb < H; yb += 2) {          /* the border stripes of a loader */
+        var col = C6PAL[(Math.floor(yb / 2) * 7 + Math.floor(s / 40)) % 16]; x.fillStyle = col;
+        x.fillRect(0, yb, 6, 2); x.fillRect(W - 6, yb, 6, 2); if (yb < 6 || yb >= H - 6) x.fillRect(0, yb, W, 2); }
+      var L = '#7869c4';
+      txt('**** COMMODORE 64 ****', 8, 9, L, 1); txt('38911 BASIC BYTES FREE', 8, 16, L, 1); txt('READY.', 8, 25, L, 1);
+      var cmd = 'LOAD"NEXTC64",8,1', n = Math.max(0, Math.min(cmd.length, Math.floor((c - 700) / 55)));
+      if (c > 700) txt(cmd.slice(0, n), 8, 31, L, 1);
+      if (c > 1700) txt('SEARCHING FOR NEXTC64', 8, 39, L, 1);
+      if (c > 1900) txt('LOADING', 8, 45, L, 1);
+      if (c > 2900) { txt('READY.', 8, 51, L, 1); txt('RUN', 8, 57, L, 1); }
+      if (Math.floor(s / 300) % 2) { x.fillStyle = L; x.fillRect(c > 2900 ? 8 : (c > 700 && c < 1700 ? 8 + n * 4 : 8), c > 2900 ? 63 : (c > 700 && c < 1700 ? 31 : 51), 3, 5); }
+      if (c > 2500) { x.fillStyle = 'rgba(64,49,141,0.85)'; x.fillRect(6, 70, W - 12, 20); ct('NEXTC64', 72, '#ffffff', 2, '#8b3f96'); }
+      return;
+    }
+    c -= 3200;
+    if (c < 4400) {                                  /* out now, and what it does */
+      x.fillStyle = '#7869c4'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
+      ct('OUT NOW!', 4, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 3, '#7869c4');
+      var slide = Math.max(0, 1 - c / 450);
+      c6Console(2 - Math.round(slide * 90), 38, true);
+      var tx = 76 + Math.round(slide * 90);
+      txt('NEXTC64', tx, 26, '#9a8ef0', 1); txt(C64V, tx, 33, '#ffffff', 2);
+      var lines = [['DISKS CARTS TAPES', '#f6c415'], ['SID 6581 AND 8580', '#f6c415'], ['REU AND GEORAM', '#20ff60'], ['SOUND EXPANDER', '#20ff60'], ['MOUSE AND PADDLES', '#20ff60']];
+      for (var i = 0; i < lines.length; i++) if (c > 700 + i * 350) txt(lines[i][0], tx, 48 + i * 8, lines[i][1], 1);
+      var hop = Math.abs(Math.sin(c / 170)) * 8; banK(28, 76 - hop, 1, false);
+      return;
+    }
+    c -= 4400;
+    if (c < 4000) {                                  /* a demo: raster bars, a sine scroller and a dancing banana */
+      x.fillStyle = '#000000'; x.fillRect(0, 0, W, H);
+      var bars = [[2, 10, 7, 1, 7, 10, 2], [6, 14, 3, 1, 3, 14, 6], [9, 8, 7, 1, 7, 8, 9]];
+      for (var bi = 0; bi < 3; bi++) { var by = 30 + Math.round(Math.sin(c / 380 + bi * 2.1) * 20);
+        for (var bl = 0; bl < 7; bl++) { x.fillStyle = C6PAL[bars[bi][bl]]; x.fillRect(0, by + bl, W, 1); } }
+      var msg = '    MERRY CHRISTMAS FROM RETRO PORT LAB ... NEXTC64 OUT NOW ... GREETINGS TO ALL CAFFEINE SUPPORTERS ...    ';
+      var off = Math.floor(c / 14); for (var k = 0; k < 44; k++) { var gx = k * 4 - (off % 4), ch = msg[(Math.floor(off / 4) + k) % msg.length];
+        txt(ch, gx, 62 + Math.round(Math.sin((gx + c / 6) / 14) * 4), C6PAL[[1, 7, 13, 3, 14, 13, 7][(k + Math.floor(off / 4)) % 7]], 1); }
+      banK(68, 8 + Math.round(Math.abs(Math.sin(c / 230)) * -4), 1, Math.floor(c / 460) % 2 === 1);
+      x.fillStyle = 'rgba(0,0,0,0.75)'; x.fillRect(0, 74, W, 26);
+      if (c > 500) ct('DISKS AND CARTRIDGES', 76, '#ffffff', 1);
+      if (c > 1300) ct('TAPES WITH A COUNTER', 84, '#f6c415', 1);
+      if (c > 2100) ct('TWO SIDS AND AN OPL2', 92, '#20ff60', 1);
+      return;
+    }
+    var m4 = c - 4000;                                /* closer */
+    x.fillStyle = '#0b0b20'; x.fillRect(0, 0, W, H); stars();
+    ct('THE C64', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#9a8ef0', 2);
+    c6Console(32, 34, false);
+    if (Math.floor(s / 250) % 2) { x.fillStyle = '#ff3030'; x.fillRect(118, 51, 1, 1); }
+    banK(6, 58 + Math.round(Math.sin(m4 / 150) * 2), 1, false); banK(138, 58 + Math.round(Math.cos(m4 / 150) * 2), 1, false);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+  }
   /* ---- scene 3: also coming soon, Philips CDi and PC-Engine ---- */
   function disc(cx, cy, r, ang) {
     for (var y = -r; y <= r; y++) for (var xx = -r; xx <= r; xx++) { var d = Math.sqrt(xx * xx + y * y); if (d > r + 0.3) continue;
@@ -618,10 +686,10 @@ window.LudicrousShow = (function () {
       txt('PC-ENGINE', tx2, 34, '#ffffff', 2); txt('ONE CORE FOR', tx2, 49, '#ffffff', 1); txt('HU-CARDS', tx2, 57, '#2fc0ff', 1); txt('SUPERGRAFX', tx2, 64, '#2fc0ff', 1); txt('AND SUPER CDS', tx2, 71, '#f6c415', 1); }
   }
 
-  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, A78 = 14000, GX = 14000, VEC = 14000, MSX = 14000, SOON = 11000;
-  var SEGS = [[HQ, null], [STORM, null], [RACE, null], [CAFE, 'CH 7'], [ORIC, 'CH 6'], [DOSV, 'CH 9'], [A78, 'CH 78'], [GX, 'CH 40'], [VEC, 'CH 82'], [MSX, 'CH 88'], [SOON, 'CH 4']];
+  var HQ = 6000, STORM = 27000, RACE = 21000 + 3600, CAFE = 6000, ORIC = 7000, DOSV = 15500, A78 = 14000, GX = 14000, VEC = 14000, MSX = 14000, C64 = 14000, SOON = 11000;
+  var SEGS = [[HQ, null], [STORM, null], [RACE, null], [CAFE, 'CH 7'], [ORIC, 'CH 6'], [DOSV, 'CH 9'], [A78, 'CH 78'], [GX, 'CH 40'], [VEC, 'CH 82'], [MSX, 'CH 88'], [C64, 'CH 64'], [SOON, 'CH 4']];
   var LOOP = SEGS.reduce(function (a, g) { return a + g[0]; }, 0);
-  var DRAW = [hq, storm, race, coffee, oricAd, dosAd, a78Ad, gxAd, vecAd, msxAd, coming];
+  var DRAW = [hq, storm, race, coffee, oricAd, dosAd, a78Ad, gxAd, vecAd, msxAd, c6Ad, coming];
   function draw() { var s = t % LOOP;
     if (s < 30) { smoke = []; dust = []; puffs = []; splash = []; }
     var st = 0, k = 0; while (k < SEGS.length - 1 && s >= st + SEGS[k][0]) { st += SEGS[k][0]; k++; }

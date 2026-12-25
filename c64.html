@@ -96,11 +96,12 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 .pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
 @media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
 </style>
 <main class="doc">
  <div class="wrap">
-  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#using-it" data-id="using-it">Using it</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#machine" data-id="machine">Machine</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#keyboard" data-id="keyboard">Keyboard</a></li><li><a href="#picture" data-id="picture">Picture</a></li><li><a href="#sound" data-id="sound">Sound</a></li><li><a href="#key-map" data-id="key-map">Key map</a></li><li><a href="#tips-and-extras" data-id="tips-and-extras">Tips and extras</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
   <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>A Commodore 64 for the ZX Spectrum Next (KS3, board Issue 5): a core by Tyke (Retro Port Lab).</p>
 <ul>
 <li><strong>PAL and NTSC C64</strong>, with a choice of VIC-II and CIA types, palettes, and turbo modes up to 4x</li>
@@ -122,29 +123,343 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <li>For disks, put the 1541's ROM (16 KB) in <code>\c64\system</code> as well. The one that comes with the VICE emulator works as it is. Without it there is no drive, and programs still load.</li>
 <li>Put your programs in <code>\c64\PRG</code> and your disks in <code>\c64\D64</code>. (Cartridges go in <code>\c64\CRT</code> and tapes in <code>\c64\TAP</code>. Files in other folders still work.)</li>
 <li>Start the Next, hold <strong>C</strong> for the cores list, and choose <strong>NEXTC64</strong>. (It has its own folder, <code>machines\nextc64</code>, so another C64 core on the card stays as it is.)</li>
-</ol></section><section class="pg" id="using-it" data-title="Using it"><h2>Using it</h2><p><strong>The menu</strong> opens with <strong>F12</strong>, the Next's <strong>Drive</strong> button, or <strong>Start + Z</strong> on a Mega Drive pad. Move with the cursor keys or a pad; Enter (or the fire button) chooses, Esc goes back.</p>
+</ol></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><p>The menu opens with <strong>F12</strong>, the Next's <strong>Drive</strong> button, or <strong>Start + Z</strong> on a Mega Drive pad (EXTEND and then ENTER on the Next's keyboard). Move with the cursor keys or a pad; <strong>Enter</strong> (or fire) chooses, <strong>Esc</strong> goes back. On the settings pages, <strong>left</strong> and <strong>right</strong> change a setting.</p>
+<p>The first page:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Program</strong></td>
+<td>Enter chooses a <code>.prg</code> file. The C64 restarts, and the program is loaded and run. Right loads it again; left clears it.</td>
+</tr>
+<tr>
+<td><strong>Disk</strong></td>
+<td>Enter chooses a <code>.d64</code> or <code>.g64</code> disk and puts it in the drive (device 8). Left takes it out. To change disks in the middle of a game, choose the next one and go back to the game with Esc. A disk file marked read-only on the SD card is write-protected. Without the 1541's ROM this says "no 1541 ROM".</td>
+</tr>
+<tr>
+<td><strong>Load and run the disk</strong></td>
+<td>Restarts the C64, types <code>LOAD"*",8,1</code> for you and then <code>RUN</code>. Or type your own commands: <code>LOAD"$",8</code> and <code>LIST</code> show what is on a disk.</td>
+</tr>
+<tr>
+<td><strong>Tape</strong></td>
+<td>Enter chooses a <code>.tap</code> tape and puts it in the recorder at its start. Right presses PLAY or STOP, left rewinds. The bottom line shows whether it is playing and how far through it is. PLAY comes up by itself at the end of the tape.</td>
+</tr>
+<tr>
+<td><strong>Load and run the tape</strong></td>
+<td>Restarts the C64, types <code>LOAD</code> and <code>RUN</code> for you and presses PLAY. The C64 waits a few seconds at FOUND, as a real one does; Space or the Commodore key skips the wait. For a game that loads more from the tape later, leave PLAY down, or press it from the menu when the game asks.</td>
+</tr>
+<tr>
+<td><strong>Cartridge</strong></td>
+<td>Enter chooses a <code>.crt</code> cartridge and restarts the C64 with it. Left takes it out. Right presses the cartridge's button (the freeze button of an Action Replay or Final Cartridge). The cartridge stays in, also the next time the core starts, until you take it out or start a program or a disk from the menu. With no cartridge in, this shows the memory expansion, if there is one.</td>
+</tr>
+<tr>
+<td><strong>Reset the C64</strong></td>
+<td>Restarts the C64. The Next's Reset button does the same; held for two seconds it goes back to the Next.</td>
+</tr>
+<tr>
+<td><strong>Machine, Controls, Keyboard, Picture, Sound</strong></td>
+<td>The settings pages, described on the next pages.</td>
+</tr>
+<tr>
+<td><strong>Exit menu</strong></td>
+<td>Closes the menu (as Esc does).</td>
+</tr>
+</tbody>
+</table>
+<p>The line under the list shows the model (PAL or NTSC) and the ROMs in use. Settings are kept in <code>\c64\nextc64.cfg</code> on the SD card.</p></section><section class="pg" id="machine" data-title="Machine"><h2>Machine</h2><p>The C64 itself. Some of these need the C64 to start again: the bottom line then says "Going back restarts the C64", and it does when you leave the page.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ROMs</strong></td>
+<td><strong>standard</strong>, or a folder of your own</td>
+<td>The ROMs from <code>\c64\system</code>, or from a folder inside it: JiffyDOS, DolphinDOS, SpeedDOS, or a C64GS's or Japanese C64's ROMs. What the folder hasn't got is taken from <code>\c64\system</code>. (See <a href="#tips-and-extras">Other ROMs</a>.)</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td><strong>PAL, 50 Hz</strong>, or NTSC, 60 Hz</td>
+<td>A European or an American C64. Most games were made for one or the other: on the wrong one, a game can run at the wrong speed, its music too fast or slow, or its picture can go wrong.</td>
+</tr>
+<tr>
+<td><strong>VIC-II</strong></td>
+<td><strong>656x (breadbin)</strong>, 856x (C64C), early 856x</td>
+<td>The graphics chip. The 856x of the later, slimmer C64C has slightly different shades of grey and colour; a few demos and games rely on one or the other.</td>
+</tr>
+<tr>
+<td><strong>CIA</strong></td>
+<td><strong>6526</strong>, or 8521 (C64C)</td>
+<td>The two chips for the keyboard, joysticks and timers. The C64C's 8521 times its interrupts a fraction differently; a few demos and test programs check for it.</td>
+</tr>
+<tr>
+<td><strong>Turbo</strong></td>
+<td><strong>off</strong>, as a C128, always</td>
+<td>A faster processor. "As a C128" speeds it up only when a program asks for it the way it would on a C128 (by writing to <code>$D030</code>); "always" runs everything faster, which suits BASIC, utilities and some 3D games, but makes most games too fast.</td>
+</tr>
+<tr>
+<td><strong>Turbo speed</strong></td>
+<td>2x, 3x, <strong>4x</strong></td>
+<td>How much faster the turbo runs.</td>
+</tr>
+<tr>
+<td><strong>Mouse</strong></td>
+<td><strong>none</strong>, 1351 in port 1 or 2, paddles in port 1 or 2</td>
+<td>A PS/2 mouse as Commodore's 1351 mouse (for GEOS and art programs) or as a pair of paddles (for Arkanoid and other paddle games), in the control port you choose.</td>
+</tr>
+<tr>
+<td><strong>Light and counter</strong></td>
+<td><strong>on screen</strong>, off</td>
+<td>The drive's light and track number, and the tape counter, in the corner of the picture.</td>
+</tr>
+<tr>
+<td><strong>Clock</strong></td>
+<td><strong>the Next's</strong>, off</td>
+<td>Sets the C64's time-of-day clocks from the Next's clock when the C64 starts, for programs that show the time.</td>
+</tr>
+<tr>
+<td><strong>Expansion</strong></td>
+<td><strong>none</strong>, GeoRAM 2 MB, REU 512 KB, REU 2 MB, REU 16 MB (Pi)</td>
+<td>Extra memory in the expansion port, used when no cartridge is in. GeoRAM is for GEOS; Commodore's REU is used by GEOS, demos and some newer games and utilities. The 16 MB REU keeps its memory on the Next's Pi Zero (see <a href="#tips-and-extras">Tips and extras</a>).</td>
+</tr>
+<tr>
+<td><strong>Run a program</strong></td>
+<td><strong>when loaded</strong>, by hand</td>
+<td>Whether the menu types <code>RUN</code> after loading a program, or leaves you at READY.</td>
+</tr>
+<tr>
+<td><strong>Pause with the menu</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Stops the C64 while the menu is open.</td>
+</tr>
+<tr>
+<td><strong>Start last game</strong></td>
+<td><strong>off</strong>, on</td>
+<td>When the core starts, starts the program, disk or tape you ran last. The disk that was in the drive is put back each time the core starts either way.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><p>Joysticks and pads.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mega Drive pads</strong></td>
+<td><strong>on</strong>, off</td>
+<td>Reads Mega Drive pads (three or six buttons) in the Next's joystick ports. Off for Atari-style joysticks with one button.</td>
+</tr>
+<tr>
+<td><strong>Player 1</strong></td>
+<td><strong>right port</strong>, left port</td>
+<td>Which of the Next's joystick ports is player 1.</td>
+</tr>
+<tr>
+<td><strong>Player 1 is joystick</strong></td>
+<td><strong>2</strong>, 1</td>
+<td>Which of the C64's control ports player 1 is in. Most C64 games use joystick 2, so player 2 is then joystick 1. Change it for a game that wants joystick 1.</td>
+</tr>
+<tr>
+<td><strong>Fire, Up (jump), Space, Second fire, Pause, Reset</strong></td>
+<td>a pad button each</td>
+<td>Which pad buttons do each job. Choose a job with Enter, then press the button; left clears it. A button does one job; a job can have more than one button.</td>
+</tr>
+<tr>
+<td><strong>Default buttons</strong></td>
+<td></td>
+<td>Puts the buttons back as they were: <strong>A</strong> fire, <strong>B</strong> up (to jump in games where up jumps) and <strong>C</strong> the space bar.</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>Program</strong>: Enter chooses a .prg file. The C64 restarts, and the program is loaded and run. Right loads it again.</li>
-<li><strong>Disk</strong>: Enter chooses a .d64 or .g64 disk and puts it in the drive (device 8). Left takes it out. To change disks in the middle of a game, choose the next one and go back to the game with Esc. A disk file marked read-only on the SD card is write-protected.</li>
-<li><strong>Load and run the disk</strong>: restarts the C64, types <code>LOAD"*",8,1</code> for you and then <code>RUN</code>. Or type your own commands: <code>LOAD"$",8</code> and <code>LIST</code> show what is on a disk.</li>
-<li><strong>Tape</strong>: Enter chooses a .tap tape and puts it in the recorder at its start. Right presses PLAY or STOP, left rewinds. The line at the bottom shows how far the tape is. PLAY comes up by itself at the end of the tape.</li>
-<li><strong>Load and run the tape</strong>: restarts the C64, types <code>LOAD</code> and <code>RUN</code> for you and presses PLAY. The C64 waits a few seconds at FOUND, as a real one does; Space or the Commodore key skips the wait. For a game that loads more from the tape later, leave PLAY down, or press it from the menu when the game asks.</li>
-<li><strong>Cartridge</strong>: Enter chooses a .crt cartridge and restarts the C64 with it. Left takes it out. Right presses the cartridge's button (the freeze button of an Action Replay or Final Cartridge). The cartridge stays in, also the next time the core starts, until you take it out or start a program or a disk from the menu. What an EasyFlash cartridge saves is kept only until the core is left.</li>
-<li><strong>Reset the C64</strong>. The Next's Reset button does the same; held for two seconds it goes back to the Next.</li>
-<li><strong>Machine</strong>: the ROM set, PAL or NTSC, the VIC-II and CIA types, turbo, a 1351 mouse or paddles (a PS/2 mouse), the drive light and tape counter on the screen, the clock (the C64's time of day set from the Next's), an expansion (a 2 MB GeoRAM, or a 512 KB or 2 MB REU, or a 16 MB REU on the Pi, in the port when no cartridge is), pause with the menu, and Start last game (the program, disk or tape you ran last). The disk that was in the drive is put back each time the core starts.</li>
-<li><strong>Controls</strong>: Mega Drive pads or Atari sticks, which port of the Next is player 1, whether player 1 is the C64's joystick 1 or 2, and which pad button does what (choose a job, then press the button).</li>
-<li><strong>Keyboard</strong>: keys that work as a joystick, and how the symbol keys are read.</li>
-<li><strong>Picture</strong>: HDMI at 720p, 576p (PAL) or 480p, the shape, border, colours, scanlines, a CRT mask (stripes or dots) and position, and what the VGA connector gives.</li>
-<li><strong>Sound</strong>: 6581 or 8580 SID, a second SID, filters and the 6581's filter curve, a DigiMax, a Sound Expander (OPL2), stereo or mono.</li>
-</ul>
-<p><strong>No picture?</strong> Hold the Next's <strong>NMI</strong> button for a second: HDMI changes to the next of 720p, 576p and 480p. Do it again for the one after. The choice is remembered.</p>
-<p><strong>PC keyboard.</strong> Esc is RUN/STOP, Page Up is RESTORE, Ctrl or Tab is CTRL, Alt is the Commodore key, Caps Lock is SHIFT LOCK, End is the pound sign and Page Down the up arrow. F1 to F8, Home, Insert, Delete and the cursor keys are themselves.</p>
-<p><strong>The Next's keyboard.</strong> Symbol Shift gives the symbols printed on the keys. BREAK is RUN/STOP, GRAPH is CTRL, EDIT is the Commodore key, TRUE VIDEO is INST and INV VIDEO is HOME. EXTEND and then 1 to 8 gives F1 to F8, 9 the left arrow and 0 RESTORE; EXTEND and then ENTER opens the menu.</p>
-<p><strong>Other ROMs.</strong> Put JiffyDOS's KERNAL and its 1541 ROM, or a C64GS's or Japanese C64's ROMs, in a folder of their own in <code>\c64\system</code>, and choose it on the Machine page. What the folder hasn't got is taken from <code>\c64\system</code>. For DolphinDOS or SpeedDOS, put the KERNAL and the drive's 32 KB ROM in such a folder: the parallel cable is there whenever the drive's ROM is a 32 KB one.</p>
+<li><strong>Up (jump)</strong> pushes the joystick up, for the many C64 games where up jumps.</li>
+<li><strong>Space</strong> presses the C64's space bar, which a lot of games use to start, to pause or for a second action.</li>
+<li><strong>Second fire</strong> is the second button some newer games and C64GS games read (on the C64's paddle lines).</li>
+<li><strong>Pause</strong> stops the C64 until it is pressed again; <strong>Reset</strong> restarts it.</li>
+<li>The line under the list shows the buttons of both pads as you press them (B C Z Y X A, S for Start, M for Mode), to check a pad.</li>
+</ul></section><section class="pg" id="keyboard" data-title="Keyboard"><h2>Keyboard</h2><p>Keys that work as joysticks, and how the keyboard types.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Joystick keys for</strong></td>
+<td><strong>player 1</strong>, player 2, the C64</td>
+<td>Which keys to set. For a player: the keys for Up, Down, Left, Right, Fire and Second fire. For the C64: the keys for Reset and Pause. Choose one with Enter and press the key; Backspace clears it, Esc gives up.</td>
+</tr>
+<tr>
+<td><strong>Symbol keys</strong></td>
+<td><strong>as printed</strong>, by position</td>
+<td>"As printed" types the symbol that is on the key you press, whichever key it is on the C64, which is easiest for typing. "By position" makes each key the C64 key in the same place, for games that use the keyboard as controls.</td>
+</tr>
+<tr>
+<td><strong>PC keyboard</strong></td>
+<td><strong>UK</strong>, US</td>
+<td>The layout of a PS/2 keyboard, for typing symbols as printed.</td>
+</tr>
+<tr>
+<td><strong>No joystick keys</strong></td>
+<td></td>
+<td>Takes all the joystick keys away.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="#key-map">Key map</a> for which key is which.</p></section><section class="pg" id="picture" data-title="Picture"><h2>Picture</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDMI video</strong></td>
+<td><strong>720p</strong> (VGA off), 576p (PAL), 480p</td>
+<td>The HDMI picture. 576p suits a PAL C64 best, as it runs at the same 50 Hz. When the VGA connector gives 15 kHz RGB, HDMI is 480p. If you see no picture, hold <strong>NMI</strong> (see <a href="#tips-and-extras">Tips and extras</a>).</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>TV (4:3)</strong>, wide, whole pixels</td>
+<td>At 720p: the picture the shape of an old TV, or a little wider with every C64 pixel the same size, which is sharper.</td>
+</tr>
+<tr>
+<td><strong>Border</strong></td>
+<td><strong>shown</strong>, hidden</td>
+<td>The C64's border round the picture. Hidden makes the picture bigger; some games and demos draw in the border.</td>
+</tr>
+<tr>
+<td><strong>Colours</strong></td>
+<td><strong>Colodore</strong>, Ultimate, Pepto PAL, VICE, VICE 6569R1, VICE 6569R5, VICE 8565R2, Lemon64</td>
+<td>The C64's 16 colours, as measured by different people and emulators from real machines. Colodore is the most recent measurement of a PAL C64; the VICE ones follow particular VIC-II chips.</td>
+</tr>
+<tr>
+<td><strong>Scanlines</strong></td>
+<td><strong>off</strong>, light (25%), medium (50%), dark (75%)</td>
+<td>Dark lines between the picture's lines, as on a TV.</td>
+</tr>
+<tr>
+<td><strong>CRT mask</strong></td>
+<td><strong>off</strong>, stripes, dots</td>
+<td>The pattern of a TV's screen: an aperture grille's stripes, or a shadow mask's dots.</td>
+</tr>
+<tr>
+<td><strong>Composite blend</strong></td>
+<td><strong>off</strong>, on</td>
+<td>Mixes each pixel with the one before it, as a TV on the C64's composite output did. Many games used checkered patterns of two colours to make a third, and this blends them as they were meant to be seen.</td>
+</tr>
+<tr>
+<td><strong>VGA</strong></td>
+<td><strong>as the Next</strong>, 31 kHz, 15 kHz RGB</td>
+<td>What the VGA connector gives: whatever the Next is set up for, a VGA monitor's 31 kHz, or 15 kHz RGB for a TV or monitor with RGB (SCART) in.</td>
+</tr>
+<tr>
+<td><strong>HDMI left-right, HDMI up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the HDMI picture.</td>
+</tr>
+<tr>
+<td><strong>RGB left-right, RGB up-down</strong></td>
+<td>−50 to +50</td>
+<td>Moves the 15 kHz RGB picture.</td>
+</tr>
+</tbody>
+</table>
+<p>The bottom line shows the number of lines in each frame (312 for PAL, 263 for NTSC).</p></section><section class="pg" id="sound" data-title="Sound"><h2>Sound</h2><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SID</strong></td>
+<td><strong>6581</strong>, 8580</td>
+<td>The sound chip. The 6581 is the original C64's, with its warmer, grittier filter; the 8580 of the C64C is cleaner. Most music up to 1987 was written for the 6581.</td>
+</tr>
+<tr>
+<td><strong>Second SID</strong></td>
+<td><strong>none</strong>, at DE00, at D420, at D500, at DF00</td>
+<td>A second SID, at the address a stereo tune or program expects, for six-voice music.</td>
+</tr>
+<tr>
+<td><strong>Its type</strong></td>
+<td><strong>6581</strong>, 8580</td>
+<td>The second SID's type.</td>
+</tr>
+<tr>
+<td><strong>SID filter</strong></td>
+<td><strong>on</strong>, off</td>
+<td>The SID's filter. Off is for comparing, or for the rare tune that sounds better without it.</td>
+</tr>
+<tr>
+<td><strong>6581 filter</strong></td>
+<td><strong>usual</strong>, curve 1, curve 2, curve 3, adjustable</td>
+<td>Real 6581 chips' filters varied a lot from chip to chip, and music sounds muddier or brighter with each. These follow different chips.</td>
+</tr>
+<tr>
+<td><strong>6581 filter tune</strong></td>
+<td>+0 to +7</td>
+<td>With "adjustable": moves the filter's curve, to match a tune to the chip it was written on.</td>
+</tr>
+<tr>
+<td><strong>DigiMax</strong></td>
+<td><strong>none</strong>, at DE00, at DF00</td>
+<td>A DigiMax cartridge: four 8-bit sample channels, for programs and demos that use one.</td>
+</tr>
+<tr>
+<td><strong>Sound Expander</strong></td>
+<td><strong>none</strong>, OPL2 at DF40</td>
+<td>Commodore's Sound Expander, a Yamaha OPL2 FM sound chip, for programs that support it.</td>
+</tr>
+<tr>
+<td><strong>Loud 8580 samples</strong></td>
+<td><strong>on</strong>, off</td>
+<td>On an 8580, samples played through the volume register (speech and drums in many games) are almost silent. On, they are heard as on a 6581.</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><strong>stereo</strong>, mono</td>
+<td>With a second SID, stereo keeps the two SIDs apart; mono mixes everything for one speaker.</td>
+</tr>
+<tr>
+<td><strong>Low-pass filter</strong></td>
+<td><strong>off</strong>, light, strong</td>
+<td>Softens the top of the sound, for ears or speakers that find the SID harsh. Light cuts from about 13 kHz, strong from about 7 kHz.</td>
+</tr>
+<tr>
+<td><strong>HDMI audio</strong></td>
+<td><strong>on</strong>, off (DVI)</td>
+<td>Sound over HDMI. Off for a monitor that shows no picture when HDMI carries sound.</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="key-map" data-title="Key map"><h2>Key map</h2><p><strong>A PC (PS/2) keyboard.</strong> Esc is RUN/STOP, Page Up is RESTORE, Ctrl or Tab is CTRL, Alt is the Commodore key, Caps Lock is SHIFT LOCK, End is the pound sign and Page Down the up arrow. F1 to F8, Home, Insert, Delete and the cursor keys are themselves. F12 opens the menu.</p>
+<p><strong>The Next's keyboard.</strong> Symbol Shift gives the symbols printed on the keys. BREAK is RUN/STOP, GRAPH is CTRL, EDIT is the Commodore key, TRUE VIDEO is INST and INV VIDEO is HOME. EXTEND and then 1 to 8 gives F1 to F8, 9 the left arrow and 0 RESTORE; EXTEND and then ENTER opens the menu. A 40-key Spectrum keyboard can type everything.</p></section><section class="pg" id="tips-and-extras" data-title="Tips and extras"><h2>Tips and extras</h2><p><strong>No picture?</strong> Hold the Next's <strong>NMI</strong> button for a second: HDMI changes to the next of 720p, 576p and 480p. Do it again for the one after. The choice is remembered.</p>
+<p><strong>Other ROMs.</strong> Put JiffyDOS's KERNAL and its 1541 ROM, or a C64GS's or Japanese C64's ROMs, in a folder of their own in <code>\c64\system</code>, and choose it under ROMs on the Machine page. What the folder hasn't got is taken from <code>\c64\system</code>. For DolphinDOS or SpeedDOS, put the KERNAL and the drive's 32 KB ROM in such a folder: the parallel cable is there whenever the drive's ROM is a 32 KB one.</p>
 <p><strong>File lists.</strong> Left and right move a page. Typing the first letters of a name one after another goes to it (C, then O, goes to the first name beginning "Co"); the bottom line shows what you have typed.</p>
 <p><strong>The 16 MB REU</strong> keeps its memory on the Next's Raspberry Pi, so it needs the Pi Zero fitted, with NextPi (or AlpineNext) on its card. The core starts a small program on the Pi when the C64 starts (a few seconds; any key gives up). Its transfers are slower than a real REU's. Experimental.</p>
-<p><strong>Saving to disk.</strong> Wait for the drive to finish before you switch off or leave the core: a saved track reaches the SD card about half a second after the drive stops writing.</p>
-<p>Settings are kept in <code>\c64\nextc64.cfg</code>.</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<p><strong>EasyFlash.</strong> What an EasyFlash cartridge saves is kept only until you leave the core.</p>
+<p><strong>Saving to disk.</strong> Wait for the drive to finish before you switch off or leave the core: a saved track reaches the SD card about half a second after the drive stops writing.</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
 <li>NEXTC64: Tyke (Retro Port Lab).</li>
 <li>The C64: MiSTer's C64 core, from Peter Wendrich's FPGA64, with work by Sorgelig, Dar and others. Cartridges: L.C. Ashmore and Sorgelig. The REU: Sorgelig. The tape player: Dar and Slingshot. The 1541: Dar, Sorgelig, Mark McDougall and Robin Wünderlich, with Gideon Zweijtzer's 6522. 6510: T65 by Daniel Wallner and others. CIA: Rayne and slingshot. The SID's filter: from Dag Lem's reDIP-SID.</li>
 <li>The Sound Expander's OPL2: JTOPL by Jose Tejada (jotego).</li>

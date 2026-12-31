@@ -65,7 +65,7 @@
     { n: 82, name: 'VECTREX', label: 'Vectrex out now', mod: L, r: [114100, 128100], own: 1 },
     { n: 88, name: 'MSX2+', label: 'MSX2+ out now', mod: L, r: [128100, 142100], own: 1 },
     { n: 6, name: 'ORIC', label: 'Oric out now', mod: L, r: [63600, 70600], own: 1 },
-    { n: 9, name: 'DOSVAULT', label: 'DOSVault out now', mod: L, r: [70600, 86100], own: 1 },
+    { n: 9, name: 'DOSVAULT', label: 'DOSVault 1.02 out now', mod: L, r: [70600, 86100], own: 1 },
     { n: 78, name: 'ATARI 7800', label: 'Atari 7800 out now', mod: L, r: [86100, 100100], own: 1 },
     { n: 40, name: 'GX4000', label: 'GX4000 out now', mod: L, r: [100100, 114100], own: 1 },
     { n: 2, name: 'LUDICROUS', label: 'Ludicrous', mod: L, r: [0, END], own: 1 },

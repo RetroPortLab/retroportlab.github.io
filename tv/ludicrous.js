@@ -299,7 +299,8 @@ window.LudicrousShow = (function () {
 
   /* ---- scene 2d: NEXTDOSVault out now, on CH 9 ---- */
   var GAMES = ['DOOM', 'HERETIC', 'HEXEN', 'STRIFE', 'WOLFENSTEIN 3D', 'SPEAR OF DESTINY', 'DUKE NUKEM 3D', 'QUAKE', 'THEME PARK', 'TOMB RAIDER', 'FADE TO BLACK', 'MAGIC CARPET', 'SYSTEM SHOCK', 'REBEL ASSAULT 1+2', '11 LUCASARTS GAMES'];
-  var DVNEW = '   NEW THIS WEEK: MAGIC CARPET ... SYSTEM SHOCK ... REBEL ASSAULT 1 AND 2 ... MANIAC MANSION ... ZAK MCKRACKEN ... LOOM ... MONKEY ISLAND 1 AND 2 ... INDIANA JONES ... DAY OF THE TENTACLE ... SAM AND MAX ... FULL THROTTLE ... THE DIG ...   ';
+  var GAMES2 = ['COMMAND + CONQUER', 'RED ALERT', 'DUNE II', 'DESCENT 1+2', 'PINBALL DREAMS', 'PINBALL FANTASIES', 'SIERRA ADVENTURES', 'BENEATH A STEEL SKY', 'SIMON THE SORCERER', 'KYRANDIA 1-3', 'DREAMWEB', 'ELVIRA + WAXWORKS'];
+  var DVNEW = '   NEW IN V1.02 ... COMMAND AND CONQUER ... RED ALERT ... ONLINE BATTLES FOR 2 TO 6 NEXTS ... DUNE II ... DESCENT 1 AND 2 ... PINBALL DREAMS ... PINBALL FANTASIES ... KINGS QUEST ... SPACE QUEST ... LEISURE SUIT LARRY ... POLICE QUEST ... BENEATH A STEEL SKY ... SIMON THE SORCERER ... LURE OF THE TEMPTRESS ... DREAMWEB ... KYRANDIA ... ELVIRA ... WAXWORKS ...   ';
   function nextBox(px, py, lit) { x.fillStyle = '#1c1c22'; x.fillRect(px, py, 20, 9); x.fillStyle = '#3a3a44'; x.fillRect(px, py + 9, 20, 2);
     RAIN.forEach(function (c, i) { x.fillStyle = c; x.fillRect(px + 12 + i * 2, py + 2, 2, 5); });
     x.fillStyle = '#9a9aa6'; for (var k = 0; k < 4; k++) x.fillRect(px + 2 + k * 2, py + 3, 1, 1); x.fillStyle = lit ? '#20ff60' : '#0f4020'; x.fillRect(px + 2, py + 6, 2, 1); }
@@ -328,10 +329,16 @@ window.LudicrousShow = (function () {
     if (c < 6200) {                                   /* out now, and the games */
       var k = c - 2500;
       x.fillStyle = '#e5231b'; x.fillRect(0, 0, W, 2); x.fillRect(0, 98, W, 2);
-      ct('NEXTDOSVAULT', 4, '#2fc0ff', 2); ct('OUT NOW!', 16, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 2, '#e5231b');
-      var shown = Math.min(GAMES.length, Math.floor(k / 190) + 1);
-      for (var g = 0; g < shown; g++) { var col = g < 8 ? 0 : 1, row = g < 8 ? g : g - 8; txt(GAMES[g], col ? 82 : 6, 29 + row * 7, g >= 11 ? (Math.floor(s / 300) % 2 ? '#ffffff' : '#ff6bd6') : ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][g % 4], 1); }
-      if (k > 3000) ct('NEW FOR CHRISTMAS IN PINK', 88, '#ff6bd6', 1);
+      ct('NEXTDOSVAULT', 4, '#2fc0ff', 2); ct('V1.02 OUT NOW!', 16, Math.floor(s / 350) % 2 ? '#f6c415' : '#ffffff', 2, '#e5231b');
+      if (k < 1700) {                                 /* the games so far */
+        var shown = Math.min(GAMES.length, Math.floor(k / 90) + 1);
+        for (var g = 0; g < shown; g++) { var col = g < 8 ? 0 : 1, row = g < 8 ? g : g - 8; txt(GAMES[g], col ? 82 : 6, 29 + row * 7, ['#e5231b', '#f6c415', '#20a64a', '#13a9e0'][g % 4], 1); }
+      } else {                                        /* new in 1.02 */
+        var k2 = k - 1700, shown2 = Math.min(GAMES2.length, Math.floor(k2 / 110) + 1);
+        ct('NEW IN 1.02', 30, Math.floor(s / 300) % 2 ? '#ffffff' : '#ff6bd6', 1);
+        for (var g2 = 0; g2 < shown2; g2++) { var c2 = g2 < 6 ? 0 : 1, r2 = g2 < 6 ? g2 : g2 - 6; txt(GAMES2[g2], c2 ? 82 : 4, 40 + r2 * 7, g2 < 2 ? '#ff6bd6' : ['#f6c415', '#20a64a', '#13a9e0', '#ffffff'][g2 % 4], 1); }
+        if (k2 > 1500) ct('HAPPY NEW YEAR!', 88, '#f6c415', 1);
+      }
       return;
     }
     if (c < 10400) {                                  /* the big one: online play */
@@ -351,8 +358,8 @@ window.LudicrousShow = (function () {
           x.fillStyle = ['#f6c415', '#2fc0ff', '#ff6bd6', '#20ff60'][i]; x.fillRect(Math.round(sx + (ex - sx) * tt) - 1, Math.round(sy + (ey - sy) * tt) - 1, 2, 2); }
         nextBox(sp[0], sp[1], Math.floor(s / 200 + i) % 2); raw('P' + (i + 1), sp[0] + 6, sp[1] + 13, '#ffffff', 1); });
       if (o > 600) { ct('UP TO 8 PLAYERS', 72, '#f6c415', 2); }
-      if (o > 1300) { ct('DOOM  HERETIC  HEXEN  STRIFE', 84, '#2fc0ff', 1); }
-      if (o > 2000) { ct('CO-OP AND DEATHMATCH OVER WIFI', 91, '#20ff60', 1); }
+      if (o > 1300 && o < 2600) { ct('DOOM  HERETIC  HEXEN  STRIFE', 84, '#2fc0ff', 1); ct('CO-OP AND DEATHMATCH OVER WIFI', 91, '#20ff60', 1); }
+      if (o >= 2600) { ct('NEW! COMMAND AND CONQUER', 84, '#ff6bd6', 1); ct('AND RED ALERT, 2 TO 6 NEXTS', 91, '#20ff60', 1); }
       return;
     }
     var m = c - 10400;                                /* more to come */

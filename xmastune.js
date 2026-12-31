@@ -1,4 +1,4 @@
-/* Site music: two tracks with an AY-chip square-wave lead and 50 Hz arpeggio chords.
+/* Site music: three tracks (four on New Year's Day) with an AY-chip square-wave lead and 50 Hz arpeggio chords.
    "Bananas!" (an original tune, 130 BPM), Jingle Bells (traditional, 1857) as drum & bass at 184 BPM,
    and "Steel Patrol" (an original tune in the style of 128K Spectrum game music, 140 BPM).
    The track button switches tunes and the speaker icon mutes. To remove it, take out the <script src="xmastune.js"> line. */
@@ -41,6 +41,22 @@
       ch: { Dm: [62,65,69], Bb: [58,62,65], C: [60,64,67], A: [57,61,64], Gm: [55,58,62] }, bass: { Dm: 38, Bb: 34, C: 36, A: 33, Gm: 31 },
       bars: ['Dm','Dm','Bb','C','Dm','Dm','Bb','A','Gm','Gm','Dm','Dm','Bb','C','A','A'] }
   ];
+  /* "Happy New Year", an original tune in the style of the 128K Spectrum's AY chip, 150 BPM. It joins the tracks for
+     New Year's Day 2027 (UK time) and starts by itself at midnight, unless the music was muted. ?newyear shows it early. */
+  var NYM = [[79,.5],[79,.5],[83,1],[81,.5],[79,.5],[78,1],   [76,.5],[78,.5],[81,1],[78,1],[74,1],
+             [76,.5],[79,.5],[83,1],[86,1],[83,1],            [84,1.5],[83,.5],[81,1],[79,1],
+             [79,.5],[79,.5],[83,1],[81,.5],[79,.5],[78,1],   [81,.5],[83,.5],[86,1],[85,.5],[83,.5],[81,1],
+             [79,.5],[81,.5],[83,.5],[84,.5],[83,1],[81,1],   [78,1],[74,1],[81,2],
+             [83,.75],[83,.25],[86,.5],[83,.5],[79,1],[83,1], [84,.75],[84,.25],[88,.5],[84,.5],[81,1],[84,1],
+             [86,.5],[83,.5],[79,.5],[83,.5],[86,1],[91,1],   [90,1],[88,.5],[86,.5],[85,1],[81,1],
+             [88,.5],[86,.5],[84,.5],[83,.5],[81,1],[84,1],   [83,.5],[81,.5],[78,.5],[81,.5],[86,2],
+             [91,1],[86,.5],[83,.5],[79,1],[83,1],            [79,2],[0,1],[74,.5],[78,.5]];
+  var NYT = { name: 'Happy New Year', short: '2027', bpm: 150, dnb: false, robo: true, melody: NYM,
+    ch: { G: [67,71,74], D: [62,66,69], Em: [64,67,71], C: [60,64,67] }, bass: { G: 31, D: 38, Em: 28, C: 36 },
+    bars: ['G','D','Em','C','G','D','C','D','Em','C','G','D','C','D','G','G'] };
+  var NY_AT = Date.UTC(2027, 0, 1, 0, 0, 0), NY_END = Date.UTC(2027, 0, 2, 0, 0, 0);
+  function nyNow() { var n = Date.now(); return (n >= NY_AT && n < NY_END) || /[?&]newyear/.test(location.search); }
+  var nyIn = nyNow(); if (nyIn) TRACKS.push(NYT);
   var cur = 0, T, BEAT, LOOP;
   function useTrack(i) { cur = (i + TRACKS.length) % TRACKS.length; T = TRACKS[cur]; BEAT = 60 / T.bpm; LOOP = T.bars.length * 4 * BEAT; }
 
@@ -225,7 +241,7 @@
   if (document.querySelector('.rpltv')) wanted = false;
   window.RPLMusic = { quiet: function () { if (!wanted && !on) return; wanted = false; if (on) stop(); paint(); } };
   var saved = 0; try { saved = parseInt(localStorage.getItem('rplTrack'), 10) || 0; } catch (e) {}
-  useTrack(saved);
+  useTrack(nyIn ? TRACKS.length - 1 : saved);
 
   /* Speaker icon in the menu */
   var css = document.createElement('style');
@@ -283,6 +299,14 @@
   var top = nav.closest('.top');
   if (top) top.insertBefore(music, nav); else { nav.appendChild(trk); nav.appendChild(btn); }
   paintTrack(); paint();
+
+  /* midnight: the New Year tune joins the tracks and starts playing, unless the music was muted */
+  setInterval(function () {
+    if (nyIn || !nyNow()) return;
+    nyIn = true; TRACKS.push(NYT); useTrack(TRACKS.length - 1); paintTrack();
+    if (store.get() === 'off') return;
+    wanted = true; if (on) stop(); start(); paint();
+  }, 1000);
 
   /* Try to start straight away; if the browser blocks it, start on the first tap, click or key */
   if (wanted) { try { start(); } catch (e) {} }

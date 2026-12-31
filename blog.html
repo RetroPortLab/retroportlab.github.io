@@ -30,6 +30,11 @@ main{flex:1;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(32px,5vw,60px)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tag{font:600 14px Archivo,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #3a3a42;background:transparent;color:#f2f1ee;cursor:pointer}
 .tag[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#0c0c0e}
+.filters{display:grid;gap:10px}
+.tag[style]{border-color:var(--t);display:inline-flex;align-items:center;gap:8px}
+.tag .dot{width:9px;height:9px;border-radius:50%;background:var(--t);flex:none}
+.tag[style][aria-pressed="true"]{background:var(--t);border-color:var(--t);color:#0c0c0e}
+.tag[style][aria-pressed="true"] .dot{background:#0c0c0e}
 .tag:focus-visible,.card:focus-visible,.back:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;text-decoration:none;background:#151518;border:1px solid #26262c;border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
@@ -482,11 +487,15 @@ async function cardCounts() {
   });
 }
 
+const TYPES = ['Releases', 'In development', 'News', 'Behind the scenes'];
+const TCOL = {'Releases': 'g', 'In development': 'c', 'News': 'r', 'Behind the scenes': 'y'};
 function list() {
-  const tags = ['All', ...new Set(posts.flatMap(p => p.tags))];
+  const all = [...new Set(posts.flatMap(p => p.tags))];
+  const types = TYPES.filter(t => all.includes(t)), machines = all.filter(t => !TYPES.includes(t));
+  const chip = t => `<button class="tag" type="button" aria-pressed="${t === tag}"${TCOL[t] ? ` style="--t:var(--${TCOL[t]})"` : ''}>${TCOL[t] ? '<i class="dot"></i>' : ''}${esc(t)}</button>`;
   const shown = posts.filter(p => tag === 'All' || p.tags.includes(tag));
   view.innerHTML = `<div class="intro"><div><h1>Lab notes</h1><p>News from the bench at Retro Port Lab: new cores, updates, and what's coming next.</p></div>
-   <div class="tags" role="group" aria-label="Show posts about">${tags.map(t => `<button class="tag" type="button" aria-pressed="${t === tag}">${esc(t)}</button>`).join('')}</div></div>
+   <div class="filters"><div class="tags" role="group" aria-label="Show posts of type">${['All', ...types].map(chip).join('')}</div><div class="tags" role="group" aria-label="Show posts about">${machines.map(chip).join('')}</div></div></div>
    <div class="list">${shown.map(p => `<a class="card" href="#${esc(p.id)}" style="--a:${col(p)}">
      <div class="strip" aria-hidden="true"><span>${esc(p.tags[p.tags.length - 1])}</span></div>
      <div class="body"><div class="meta"><span>${when(p.date)}</span><span class="hc" role="img"></span></div><h2>${esc(p.title)}</h2><p>${esc(p.intro)}</p><span class="more">Read more</span></div></a>`).join('') || '<p class="empty">No posts yet.</p>'}</div>`;

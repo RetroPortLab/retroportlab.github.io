@@ -23,6 +23,22 @@ a{color:inherit}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="navpills">
+nav.nav{display:flex;flex-wrap:wrap;gap:8px;font-family:"Chakra Petch",sans-serif;font-size:14px;font-weight:600}
+nav.nav a{color:#f2f1ee;opacity:1;text-decoration:none;white-space:nowrap;border:1.5px solid #4a4a52;border-radius:999px;padding:6px 14px;transition:border-color .15s,background .15s}
+nav.nav a:hover{border-color:#f2f1ee;background:#1c1c21;text-decoration:none}
+nav.nav a:focus-visible{outline:3px solid #13a9e0;outline-offset:2px}
+nav.nav a[aria-current]{background:#f2f1ee;border-color:#f2f1ee;color:#0c0c0e;text-decoration:none}
+nav.nav a.cof{position:relative;background:#f6c415;border-color:#f6c415;color:#0c0c0e}
+nav.nav a.cof:hover{background:#ffd43b;border-color:#ffd43b}
+nav.nav a.cof::before{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;animation:navshine 2.6s ease-in-out infinite}
+nav.nav .sp{position:absolute;width:9px;height:9px;pointer-events:none;opacity:0;animation:navtw 1.8s ease-in-out infinite}
+nav.nav .sp::before,nav.nav .sp::after{content:"";position:absolute;background:#fff;border-radius:1px}
+nav.nav .sp::before{left:4px;top:0;width:1.5px;height:9px}nav.nav .sp::after{top:4px;left:0;width:9px;height:1.5px}
+@keyframes navshine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes navtw{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){nav.nav a.cof::before,nav.nav .sp{animation:none}}
+</style>
 </head>
 <body>
 
@@ -43,7 +59,7 @@ header h1{font-size:clamp(30px,4.4vw,48px)}
 <header>
  <div class="wrap top">
   <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
-  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="blog.html">Blog</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="blog.html">Blog</a><a href="supporters.html">Supporters</a><a class="cof" href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee<i class="sp" aria-hidden="true" style="top:-6px;left:10px"></i><i class="sp" aria-hidden="true" style="top:-4px;right:6px;animation-delay:.6s"></i><i class="sp" aria-hidden="true" style="bottom:-5px;left:46%;animation-delay:1.2s"></i></a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
  </div>
  <div class="wrap">
   <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTAmiga AGA Caffeine read me</p>

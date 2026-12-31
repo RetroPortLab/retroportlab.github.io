@@ -235,7 +235,8 @@
     '@media (prefers-reduced-motion:reduce){.tune.wait .w{animation:none}}' +
     '.trk{display:inline-flex;align-items:center;gap:6px;height:30px;margin:-4px 2px -4px 4px;padding:0 10px;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.85;white-space:nowrap;flex:none}' +
     '.trk:hover{opacity:1}.trk:focus-visible{outline:3px solid #13a9e0;outline-offset:2px}.trk svg{width:14px;height:14px}.trk .s{display:none}' +
-    '.top{position:relative}@media(max-width:700px){.top .tune{position:absolute;top:-6px;right:-8px;margin:0}.top .trk .l{display:none}.top .trk .s{display:inline}.top .trk{position:absolute;top:1px;right:38px;margin:0;height:30px;padding:0 8px;font-size:12px}.top .logo{padding-right:40px}.top .nav{padding-right:0}.top{padding-bottom:0}}';
+    '.top{position:relative}.top .music{display:flex;align-items:center;gap:4px;margin-left:auto;order:2}.top .music .trk,.top .music .tune{margin:0}.top .nav{order:3;flex-basis:100%}' +
+    '@media(max-width:700px){.top .trk .l{display:none}.top .trk .s{display:inline}.top .trk{height:30px;padding:0 8px;font-size:12px}.top .music{position:absolute;top:-8px;right:-8px}.top .logo{padding-right:130px}}';
   document.head.appendChild(css);
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'tune';
@@ -277,7 +278,10 @@
   });
   var nav = document.querySelector('.nav');
   if (!nav) return;
-  nav.appendChild(trk); nav.appendChild(btn);
+  var music = document.createElement('div'); music.className = 'music';
+  music.appendChild(trk); music.appendChild(btn);
+  var top = nav.closest('.top');
+  if (top) top.insertBefore(music, nav); else { nav.appendChild(trk); nav.appendChild(btn); }
   paintTrack(); paint();
 
   /* Try to start straight away; if the browser blocks it, start on the first tap, click or key */

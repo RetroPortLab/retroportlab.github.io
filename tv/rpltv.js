@@ -56,9 +56,12 @@
 
   function q(s) { return host.querySelector(s); }
   var cv = q('.pic'), ov = q('.ov'), ox = ov.getContext('2d'), hint = q('.hint'), playBtn = q('.play'), set = q('.set'), scr = q('.screen');
-  var L = window.LudicrousShow, B = window.BananasShow, G = window.BugHunt, A = window.LudAudio;
+  var L = window.LudicrousShow, B = window.BananasShow, G = window.BugHunt, A = window.LudAudio, NS = window.NewShows;
+  function hush() { A.stop(); if (NS) NS.stopAudio(); }
   var END = A.LENGTH;
   var CH = [
+    { n: 27, name: 'HAPPY 2027', label: 'Happy New Year', mod: NS.NewYear, r: [0, NS.NewYear.LENGTH], aud: 1 },
+    { n: 68, name: 'CAFFEINE', label: 'Caffeine in testing', mod: NS.Caffeine, r: [0, NS.Caffeine.LENGTH], aud: 1 },
     { n: 64, name: 'C64', label: 'C64 out now', mod: L, r: [142100, 156100], own: 1 },
     { n: 82, name: 'VECTREX', label: 'Vectrex out now', mod: L, r: [114100, 128100], own: 1 },
     { n: 88, name: 'MSX2+', label: 'MSX2+ out now', mod: L, r: [128100, 142100], own: 1 },
@@ -80,14 +83,14 @@
 
   function music() { return window.RPLMusic; }
   function audioFor(c, from) { if (!sound || document.hidden) return; if (music()) music().quiet();
-    if (c.game) { A.stop(); return; } if (c.ban) A.playBananas(from); else A.play(from); }
+    if (c.game) { hush(); return; } if (c.aud) { A.stop(); c.mod.play(from); return; } if (c.ban) A.playBananas(from); else A.play(from); }
 
   function tune(i) {
     cur = (i + CH.length) % CH.length; var c = CH[cur]; flip = 420; osdT = 2600;
     if (c.game) { cv.style.inset = 'auto'; cv.style.left = '6%'; cv.style.top = '6.25%'; cv.style.width = '88%'; cv.style.height = '87.4%'; }
     else { cv.style.inset = '0'; cv.style.width = '100%'; cv.style.height = '100%'; }
     c.mod.start(cv); if (c.r) { pos = c.r[0]; c.mod.seek(pos); }
-    if (sound) { A.stop(); A.sfx('dot', false); }
+    if (sound) { hush(); A.sfx('dot', false); }
     audioFor(c, c.r ? c.r[0] : 0);
     host.querySelectorAll('.chans button').forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', String(k === cur)); });
     playBtn.hidden = !c.game;
@@ -100,7 +103,7 @@
   function setSound(on) {
     sound = on; q('.snd').textContent = on ? 'Sound off' : 'Sound on';
     q('.kvol').style.setProperty('--r', on ? '60deg' : '-120deg');
-    if (on) { var c = CH[cur]; audioFor(c, c.r ? pos : 0); } else A.stop();
+    if (on) { var c = CH[cur]; audioFor(c, c.r ? pos : 0); } else hush();
   }
   q('.snd').onclick = function () { setSound(!sound); };
   q('.kvol').onclick = function () { setSound(!sound); };
@@ -143,14 +146,14 @@
   window.addEventListener('resize', function () { if (isFull()) fit(); });
 
   /* pause the sound while the tab is hidden, and pick up in time when it comes back */
-  document.addEventListener('visibilitychange', function () { if (document.hidden) A.stop(); else if (sound) { var c = CH[cur]; audioFor(c, c.r ? pos : 0); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) hush(); else if (sound) { var c = CH[cur]; audioFor(c, c.r ? pos : 0); } });
 
   function overlay(dt) { ox.clearRect(0, 0, 160, 100);
     if (flip > 0) { flip -= dt; for (var y = 0; y < 100; y += 2) for (var x = 0; x < 160; x += 2) { var v = Math.random() * 255 | 0; ox.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ox.fillRect(x, y, 2, 2); } }
     if (osdT > 0 && !CH[cur].own) { osdT -= dt; otext('CH ' + CH[cur].n, 14, 82, '#20ff60', 2); } }
 
-  /* switch on at the C64 out now channel */
-  tune(Math.max(0, CH.findIndex(function (c) { return c.n === 64; })));
+  /* switch on at the Happy New Year channel */
+  tune(Math.max(0, CH.findIndex(function (c) { return c.n === 27; })));
   /* the TV changes channel by itself when a show ends; Bug Hunt gets a while in demo mode, and stays while someone plays */
   var onFor = 0, DEMO = 40000;
   var _tune = tune; tune = function (i) { onFor = 0; _tune(i); };

@@ -1,4 +1,4 @@
-/* Site music: three tracks (four on New Year's Day) with an AY-chip square-wave lead and 50 Hz arpeggio chords.
+/* Site music: three tracks (four on New Year's Day, with Auld Lang Syne) with an AY-chip square-wave lead and 50 Hz arpeggio chords.
    "Bananas!" (an original tune, 130 BPM), Jingle Bells (traditional, 1857) as drum & bass at 184 BPM,
    and "Steel Patrol" (an original tune in the style of 128K Spectrum game music, 140 BPM).
    The track button switches tunes and the speaker icon mutes. To remove it, take out the <script src="xmastune.js"> line. */
@@ -41,19 +41,14 @@
       ch: { Dm: [62,65,69], Bb: [58,62,65], C: [60,64,67], A: [57,61,64], Gm: [55,58,62] }, bass: { Dm: 38, Bb: 34, C: 36, A: 33, Gm: 31 },
       bars: ['Dm','Dm','Bb','C','Dm','Dm','Bb','A','Gm','Gm','Dm','Dm','Bb','C','A','A'] }
   ];
-  /* "Happy New Year", an original tune in the style of the 128K Spectrum's AY chip, 150 BPM. It joins the tracks for
-     New Year's Day 2027 (UK time) and starts by itself at midnight, unless the music was muted. ?newyear shows it early. */
-  var NYM = [[79,.5],[79,.5],[83,1],[81,.5],[79,.5],[78,1],   [76,.5],[78,.5],[81,1],[78,1],[74,1],
-             [76,.5],[79,.5],[83,1],[86,1],[83,1],            [84,1.5],[83,.5],[81,1],[79,1],
-             [79,.5],[79,.5],[83,1],[81,.5],[79,.5],[78,1],   [81,.5],[83,.5],[86,1],[85,.5],[83,.5],[81,1],
-             [79,.5],[81,.5],[83,.5],[84,.5],[83,1],[81,1],   [78,1],[74,1],[81,2],
-             [83,.75],[83,.25],[86,.5],[83,.5],[79,1],[83,1], [84,.75],[84,.25],[88,.5],[84,.5],[81,1],[84,1],
-             [86,.5],[83,.5],[79,.5],[83,.5],[86,1],[91,1],   [90,1],[88,.5],[86,.5],[85,1],[81,1],
-             [88,.5],[86,.5],[84,.5],[83,.5],[81,1],[84,1],   [83,.5],[81,.5],[78,.5],[81,.5],[86,2],
-             [91,1],[86,.5],[83,.5],[79,1],[83,1],            [79,2],[0,1],[74,.5],[78,.5]];
-  var NYT = { name: 'Happy New Year', short: '2027', bpm: 150, dnb: false, robo: true, melody: NYM,
-    ch: { G: [67,71,74], D: [62,66,69], Em: [64,67,71], C: [60,64,67] }, bass: { G: 31, D: 38, Em: 28, C: 36 },
-    bars: ['G','D','Em','C','G','D','C','D','Em','C','G','D','C','D','G','G'] };
+  /* Auld Lang Syne (traditional, 1788), arranged in the style of the 128K Spectrum's AY chip, 120 BPM. It joins the
+     tracks for New Year's Day 2027 (UK time) and starts by itself at midnight, unless the music was muted. ?newyear shows it early.
+     The pick-up notes sit at the end of each four bars, so the chords fall on the beat. */
+  var ALS = [[72,1.5],[72,.5],[72,1],[76,1],   [74,1.5],[72,.5],[74,1],[76,.5],[74,.5],   [72,1.5],[72,.5],[76,1],[79,1],   [81,3],[81,1],
+             [79,1.5],[76,.5],[76,1],[72,1],   [74,1.5],[72,.5],[74,1],[76,.5],[74,.5],   [72,1.5],[69,.5],[69,1],[67,1],   [72,3],[67,1]];
+  var NYT = { name: 'Auld Lang Syne', short: 'Auld Lang', bpm: 120, dnb: false, robo: true, melody: ALS.concat(ALS),
+    ch: { C: [60,64,67], G: [59,62,67], F: [60,65,69], Am: [57,60,64] }, bass: { C: 36, G: 31, F: 41, Am: 33 },
+    bars: ['C','G','C','F','C','G','Am','C','C','G','C','F','C','G','Am','C'] };
   var NY_AT = Date.UTC(2027, 0, 1, 0, 0, 0), NY_END = Date.UTC(2027, 0, 2, 0, 0, 0);
   function nyNow() { var n = Date.now(); return (n >= NY_AT && n < NY_END) || /[?&]newyear/.test(location.search); }
   var nyIn = nyNow(); if (nyIn) TRACKS.push(NYT);

@@ -294,7 +294,7 @@ window.LudicrousShow = (function () {
     if (k > 700) { txt('ATMOS', tx, 59, '#ffff00', 1); txt('ORIC-1', tx + 24, 59, '#ffff00', 1); txt('PRAVETZ 8D', tx, 66, '#ffff00', 1); }
     if (k > 1300) { txt('TAPES DISKS', tx, 75, '#00ff00', 1); txt('SAVE STATES', tx, 82, '#00ff00', 1); }
     var hop = Math.abs(Math.sin(k / 170)) * 8; banK(42, 72 - hop, 1, false);
-    if (k > 1800) { x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 89, W, 8); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1); }
+    if (k > 1800) { x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 89, W, 8); ct('WWW.RETROPORTLAB.COM', 90, '#ffffff', 1); }
   }
 
   /* ---- scene 2d: NEXTDOSVault out now, on CH 9 ---- */
@@ -362,7 +362,7 @@ window.LudicrousShow = (function () {
     banK(72, 60 + Math.round(Math.sin(m / 150) * 2), 1, false);
     x.fillStyle = 'rgba(0,0,0,0.8)'; x.fillRect(0, 79, W, 19);
     var dvo = Math.floor(m / 12); for (var dk = 0; dk < 42; dk++) txt(DVNEW[(Math.floor(dvo / 4) + dk) % DVNEW.length], dk * 4 - (dvo % 4), 81, '#f6c415', 1);
-    ct('RETROPORTLAB.GITHUB.IO', 91, '#ffffff', 1);
+    ct('WWW.RETROPORTLAB.COM', 91, '#ffffff', 1);
   }
 
   /* ---- scene 2e: NEXTAtari7800 out now, on CH 78 ---- */
@@ -423,7 +423,7 @@ window.LudicrousShow = (function () {
     ct('TWO CONSOLES', 8, '#ffffff', 2); ct('ONE CORE', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
     console78(48, 50, true); cart78(70, 35 + Math.round(Math.sin(m / 200) * 1));
     banK(22, 60 + Math.round(Math.sin(m / 150) * 2), 1, false); banK(126, 60 + Math.round(Math.cos(m / 150) * 2), 1, false);
-    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('WWW.RETROPORTLAB.COM', 90, '#ffffff', 1);
   }
 
   /* ---- scene 2f: NEXTGX4000 out now, on CH 40 ---- */
@@ -476,7 +476,7 @@ window.LudicrousShow = (function () {
     ct('THE 1990 CONSOLE', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
     gxConsole(27, 45, true);
     banK(8, 58 + Math.round(Math.sin(m / 150) * 2), 1, false); banK(136, 58 + Math.round(Math.cos(m / 150) * 2), 1, false);
-    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('WWW.RETROPORTLAB.COM', 90, '#ffffff', 1);
   }
 
   /* ---- scene 2g: NEXTVectrex out now, on CH 82 ---- */
@@ -540,7 +540,7 @@ window.LudicrousShow = (function () {
     ct('THE VECTREX', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
     vxConsole(63, 36, false); x.fillStyle = '#000000'; x.fillRect(75, 45, 12, 18); vshape(MINE, 81, 54, 4, m2 / 300, '#e8f6ff');
     banK(30, 58 + Math.round(Math.sin(m2 / 150) * 2), 1, false); banK(114, 58 + Math.round(Math.cos(m2 / 150) * 2), 1, false);
-    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('WWW.RETROPORTLAB.COM', 90, '#ffffff', 1);
   }
 
   /* ---- scene 2h: NEXTMSX out now, on CH 88 ---- */
@@ -595,7 +595,7 @@ window.LudicrousShow = (function () {
     ct('THE MSX2+', 8, '#ffffff', 2); ct('ON YOUR NEXT', 22, Math.floor(s / 400) % 2 ? '#f6c415' : '#2fc0ff', 2);
     mxConsole(26, 36, false);
     banK(4, 60 + Math.round(Math.sin(m3 / 150) * 2), 1, false); banK(140, 60 + Math.round(Math.cos(m3 / 150) * 2), 1, false);
-    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('WWW.RETROPORTLAB.COM', 90, '#ffffff', 1);
   }
 
   /* ---- scene 2i: NEXTC64 out now, on CH 64 ---- */
@@ -660,7 +660,7 @@ window.LudicrousShow = (function () {
     c6Console(32, 34, false);
     if (Math.floor(s / 250) % 2) { x.fillStyle = '#ff3030'; x.fillRect(118, 51, 1, 1); }
     banK(6, 58 + Math.round(Math.sin(m4 / 150) * 2), 1, false); banK(138, 58 + Math.round(Math.cos(m4 / 150) * 2), 1, false);
-    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('RETROPORTLAB.GITHUB.IO', 90, '#ffffff', 1);
+    x.fillStyle = 'rgba(0,0,0,0.7)'; x.fillRect(0, 80, W, 18); ct('KS3 CORE', 82, '#f6c415', 1); ct('WWW.RETROPORTLAB.COM', 90, '#ffffff', 1);
   }
   /* ---- scene 3: also coming soon, Philips CDi and PC-Engine ---- */
   function disc(cx, cy, r, ang) {

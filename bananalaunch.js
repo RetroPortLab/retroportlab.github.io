@@ -39,7 +39,7 @@ window.BananaLaunch = (function () {
     stars.forEach(function (s) { s.y += speed * dt * (s.s === 2 ? 1.6 : 1); if (s.y > H) { s.y -= H; s.x = rnd() * W; }
       ctx.fillStyle = s.c; ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, speed > 0.05 ? s.s + 2 : s.s); });
   }
-  var MARQ = 'OUT NOW * NEXTAMIGA 0.12.80 * THE BANANAS BUILD * BANANAS: 64 MB OF PI MEMORY * ABOUT 6X A STOCK A1200 * BANANA SPLIT * BABY BANANAS * YANKEE 60HZ * FORCE PAL * RETROPORTLAB.GITHUB.IO * ';
+  var MARQ = 'OUT NOW * NEXTAMIGA 0.12.80 * THE BANANAS BUILD * BANANAS: 64 MB OF PI MEMORY * ABOUT 6X A STOCK A1200 * BANANA SPLIT * BABY BANANAS * YANKEE 60HZ * FORCE PAL * WWW.RETROPORTLAB.COM * ';
   var LOOP = 40000;
   function disc(cx, cy, r, ang) {                     /* a pixel CD with a turning rainbow sheen */
     for (var y = -r; y <= r; y++) for (var x = -r; x <= r; x++) { var d = Math.sqrt(x * x + y * y); if (d > r + 0.3) continue;

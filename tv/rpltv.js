@@ -160,8 +160,8 @@
     if (flip > 0) { flip -= dt; for (var y = 0; y < 100; y += 2) for (var x = 0; x < 160; x += 2) { var v = Math.random() * 255 | 0; ox.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ox.fillRect(x, y, 2, 2); } }
     if (osdT > 0 && !CH[cur].own) { osdT -= dt; otext('CH ' + CH[cur].n, 14, 82, '#20ff60', 2); } }
 
-  /* switch on at Happy New Year from 23:59:50 on New Year's Eve to the end of New Year's Day, otherwise at C64 out now */
-  tune(Math.max(0, CH.findIndex(function (c) { return c.n === (nyOn() && Date.now() < NY_DAY_END ? 27 : 64); })));
+  /* switch on at Happy New Year from 23:59:50 on New Year's Eve to the end of New Year's Day, otherwise at Caffeine in testing */
+  tune(Math.max(0, CH.findIndex(function (c) { return c.n === (nyOn() && Date.now() < NY_DAY_END ? 27 : 68); })));
   /* the TV changes channel by itself when a show ends; Bug Hunt gets a while in demo mode, and stays while someone plays */
   var onFor = 0, DEMO = 40000;
   var _tune = tune; tune = function (i, from) { onFor = 0; _tune(i, from); };

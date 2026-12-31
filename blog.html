@@ -130,6 +130,27 @@ nav.nav .sp::before{left:4px;top:0;width:1.5px;height:9px}nav.nav .sp::after{top
      body   the post in HTML: <p>, <h3>, <ul><li>, <a href>, <strong>
    --------------------------------------------------------------------------- */
 const posts = [
+ {id:"dosvault-1-02", title:"DOSVault 1.02: Command & Conquer, Red Alert and a shelf of adventures", date:"2026-12-31", tags:["Releases","DOSVault"], colour:"g",
+  intro:"The last release of 2026 is the biggest DOSVault yet: Westwood's real-time strategy games with online battles between Nexts, Dune II, Descent, both Pinball games and dozens of point-and-click adventures.",
+  body:`<p>DOSVault started with Doom and has been growing every week since. Version 1.02 is the jump to 1.0, and it brings a whole new kind of game to the Next: real-time strategy. It also brings flying, pinball, and enough adventures to see you well into 2027.</p>
+<h3>Command & Conquer and Red Alert</h3>
+<p>Both of Westwood's classics, from the original 1995 and 1996 PC CDs, with both campaigns, the films and skirmish. Command & Conquer has The Covert Operations, and Red Alert has Counterstrike and The Aftermath. They run on Vanilla Conquer, from the source code Electronic Arts released.</p>
+<p>The big one: <strong>two to six Nexts can play each other over the internet</strong>, through the Next's own WiFi. One player sets up a game and the others join it from a list, and you can send messages to each other. Both games need the Pi Zero in your Next.</p>
+<h3>Dune II</h3>
+<p>The game that started it all, with AdLib or General MIDI music. Use your own files from version 1.07.</p>
+<h3>Descent and Descent II</h3>
+<p>Every level, with the briefings, the films and the add-on missions, running on Chocolate Descent. Both need the Pi Zero.</p>
+<h3>Pinball Dreams and Pinball Fantasies</h3>
+<p>All four tables of each, with best scores. CAPS SHIFT and SYMBOL SHIFT are the flippers, so the Next's own keyboard is the perfect pinball controller.</p>
+<h3>A shelf of adventures</h3>
+<ul><li><strong>Sierra:</strong> King's Quest 1 to 6, Space Quest 1 to 5, Leisure Suit Larry, Police Quest, Quest for Glory and others of their time.</li>
+<li><strong>And more:</strong> Beneath a Steel Sky, Simon the Sorcerer 1 and 2, Lure of the Temptress, DreamWeb, The Legend of Kyrandia 1, 2 and 3, Elvira 1 and 2, and Waxworks.</li></ul>
+<p>They all run on ScummVM, and sit alongside the LucasArts adventures from the last release. Sierra's later 640×480 games, such as King's Quest 7 and Space Quest 6, don't run.</p>
+<h3>Getting it</h3>
+<p>Download <strong>ZXNEXT-DOSVAULT.v1.02.zip</strong> from the <a href="https://github.com/RetroPortLab/ZXNEXT-DOSVault/releases/tag/v1.02">release page</a>. If you're updating, copy both the <code>machines</code> and <code>NEXTDOSVault</code> folders over the old ones: the core and the game programs work together, so they must come from the same release. Your games, saves and settings stay where they are.</p>
+<p>No game files come with the core, so use your own original PC versions, not the remastered ones. Which files go in which folder, and the controls for every game, are in the <a href="dosvault.html">DOSVault Read me</a>.</p>
+<p>Happy new year, and have fun on the battlefield. &#127820;</p>`},
+
  {id:"falcon-in-development", title:"In development: the impossible port, an Atari Falcon for your Next", date:"2026-12-31", tags:["In development","Atari Falcon"], colour:"c",
   intro:"A Falcon on the Next's little FPGA? Everyone said it couldn't be done. So I'm doing it anyway: the Pi Zero runs the 68030, and a DSP56001 I've written from scratch lives in the FPGA.",
   body:`<p>As soon as <a href="#ludicrous">Ludicrous</a> showed the Pi Zero could be a proper Amiga processor, the Atari fans asked the obvious question: what about a Falcon? It's the one everybody said couldn't be done. Atari's last computer, the Falcon030, has a 68030, true colour graphics, 16-bit sound and a Motorola DSP56001 signal processor.</p>
@@ -493,5 +514,7 @@ function route() {
 addEventListener('hashchange', route);
 route();
 </script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
 </body>
 </html>

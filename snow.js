@@ -1,6 +1,11 @@
 /* Christmas snow for Retro Port Lab (falling bananas, CDs and floppies are in here too, switched off). To turn it off, remove the <script src="snow.js"> line from each page. */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Through New Year's Day 2027 (UK time, midnight to midnight) the snow turns into fireworks, streamers and confetti.
+     Add ?newyear to a page's address to see it at any other time. */
+  var NY_AT = Date.UTC(2027, 0, 1, 0, 0, 0), NY_END = Date.UTC(2027, 0, 2, 0, 0, 0);
+  function nyMode() { var n = Date.now(); return (n >= NY_AT && n < NY_END) || /[?&]newyear/.test(location.search) || window.RPL_NEWYEAR === true; }
+  var NY = nyMode();
 
   /* Pixel snow lying on the cards and screens */
   var cap = "data:image/svg+xml," + encodeURIComponent(
@@ -81,6 +86,44 @@
              spr: SPRITES[Math.floor(Math.random() * SPRITES.length)] };
   }
 
+  /* New Year: streamers, confetti and fireworks */
+  var COLS = ['#e5231b', '#f6c415', '#20a64a', '#13a9e0', '#ff6fb5', '#a46bff', '#ffffff'];
+  var streamers = [], confetti = [], sparks = [], nextBang = 0;
+  function pick() { return COLS[Math.floor(Math.random() * COLS.length)]; }
+  function streamer(anyY) { var n = 7 + Math.floor(Math.random() * 6);
+    return { x: Math.random() * W, y: anyY ? Math.random() * H : -n * 7, n: n, c: pick(), c2: pick(), v: 0.7 + Math.random() * 0.8,
+             ph: Math.random() * 6.3, amp: 3 + Math.random() * 5, drift: (Math.random() - 0.5) * 0.4 }; }
+  function bit(anyY) { return { x: Math.random() * W, y: anyY ? Math.random() * H : -8, c: pick(), v: 0.6 + Math.random() * 1.1, ph: Math.random() * 6.3, w: 0.3 + Math.random() * 0.9 }; }
+  function bang() { var x = W * (0.1 + Math.random() * 0.8), y = H * (0.08 + Math.random() * 0.4), c = pick(), c2 = pick(), n = 46 + Math.floor(Math.random() * 30);
+    for (var i = 0; i < n; i++) { var a = i / n * 6.283 + Math.random() * 0.2, v = 1.6 + Math.random() * 2.6;
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: i % 3 ? c : c2, tr: [] }); } }
+  function nyDraw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < sparks.length; i++) { var p = sparks[i];
+      for (var t = 0; t < p.tr.length; t++) { ctx.globalAlpha = p.life * (t + 1) / (p.tr.length + 3); ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.tr[t][0]), Math.round(p.tr[t][1]), 2, 2); }
+      ctx.globalAlpha = Math.min(1, p.life * 1.4); ctx.fillStyle = p.life > 0.75 ? '#ffffff' : p.c; ctx.fillRect(Math.round(p.x) - 1, Math.round(p.y) - 1, 3, 3); }
+    ctx.globalAlpha = 1;
+    for (var k = 0; k < streamers.length; k++) { var s2 = streamers[k];
+      for (var j = 0; j < s2.n; j++) { var yy = s2.y + j * 7, xx = s2.x + Math.sin(s2.ph + j * 0.9) * s2.amp;
+        ctx.fillStyle = j % 2 ? s2.c : s2.c2; ctx.fillRect(Math.round(xx), Math.round(yy), 4, 7); } }
+    for (var q = 0; q < confetti.length; q++) { var c = confetti[q], h = Math.max(1, Math.round(Math.abs(Math.cos(c.ph)) * 5));
+      ctx.fillStyle = c.c; ctx.fillRect(Math.round(c.x), Math.round(c.y), 4, h); }
+  }
+  function nyTick(dt) {
+    nextBang -= dt * 16.7; if (nextBang <= 0) { bang(); if (Math.random() < 0.35) bang(); nextBang = 900 + Math.random() * 1600; }
+    for (var i = sparks.length - 1; i >= 0; i--) { var p = sparks[i];
+      p.tr.push([p.x, p.y]); if (p.tr.length > 5) p.tr.shift();
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.975, dt); p.vy = p.vy * Math.pow(0.975, dt) + 0.045 * dt; p.life -= 0.012 * dt;
+      if (p.life <= 0) sparks.splice(i, 1); }
+    for (var k = 0; k < streamers.length; k++) { var s2 = streamers[k]; s2.y += s2.v * dt; s2.ph += 0.08 * dt; s2.x += s2.drift * dt;
+      if (s2.y > H + 10) streamers[k] = streamer(false); }
+    for (var q = 0; q < confetti.length; q++) { var c = confetti[q]; c.y += c.v * dt; c.ph += 0.12 * dt; c.x += Math.sin(c.ph * 0.5) * c.w * dt;
+      if (c.y > H + 8) confetti[q] = bit(false); }
+  }
+  function nySize() { var want = Math.round(Math.min(40, W * H / 45000)), wc = Math.round(Math.min(110, W * H / 12000));
+    while (streamers.length < want) streamers.push(streamer(true)); streamers.length = want;
+    while (confetti.length < wc) confetti.push(bit(true)); confetti.length = wc; }
+
   function make(anyY) {
     var s = [2, 3, 3, 4, 4, 5][Math.floor(Math.random() * 6)];
     return { x: Math.random() * W, y: anyY ? Math.random() * H : -s * 2, s: s,
@@ -97,6 +140,7 @@
     var bw = 0;   /* falling bananas, CDs and floppies are switched off: set this back to Math.max(4, Math.min(12, Math.round(W * H / 110000))) to bring them back */
     while (bananas.length < bw) bananas.push(banana(true));
     bananas.length = bw;
+    if (NY) nySize();
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -117,6 +161,9 @@
   var last = 0;
   function tick(t) {
     var dt = last ? Math.min(50, t - last) / 16.7 : 1; last = t;
+    if (!NY && nyMode()) { NY = true; nySize(); }            /* midnight: the snow turns to fireworks */
+    else if (NY && !nyMode()) { NY = false; sparks = []; }   /* and back to snow when New Year's Day is over */
+    if (NY) { nyTick(dt); nyDraw(); requestAnimationFrame(tick); return; }
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y += f.v * dt;
@@ -135,5 +182,5 @@
   }
   size();
   window.addEventListener('resize', size);
-  if (still) { draw(); } else { requestAnimationFrame(tick); }
+  if (still) { if (NY) { bang(); nyDraw(); } else draw(); } else { requestAnimationFrame(tick); }
 })();

@@ -108,6 +108,7 @@ nav.nav .sp::before{left:4px;top:0;width:1.5px;height:9px}nav.nav .sp::after{top
 .core h3{font-size:28px}
 .sys{color:var(--mute);font-size:15px;margin-top:4px}
 .tag{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;background:var(--k);color:#0c0c0e;white-space:nowrap}
+.tag.tv{background:var(--g)}.tag.tb{background:var(--y)}.tag.td{background:var(--c)}
 .rel{font-size:15px;color:var(--mute);margin:0}.rel b{color:var(--ink)}
 .core ul{margin:0;padding-left:20px;display:grid;gap:4px}
 .dl{font-size:14px;color:var(--mute);margin:0}.dl code{color:var(--ink);overflow-wrap:anywhere}
@@ -255,7 +256,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const card=c=>`
  <article class="core" style="--k:${c.k}">
   <div class="head"><div><h3>${esc(c.name)}</h3><div class="sys">${esc(c.sys)}</div></div>
-   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">${esc(c.tag||"Beta Testing")}</span>`}</div>
+   ${c.ver?`<span class="tag tv">${esc(c.ver)}</span>`:`<span class="tag ${c.tag?'td':'tb'}">${esc(c.tag||"Beta Testing")}</span>`}</div>
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}

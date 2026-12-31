@@ -60,7 +60,6 @@
   function hush() { A.stop(); if (NS) NS.stopAudio(); }
   var END = A.LENGTH;
   var CH = [
-    { n: 27, name: 'HAPPY 2027', label: 'Happy New Year', mod: NS.NewYear, r: [0, NS.NewYear.LENGTH], aud: 1 },
     { n: 68, name: 'CAFFEINE', label: 'Caffeine in testing', mod: NS.Caffeine, r: [0, NS.Caffeine.LENGTH], aud: 1 },
     { n: 64, name: 'C64', label: 'C64 out now', mod: L, r: [142100, 156100], own: 1 },
     { n: 82, name: 'VECTREX', label: 'Vectrex out now', mod: L, r: [114100, 128100], own: 1 },
@@ -76,6 +75,13 @@
     { n: 7, name: 'COFFEE', label: 'Coffee', mod: L, r: [57600, 63600], own: 1 },
     { n: 8, name: 'BUG HUNT', label: 'Bug Hunt', mod: G, game: 1 }
   ];
+  /* Happy New Year goes on air at 23:59:50 UK time on 31 December 2026, so its countdown meets midnight; on New Year's Day
+     the TV switches on there (at the fireworks), and after that it is an ordinary channel */
+  var NY_AT = Date.UTC(2026, 11, 31, 23, 59, 50), NY_DAY_END = Date.UTC(2027, 0, 2, 0, 0, 0);
+  var NYC = { n: 27, name: 'HAPPY 2027', label: 'Happy New Year', mod: NS.NewYear, r: [0, NS.NewYear.LENGTH], aud: 1, ny: 1 };
+  function nyOn() { return Date.now() >= NY_AT; }
+  function nyFrom() { var since = Date.now() - NY_AT; return since < NS.NewYear.LENGTH - 500 ? Math.max(0, since) : 10000; }
+  if (nyOn()) CH.unshift(NYC);
   var cur = 0, pos = 0, last = 0, sound = true, flip = 0, osdT = 0, knob = -40;
   var F = { A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'111101101101111',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',' ':'000000000000000' };
   function otext(s, x, y, c, k) { k = k || 1; for (var i = 0; i < s.length; i++) { var g = F[s[i]] || F[' '];
@@ -85,19 +91,21 @@
   function audioFor(c, from) { if (!sound || document.hidden) return; if (music()) music().quiet();
     if (c.game) { hush(); return; } if (c.aud) { A.stop(); c.mod.play(from); return; } if (c.ban) A.playBananas(from); else A.play(from); }
 
-  function tune(i) {
+  function tune(i, from) {
     cur = (i + CH.length) % CH.length; var c = CH[cur]; flip = 420; osdT = 2600;
+    if (from === undefined && c.ny) from = nyFrom();
     if (c.game) { cv.style.inset = 'auto'; cv.style.left = '6%'; cv.style.top = '6.25%'; cv.style.width = '88%'; cv.style.height = '87.4%'; }
     else { cv.style.inset = '0'; cv.style.width = '100%'; cv.style.height = '100%'; }
-    c.mod.start(cv); if (c.r) { pos = c.r[0]; c.mod.seek(pos); }
+    c.mod.start(cv); if (c.r) { pos = from !== undefined ? from : c.r[0]; c.mod.seek(pos); }
     if (sound) { hush(); A.sfx('dot', false); }
-    audioFor(c, c.r ? c.r[0] : 0);
+    audioFor(c, c.r ? pos : 0);
     host.querySelectorAll('.chans button').forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', String(k === cur)); });
     playBtn.hidden = !c.game;
     hint.textContent = c.game ? 'Press Play, or Q A O P or the arrow keys, to take control. On a phone, swipe on the screen.' : '';
     knob = (knob + 45) % 360; q('.kch').style.setProperty('--r', knob + 'deg');
   }
-  if (!compact) CH.forEach(function (c, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.textContent = 'CH ' + c.n + ' ' + c.label; b.onclick = function () { tune(k); }; q('.chans').appendChild(b); });
+  function buttons() { if (compact) return; q('.chans').innerHTML = ''; CH.forEach(function (c, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.textContent = 'CH ' + c.n + ' ' + c.label; b.onclick = function () { tune(k); }; q('.chans').appendChild(b); }); host.querySelectorAll('.chans button').forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', String(k === cur)); }); }
+  buttons();
   q('.kch').onclick = function () { tune(cur + 1); };
 
   function setSound(on) {
@@ -152,12 +160,14 @@
     if (flip > 0) { flip -= dt; for (var y = 0; y < 100; y += 2) for (var x = 0; x < 160; x += 2) { var v = Math.random() * 255 | 0; ox.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; ox.fillRect(x, y, 2, 2); } }
     if (osdT > 0 && !CH[cur].own) { osdT -= dt; otext('CH ' + CH[cur].n, 14, 82, '#20ff60', 2); } }
 
-  /* switch on at the Happy New Year channel */
-  tune(Math.max(0, CH.findIndex(function (c) { return c.n === 27; })));
+  /* switch on at Happy New Year from 23:59:50 on New Year's Eve to the end of New Year's Day, otherwise at C64 out now */
+  tune(Math.max(0, CH.findIndex(function (c) { return c.n === (nyOn() && Date.now() < NY_DAY_END ? 27 : 64); })));
   /* the TV changes channel by itself when a show ends; Bug Hunt gets a while in demo mode, and stays while someone plays */
   var onFor = 0, DEMO = 40000;
-  var _tune = tune; tune = function (i) { onFor = 0; _tune(i); };
-  function frame(n) { var dt = last ? Math.min(n - last, 100) : 16; last = n; var c = CH[cur];
+  var _tune = tune; tune = function (i, from) { onFor = 0; _tune(i, from); };
+  function frame(n) { var dt = last ? Math.min(n - last, 100) : 16; last = n;
+    if (CH[0] !== NYC && nyOn()) { CH.unshift(NYC); cur++; buttons(); if (Date.now() - NY_AT < 20000) tune(0); }
+    var c = CH[cur];
     if (c.game) { G.step(dt); onFor += dt;
       if (G.playing()) onFor = 0;
       if (G.finished()) { G.start(cv); }

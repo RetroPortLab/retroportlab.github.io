@@ -78,6 +78,7 @@ a{color:inherit}
 .seg button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media(max-width:600px){.sorter{align-items:flex-start}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+#grid3{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 #grid2{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 .core{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 .core::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--k)}
@@ -108,6 +109,13 @@ a{color:inherit}
  </div>
 </main>
 <div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section id="testing" class="band">
+ <div class="wrap">
+  <div class="intro"><h2>New Cores in Testing</h2><p>In closed beta with caffeine supporters. <a href="https://buymeacoffee.com/retroportlab">Become a supporter</a> to join the testing.</p></div>
+  <div class="grid" id="grid3"></div>
+ </div>
+</section>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <section id="ks2" class="band">
  <div class="wrap">
   <div class="intro"><h2>KS2 Cores</h2><p>For the KS2 Next's smaller FPGA</p></div>
@@ -130,9 +138,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const cores=[
- {name:"NEXTAmiga AGA Caffeine",readme:"caffeine.html",sys:"Commodore Amiga A1200 (AGA) with the Pi as its 68030/040 · KS3",k:"var(--c)",
-  notes:["In closed beta with caffeine supporters: no release yet","The Next's Pi Zero is the Amiga's 68020, 68030 or 68040 with an FPU and up to 128 MB more fast RAM; the FPGA is the A1200's AGA chipset","An RTG graphics card up to 720 x 576, so CaffeineOS runs on the Next and sets itself up for it","The internet through the Next's WiFi: web browsing with https, downloads, FTP, IRC and e-mail"],
-  dl:[]},
  {name:"NEXTAmiga",readme:"amiga.html",sys:"Commodore Amiga 500 and AGA (A1200) · KS3",k:"var(--r)",
   ver:"v0.12.80",title:"NEXTAmiga 0.12.80, the Bananas build",date:"11 Dec 2026",
   url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.80",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
@@ -199,6 +204,11 @@ const cores=[
   notes:["Atari 7800 games (.a78) and Atari 2600 games (.a26, .bin), with most 2600 bank switching found automatically and the Starpath Supercharger","POKEY sound, dual POKEY in stereo, the YM2151, the XM and the High Score Cartridge, which saves scores to the SD card","Mega Drive pads, the keyboard for both players, paddles, a light gun and trakball on a PS/2 mouse, SaveKey saves and the XEGS keyboard","HDMI at 720p or 480p, VGA, or 15 kHz RGB, with scanlines, composite blend, three palettes and picture position"],
   dl:["ZXNEXT-Atari7800.v0.21.zip"]}
 ];
+const testing=[
+ {name:"NEXTAmiga AGA Caffeine",readme:"caffeine.html",sys:"Commodore Amiga A1200 (AGA) with the Pi as its 68030/040 · KS3",k:"var(--c)",
+  notes:["The Next's Pi Zero is the Amiga's 68020, 68030 or 68040 with an FPU and up to 128 MB more fast RAM; the FPGA is the A1200's AGA chipset","An RTG graphics card up to 720 x 576, so CaffeineOS runs on the Next and sets itself up for it","The internet through the Next's WiFi: web browsing with https, downloads, FTP, IRC and e-mail"],
+  dl:[]}
+];
 const ks2=[
  {name:"NEXTAmiga Lite",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
   ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
@@ -229,6 +239,7 @@ let mode='date';try{const m=localStorage.getItem('rplSort');if(m&&sorts[m])mode=
 const render=()=>{
  document.getElementById('grid').innerHTML=[...cores].sort(sorts[mode]).map(card).join('');
  document.getElementById('grid2').innerHTML=[...ks2].sort(sorts[mode]).map(card).join('');
+ document.getElementById('grid3').innerHTML=[...testing].sort(sorts[mode]).map(card).join('');
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===mode)))};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.sort;try{localStorage.setItem('rplSort',mode)}catch(e){}render()}));
 render();

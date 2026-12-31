@@ -205,6 +205,15 @@ const cores=[
   dl:["ZXNEXT-Atari7800.v0.21.zip"]}
 ];
 const testing=[
+ {name:"NEXTCDi",readme:"cdi.html",sys:"Philips CD-i (Mono-I: 210 and 220) · KS3",k:"var(--y)",
+  notes:["Discs as .chd, read with the Pi's help, or .cue with .bin; saves for each game","Full-motion video with the Digital Video Cartridge, decoded on the Pi","Mega Drive pads, sticks, the keyboard and a PS/2 mouse as the CD-i's pointer","HDMI at 720p, 576p or 480p, VGA or 15 kHz RGB"],
+  dl:[]},
+ {name:"NEXTAtariTT",readme:"ataritt.html",sys:"Atari Falcon030 and TT030 with the Pi as the 68030 · KS3",k:"var(--r)",
+  notes:["The Next's Pi Zero is a 68030 or 68040 with a maths chip and up to 128 MB of TT-RAM","The Falcon: true colour, 16-bit sound, the IDE hard disk and a DSP56001 built in the FPGA","The TT and the ST-compatible STE, ST and Mega STE, with EmuTOS included","Floppy and hard disk images, MIDI on the joystick sockets and the Cubase dongle"],
+  dl:[]},
+ {name:"NEXTMegaCD 32X",sys:"Sega Mega Drive with the 32X · KS3",k:"var(--g)",tag:"In development",
+  notes:["Not with testers yet","The 32X added to NEXTMegaCD: the Mega Drive and the 32X's chips in the FPGA","The 32X's two SH-2 processors run on the Next's Pi Zero","Early tests on the Next: the SH-2s keep up in all 41 games tried"],
+  dl:[]},
  {name:"NEXTAmiga AGA Caffeine",readme:"caffeine.html",sys:"Commodore Amiga A1200 (AGA) with the Pi as its 68030/040 · KS3",k:"var(--c)",
   notes:["The Next's Pi Zero is the Amiga's 68020, 68030 or 68040 with an FPU and up to 128 MB more fast RAM; the FPGA is the A1200's AGA chipset","An RTG graphics card up to 720 x 576, so CaffeineOS runs on the Next and sets itself up for it","The internet through the Next's WiFi: web browsing with https, downloads, FTP, IRC and e-mail"],
   dl:[]}
@@ -225,7 +234,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const card=c=>`
  <article class="core" style="--k:${c.k}">
   <div class="head"><div><h3>${esc(c.name)}</h3><div class="sys">${esc(c.sys)}</div></div>
-   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">Beta Testing</span>`}</div>
+   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">${esc(c.tag||"Beta Testing")}</span>`}</div>
   ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
   <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}

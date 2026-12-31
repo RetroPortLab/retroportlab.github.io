@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTCDi read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="blog.html">Blog</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTCDi read me</p>
+  <h1>NEXTCDi 0.68</h1>
+  
+  <div class="links"><span class="btn" style="cursor:default">Closed beta: no release yet</span><a class="btn alt" href="https://buymeacoffee.com/retroportlab">Join the testing</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#installing" data-id="installing">Installing</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#the-menu" data-id="the-menu">The menu</a></li><li><a href="#what-s-new" data-id="what-s-new">What&#x27;s new</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>A Philips CD-i (the Mono-I player: 210/00, 210/05, 220/20) for the ZX Spectrum Next KS3 (board Issue 5): a core by Tyke (Retro Port Lab), ported from Slamy's CD-i core for MiSTer.</p>
+<blockquote>
+<p><strong>In closed beta testing.</strong> This core is being tested by caffeine supporters and isn't released yet. To join the testing, <a href="https://buymeacoffee.com/retroportlab">become a caffeine supporter</a>.</p>
+</blockquote>
+<ul>
+<li><strong>Discs</strong> as <code>.chd</code> files (read with the help of the Next's Raspberry Pi) or <code>.cue</code> files with their <code>.bin</code> files</li>
+<li><strong>Full-motion video</strong> with the Digital Video Cartridge, decoded on the Pi</li>
+<li><strong>Saves</strong> for each game, kept next to its disc</li>
+<li><strong>Controls</strong>: Mega Drive pads, Atari-style sticks, the keyboard and a PS/2 mouse as the CD-i's pointer</li>
+<li><strong>Picture</strong>: HDMI at 720p, 576p or 480p, scanlines, composite blend, VGA or 15 kHz RGB</li>
+</ul>
+<p>You need your own CD-i ROMs; none come with the core.</p>
+<p>This guide is for test build 0.68.</p></section><section class="pg" id="installing" data-title="Installing"><h2>Installing</h2><ol>
+<li>Copy the <code>machines</code> and <code>cdi</code> folders from this zip to the root of your Next's SD card.</li>
+<li>Put the CD-i's ROM files in <code>\cdi</code> (they are not included; use the same files as MiSTer's CD-i core):
+   - <code>boot0.rom</code>: the BIOS (<code>cdi200.rom</code>), 512 KB
+   - <code>boot1.rom</code>: the slave ROM (<code>zx405042p__cdi_slave_2.0__b43t__zzmk9213.mc68hc705c8a_withtestrom.7206</code>), 8 KB
+   - <code>boot2.rom</code>: the Digital Video Cartridge's ROM (<code>vmpega_split.rom</code>, the first 128 KB of <code>vmpega.rom</code>, as MiSTer's), 128 KB: only for full-motion video</li>
+<li>Put your discs anywhere on the card: <code>.chd</code> files, or <code>.cue</code> files with their <code>.bin</code> files.</li>
+<li>Start the core from the Next's cores menu (CD-i).</li>
+</ol>
+<p><code>.chd</code> discs are read with the help of the Next's Raspberry Pi. The core copies its small program (<code>\machines\cdi\mcdpi.gz</code>) to the Pi when you choose the first one. <code>.cue</code> discs don't need the Pi.</p>
+<p>Full-motion video also uses the Pi: with the video cartridge on, the core copies <code>\machines\cdi\cdifmv.gz</code> to the Pi when the CD-i starts. It works with <code>.chd</code> and <code>.cue</code> discs. A Pi Zero 2 W is needed for films to play at full speed; with the original Pi Zero they look jerky.</p></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><ul>
+<li>Mega Drive pads (6 buttons) or Atari-style sticks, in either joystick port.</li>
+<li>B is button 1, C is button 2, A presses both. X, Y and Z do the same as A, B and C.</li>
+<li>Keyboard: the arrow keys move, and the keys set in Controls &gt; Remap buttons press the buttons.</li>
+<li>PS/2 mouse (on the mouse half of a splitter cable): moves player 1's pointer, left and right buttons are buttons 1 and 2.</li>
+<li>Menu: F12 on a PS/2 keyboard, the Next's Drive button, or Start + Z on a Mega Drive pad.</li>
+<li>The Next's NMI button (or a short press of reset) resets the CD-i; hold reset for 2 seconds to go back to the Next.</li>
+</ul></section><section class="pg" id="the-menu" data-title="The menu"><h2>The menu</h2><ul>
+<li><strong>Disc</strong>: choose a disc. Press left on it to eject it.</li>
+<li><strong>Reset CD-i</strong></li>
+<li><strong>BIOS</strong>: choose another BIOS file (<code>.rom</code>). Press left to go back to <code>boot0.rom</code>.</li>
+<li><strong>Machine</strong>: PAL or NTSC, disc type (automatic, or force a CD-i or an audio CD), autoplay (start the disc without the CD-i's own menu), video cartridge (full-motion video: needs <code>boot2.rom</code> and the Pi; it says "Pi linked" when the Pi is ready; changing it restarts the CD-i), CPU turbo, fast CD seek, 24-bit colour lookup, crop the ST border.</li>
+<li><strong>Controls</strong>: Mega Drive pads on or off, which Next port is player 1, which CD-i port player 1 uses (front, or back with player 2 at the front), pointer speed, fast input (smoother for games), and remap buttons.</li>
+<li><strong>Picture</strong>: HDMI 720p or 480p (with PAL shown at 576p if you choose it: all 280 lines), 4:3 or wide at 720p, scanlines, composite blend, and VGA (as the Next is set up, 31 kHz or 15 kHz RGB).</li>
+<li><strong>Sound</strong>: mixing, low-pass filter, stereo or mono, HDMI audio on or off.</li>
+<li><strong>Start last game</strong>: start the last disc when the core starts.</li>
+</ul>
+<p>Your settings are kept in <code>\cdi\nextcdi.cfg</code>. Each game's saves are kept next to its disc as a <code>.sav</code> file (with no disc in, in <code>\cdi\nvram.sav</code>).</p></section><section class="pg" id="what-s-new" data-title="What&#x27;s new"><h2>What&#x27;s new</h2><h3>0.68</h3>
+<ul>
+<li>The Pi's start is new. It now waits for a Pi that is still switching on (you see the seconds counting; Esc stops the wait and carries on without the Pi), and checks every step instead of hoping it worked.</li>
+<li>Fixed: "No answer from the Pi" after leaving the core or restarting it with a .chd disc in. The Pi was still busy with the old disc, and only switching the Next off helped.</li>
+<li>A program that arrives damaged at the Pi is copied again by itself.</li>
+<li>The small figures at the foot of the menu are fewer.</li>
+</ul>
+<h3>0.67</h3>
+<ul>
+<li>The Pi's film program starts reliably when you choose a disc: now and then it didn't start at the first try, and a film could then stop as it began.</li>
+<li>The red "cdifmv" line goes away by itself once the film program is running.</li>
+</ul>
+<h3>0.66</h3>
+<ul>
+<li>.chd film discs should keep up better: the Next now reads the disc file from the SD card in bigger pieces, and sends it to the Pi without gaps.</li>
+<li>With the video cartridge on, the Pi runs at 1000 MHz instead of 700 while you play. Nothing is saved on the Pi: switching the Next off puts it back.</li>
+<li>The menu shows the Pi's speed ("Pi 700&gt;1000 MHz"), and the disc log (\cdi\cdilog.txt) says how long the SD card, the sending and the Pi's unpacking each took.</li>
+<li>Fixed: a game saving while its disc was being read could get part of the disc's data in its save file.</li>
+</ul></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<li>Ported to the ZX Spectrum Next by <strong>Tyke</strong> (Retro Port Lab)</li>
+<li>CD-i core for MiSTer (CDi_MiSTer) by Slamy, with thanks to CD-i Fan and MooglyGuy for their research</li>
+<li>68000 CPU (TG68K.C) by Tobias Gubener; 68HC05 (UR6805) from OpenCores</li>
+<li>Disc serving after MiSTer's Main_MiSTer (support/cdi)</li>
+<li>CHD reading on the Pi: libchdr</li>
+<li>Full-motion video decoding on the Pi: Slamy's decoder firmware for MiSTer, built on pl_mpeg by Dominic Szablewski</li>
+<li>Headphone output: the jack DAC from NEXTDOSVAULT</li>
+<li>FatFs by ChaN</li>
+<li>PicoRV32 by Claire Xenia Wolf</li>
+<li>HDMI transmitter from hdl-util/hdmi by Sameer Puri</li>
+<li>Cores-screen picture from a photo of a Philips CD-i 220 by Evan Amos (Wikimedia Commons), supplied by Tyke</li>
+</ul>
+<p>Licence: GPL v3.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>

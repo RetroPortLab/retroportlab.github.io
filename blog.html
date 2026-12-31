@@ -435,7 +435,7 @@ const posts = [
 
 const view = document.getElementById('view');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const col = p => p.tags.includes('In development') ? 'var(--c)' : 'var(--' + ({r:'r',y:'y',g:'g',c:'c'}[p.colour] || 'y') + ')';   /* every In development post is blue */
+const col = p => { const t = ['In development', 'Releases', 'News', 'Behind the scenes'].find(x => p.tags.includes(x)); return 'var(--' + (t ? {'In development': 'c', 'Releases': 'g', 'News': 'r', 'Behind the scenes': 'y'}[t] : ({r:'r',y:'y',g:'g',c:'c'}[p.colour] || 'y')) + ')'; };   /* each post takes its type's colour, as in the filters */
 const when = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
 let tag = 'All';
 

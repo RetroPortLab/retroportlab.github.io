@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXTAmiga AGA Caffeine read me · Retro Port Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear manual from the person who built the core.
+   IDEA: a printed user guide with a Spectrum-striped spine.
+   PICTURE: the rainbow flash under the header; each page is a chapter.
+   COLOUR and TYPE: the site's black header, paper or dark pages; Chakra Petch headings, Archivo text.
+   LAYOUT: chapter list on the left (top on phones), one chapter at a time, Previous and Next at the foot. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--code:light-dark(#eeebe4,#1f1f24);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c0c0e;color:#f2f1ee;padding:20px max(5vw,16px) clamp(24px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:0}
+.logo svg{width:34px;height:22px;flex:none}.logo .sub{font-weight:600;color:#a3a2a8}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.crumb{font-size:15px;color:#a3a2a8;margin:0 0 10px}.crumb a{color:#f6c415}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.intro{color:#c9c8c4;max-width:72ch;margin-top:14px;font-size:17px}.intro p{margin:0 0 10px}.intro code{color:#f2f1ee}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font:600 16px Archivo,sans-serif;text-decoration:none;background:#f2f1ee;color:#0c0c0e;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid #3a3a42}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
+  <nav class="nav"><a href="index.html#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="tv.html">RPL TV</a><a href="blog.html">Blog</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a><a href="https://retroportlab-shop.fourthwall.com/en-gbp">Merch</a></nav>
+ </div>
+ <div class="wrap">
+  <p class="crumb"><a href="index.html#cores">Cores</a> / NEXTAmiga AGA Caffeine read me</p>
+  <h1>NEXTAmiga AGA Caffeine 0.2.20</h1>
+  
+  <div class="links"><span class="btn" style="cursor:default">Closed beta: no release yet</span><a class="btn alt" href="https://buymeacoffee.com/retroportlab">Join the testing</a></div>
+ </div>
+</header>
+<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.doc{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.doc .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:20px;font-size:15px}
+.toc .grp{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;color:var(--mute);margin:0 0 6px}
+.toc ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;border-left:4px solid transparent}
+.toc a:hover{background:var(--card)}
+.toc a[aria-current=page]{background:var(--card);border-left-color:var(--y);font-weight:600}
+.pg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3.5vw,40px)}
+.pg.on{display:block}
+.pg .lead{font-size:18px}
+.pg .thanks-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pg .thanks-list li{display:flex;align-items:center;gap:12px;font-size:20px}
+.pg .thanks-list .hts{display:inline-flex;gap:3px}.pg .thanks-list .hts svg{width:14px;height:11px;fill:#e5231b}
+.pg .jokes li{margin:8px 0}
+.pg .sign{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;color:light-dark(#a06d00,#f6c415);margin-top:20px}
+.pg .banana{display:block;width:min(208px,60%);height:auto;margin:0 auto 10px;image-rendering:pixelated}
+.pg .bnote{max-width:640px;margin:0 auto 32px;padding:20px 24px;border:2px solid var(--y);border-radius:12px;background:light-dark(#fff8dc,#211c08);text-align:left}
+.pg .bnote h3{margin:2px 0 10px;font-size:26px}.pg .bnote .bkick{margin:0;font:700 14px "Chakra Petch",sans-serif;color:var(--r)}
+.pg .bnote ul{margin:0 0 12px;padding-left:20px}
+.pg .bnote p.tybtn{text-align:center;margin:20px 0 0}
+.pg .bnote p.tybtn a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 26px;border-radius:999px;background:#e5231b;color:#fff;text-decoration:none;font:700 21px "Chakra Petch",sans-serif;box-shadow:0 6px 0 #9c140e}
+.pg .bnote p.tybtn a:hover{filter:brightness(1.08)}.pg .bnote p.tybtn a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pg .bnote p.tybtn svg{width:14px;height:11px;fill:#fff}.pg .bnote h3.also{font-size:20px;margin:18px 0 8px}.pg .bnote p:last-child{margin:0}.pg .bnote a{font-weight:600}
+.pg h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+.pg h3{font-size:22px;margin:28px 0 10px}
+.pg p,.pg ul,.pg ol{margin:0 0 14px;max-width:75ch}
+.pg li{margin:4px 0}
+.pg code{font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pg pre{background:var(--code);padding:14px 16px;border-radius:8px;margin:0 0 16px}.pg pre code{background:none;padding:0}
+.pg table{border-collapse:collapse;margin:0 0 18px;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.pg th,.pg td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pg th{background:var(--code);font-weight:600}
+.pg img{max-width:100%;height:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.pager a small{color:var(--mute);font-size:13px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:focus-visible,.toc a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:900px){.doc .wrap{grid-template-columns:1fr}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1.5px solid var(--line);border-left-width:1.5px;padding:8px 12px}.toc a[aria-current=page]{border-color:var(--y)}}
+@media(max-width:600px){.pager a{max-width:100%;width:100%}.pager a.next{text-align:left}}
+@media(max-width:600px){.pg table,.pg thead,.pg tbody,.pg tr,.pg td{display:block;width:100%}.pg table{border:0;overflow:visible}.pg thead{display:none}.pg tr{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.pg td{border:0!important;padding:2px 0!important}.pg td:first-child{font-size:16px}.pg tr td:nth-child(2):not(:last-child){color:var(--mute);font-size:14px}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}
+</style>
+<main class="doc">
+ <div class="wrap">
+  <nav class="toc" aria-label="Read me pages"><p class="grp">Guide</p><ol><li><a href="#about" data-id="about">About</a></li><li><a href="#what-you-need" data-id="what-you-need">What you need</a></li><li><a href="#install" data-id="install">Install</a></li><li><a href="#machines" data-id="machines">Machines</a></li><li><a href="#controls" data-id="controls">Controls</a></li><li><a href="#internet" data-id="internet">Internet</a></li><li><a href="#caffeineos" data-id="caffeineos">CaffeineOS</a></li><li><a href="#setting-up-caffeineos" data-id="setting-up-caffeineos">Setting up CaffeineOS</a></li><li><a href="#best-settings" data-id="best-settings">Best settings</a></li><li><a href="#what-works" data-id="what-works">What works</a></li><li><a href="#typing-on-the-next-s-keyboard" data-id="typing-on-the-next-s-keyboard">Typing on the Next&#x27;s keyboard</a></li><li><a href="#if-something-goes-wrong" data-id="if-something-goes-wrong">If something goes wrong</a></li><li><a href="#files-on-the-sd-card" data-id="files-on-the-sd-card">Files on the SD card</a></li><li><a href="#what-s-new" data-id="what-s-new">What&#x27;s new</a></li><li><a href="#credits" data-id="credits">Credits</a></li></ol></nav>
+  <div id="pages"><section class="pg" id="about" data-title="About"><h2>About</h2><p>An Amiga for the ZX Spectrum Next KS3 (board Issue 5) where the Next's Raspberry Pi Zero is the processor and the FPGA is the A1200's AGA chipset. Built for speed: a core by Tyke (Retro Port Lab), ported from MiSTer's Minimig core.</p>
+<blockquote>
+<p><strong>In closed beta testing.</strong> This core is being tested by caffeine supporters and isn't released yet. To join the testing, <a href="https://buymeacoffee.com/retroportlab">become a caffeine supporter</a>.</p>
+</blockquote>
+<ul>
+<li><strong>A 68020, 68030 or 68040 on the Pi</strong>, with an FPU and up to 128 MB more fast RAM, translated to ARM code as it runs</li>
+<li><strong>The A1200's AGA chipset</strong> in the FPGA: picture, sound, floppy disks and controls</li>
+<li><strong>A graphics card (RTG)</strong> for screens up to 720 x 576, so CaffeineOS and RTG games run on the Next</li>
+<li><strong>The internet through the Next's WiFi</strong>: web browsing with https, downloads, FTP, IRC and e-mail, with nothing to install on the Amiga</li>
+<li><strong>CaffeineOS</strong> sets itself up for the Next when you first start it</li>
+<li><strong>Hard disks</strong> of any size from an exFAT partition, and a real Amiga 600 floppy drive sound</li>
+</ul>
+<p>This guide is for test build 0.2.20.</p></section><section class="pg" id="what-you-need" data-title="What you need"><h2>What you need</h2><ul>
+<li>A ZX Spectrum Next KS3, board Issue 5, with its Raspberry Pi Zero fitted (the Pi that comes with the Next, running NextPi or AlpineNext).</li>
+<li>An A1200 Kickstart 3.1 ROM of your own (none is included).</li>
+<li>An HDMI screen.</li>
+</ul></section><section class="pg" id="install" data-title="Install"><h2>Install</h2><ol>
+<li>Copy the <code>machines</code> and <code>amiga</code> folders from the zip to the root of the Next's SD card. <code>machines/amigacaffeine</code> is the core, <code>amiga/caffeine.bin</code> is the program the Pi runs.</li>
+<li>Put your Kickstart in <code>/amiga/</code> as <code>kick_a1200.rom</code> (or <code>kick31.rom</code>).</li>
+<li>Put your floppies (<code>.adf</code>) and hard disks (<code>.hdf</code>) in <code>/amiga/</code>; subfolders are fine.</li>
+<li>Start <strong>Amiga Caffeine</strong> from the Next's cores screen. The start screen waits while the Pi loads its program (a few seconds), then the Amiga starts.</li>
+</ol></section><section class="pg" id="machines" data-title="Machines"><h2>Machines</h2><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ludicrous 020</td>
+<td>A 68EC020 with 8 MB of fast RAM</td>
+</tr>
+<tr>
+<td>Ludicrous 030</td>
+<td>A 68030 with an FPU and a further 128 MB of fast RAM (the default)</td>
+</tr>
+<tr>
+<td>Ludicrous 040</td>
+<td>A 68040 with its FPU and the same memory</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="controls" data-title="Controls"><h2>Controls</h2><ul>
+<li>The Next's <strong>Drive</strong> button, <strong>F12</strong> on a PS/2 keyboard, or <strong>Start + Z</strong> on a Mega Drive 6-button pad: open and close the menu.</li>
+<li>In the menu: cursor keys to move, Enter to choose, Esc to go back or close. On a pad: the D-pad to move, B to choose, C to go back.</li>
+</ul></section><section class="pg" id="internet" data-title="Internet"><h2>Internet</h2><p>The Amiga is on the internet through the Next's own WiFi chip. There is nothing to install on the Amiga: programs find a <code>bsdsocket.library</code> already there.</p>
+<ul>
+<li><strong>Set WiFi up once in NextZXOS</strong> (the Next's own system), as for any Next program that uses WiFi. The Amiga uses the network the Next already knows; it never asks for the password.</li>
+<li>The WiFi chip starts when the first program uses the internet. The first connection can take up to half a minute.</li>
+<li><strong>Works:</strong> web browsers (http and https), downloads, FTP out, IRC, e-mail, clock setting (NTP), ping. Four connections at a time. About 70 to 80 KB a second.</li>
+<li><strong>Connections in</strong> (an FTP server, "active" FTP): one listening port at a time, because the WiFi chip has only one. An FTP server on the Amiga so needs its clients in "active" mode. From outside your home, your router must pass the port on.</li>
+<li><strong>https needs the right date.</strong> Set the clock first (an NTP program does it from the internet), or secure sites refuse.</li>
+<li>Do not start another network program (Roadshow, Miami, AmiTCP) as well: it is not needed.</li>
+<li>Only in the Ludicrous machines of this core.</li>
+</ul></section><section class="pg" id="caffeineos" data-title="CaffeineOS"><h2>CaffeineOS</h2><p>The Next's Pi Zero is the Amiga's processor (a 68040 with its FPU, about 67 MIPS and 33 MFLOPS in xSysInfo), the Amiga's chipset is in the FPGA, and the core adds a graphics card (RTG) and the internet through the Next's WiFi chip. CaffeineOS sees the machine as a WinUAE set-up with a "uaegfx" graphics card.</p>
+<p>That is a fast 68040 Amiga. It is not a PiStorm: software written for a Pi 3 or Pi 4 accelerator, or for a 68060, will start but run slowly.</p>
+<p>CaffeineOS, its ROM and AmigaOS are not part of this core. You need your own copies.</p></section><section class="pg" id="setting-up-caffeineos" data-title="Setting up CaffeineOS"><h2>Setting up CaffeineOS</h2><p>You need a Windows PC, the CaffeineOS 9317 download, and an SD card of 128 GB.</p>
+<h3>1. Get the two files out of the download</h3>
+<p>CaffeineOS comes as a zip with one big <code>.img</code> inside: a picture of a whole SD card, made for the PiStorm. <strong>Do not write it to your Next's card</strong> (with Rufus, WinImage and so on, as its own readme says): that would wipe the card. Two files are taken out of it instead: the Amiga's hard disk (<code>CaffeineOS_9317.hdf</code>, 56 GB) and the ROM (<code>caffeine_NOjingle.rom</code>, 1 MB).</p>
+<p><strong>The easy way, on Windows:</strong> drag the CaffeineOS <code>.zip</code> onto <code>CaffeineOS_Next_Extract.bat</code> in the <code>caffeineos</code> folder of this release. There is no need to unzip it first, and nothing to install. It asks where the two files should go: beside the download, or straight onto the SD card's exFAT partition. The hard disk takes a while. The download is not changed.</p>
+<p><strong>Or by hand,</strong> with the free <a href="https://www.7-zip.org">7-Zip</a>:</p>
+<ol>
+<li>Unzip the download. You get <code>CaffeineOS_Storm_9317.img</code>, about 60 GB.</li>
+<li>Right-click the <code>.img</code> and choose 7-Zip, Open archive. (Do not double-click it: Windows may try to mount it.) It shows:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>In 7-Zip</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.fat</code> (1.1 GB)</td>
+<td>the boot partition, which has the ROM</td>
+</tr>
+<tr>
+<td><code>1.img</code> (56.4 GB)</td>
+<td>the Amiga's hard disk</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>empty space</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Extract <code>1.img</code> and rename it <code>CaffeineOS_9317.hdf</code>. (Let Windows show file name extensions first, or it ends up as <code>.hdf.img</code>.)</li>
+<li>Open <code>0.fat</code> in 7-Zip, open its <code>ROMS</code> folder, and extract <code>caffeine_NOjingle.rom</code>: the 1 MB one there, not the one of the same name in the <code>512KB</code> folder.</li>
+</ol>
+<h3>2. Put everything on the SD card</h3>
+<p>The card needs two partitions: the Next's own FAT32 one first, and after it an exFAT one with at least 57 GB free, because FAT32 cannot hold a file over 4 GB. Back the card up before you change its partitions.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the <code>machines</code> and <code>amiga</code> folders from the core's zip</td>
+<td>the first (FAT32) partition</td>
+</tr>
+<tr>
+<td><code>caffeine_NOjingle.rom</code></td>
+<td><code>/amiga/</code> on either partition</td>
+</tr>
+<tr>
+<td><code>CaffeineOS_9317.hdf</code></td>
+<td>an <code>Amiga</code> folder on the exFAT partition</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Choose them in the core's menu</h3>
+<ol>
+<li><strong>Machine:</strong> Ludicrous 040. (Ludicrous 030 does not start CaffeineOS.)</li>
+<li><strong>Kickstart:</strong> <code>caffeine_NOjingle.rom</code>.</li>
+<li><strong>DH0:</strong> <code>CaffeineOS_9317.hdf</code>, on the card's other partition.</li>
+<li>Reset. The core sees that CaffeineOS is still as it comes and offers to set it up for the Next: answer Yes.</li>
+</ol>
+<p><strong>WiFi:</strong> set it up once in NextZXOS. The Amiga uses the network the Next already knows.</p>
+<p>The Directory Opus desktop takes about 45 seconds to come up once the Pi has started, and CaffeineOS goes on loading for a while after that.</p>
+<h3>What the set-up changes</h3>
+<p>CaffeineOS arrives set up for WinUAE on a PC. Three of its settings do not suit the Next:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>As it comes</th>
+<th>Change it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop screen mode</td>
+<td>1366 x 768, 32-bit</td>
+<td>640 x 480, 16-bit colour (or 256 colours)</td>
+</tr>
+<tr>
+<td>AHI sound</td>
+<td>UAE's own sound driver (not there on the Next)</td>
+<td>Paula, "Fast 14 bit stereo++", about 27 kHz</td>
+</tr>
+<tr>
+<td>Internet at start-up</td>
+<td>off</td>
+<td><code>SetEnv NetON 1</code> and a clock set from the internet in <code>S:User-Startup</code></td>
+</tr>
+</tbody>
+</table>
+<p>CaffeineOS puts its UAE screen mode and sound settings back at every boot, so the change has to be made in the files it copies them from (<code>ENVARC:Sys/screenmode.prefs.UAE</code> and <code>ahi.prefs.UAE</code>), not only in the Prefs programs.</p>
+<p><strong>The easy way: let the core do it.</strong> From version 0.2.18 the core looks at the hard disk when it starts. If it is a CaffeineOS that is still as it comes, it asks once: "Set it up for the Next?" Answer Yes and it makes the three changes itself, then starts CaffeineOS. Answer No and it does not ask again. In the menu, under Drives and system, the line CaffeineOS shows how the disk stands, and Enter there sets it up, or puts it back as it came.</p>
+<p><strong>Or on a Windows PC:</strong> the <code>caffeineos</code> folder of this release holds <code>CaffeineOS_Next_Setup.bat</code>. Drag your CaffeineOS disk file (<code>.hdf</code>) onto it, or run it and give the file's path. It makes the three changes inside the disk file in a few seconds:</p>
+<ul>
+<li>it only changes a file that is exactly as CaffeineOS ships it, and leaves alone anything already changed or edited by you;</li>
+<li>nothing is added or made longer, so the disk file stays the same size;</li>
+<li>the files as they were are saved in a folder beside the script, and running it with <code>-Undo</code> puts the original settings back;</li>
+<li>the desktop is set to 640 x 480 in 16-bit colour; <code>-Colours 8</code> gives 256 colours (the quickest) and <code>-Colours 32</code> true colour; <code>-NoScreen</code>, <code>-NoSound</code> or <code>-NoNetwork</code> leave that part out.</li>
+</ul>
+<p>It was made for CaffeineOS 9317. On another version it will simply say which files it left alone.</p>
+<p><strong>To change the screen mode later, inside CaffeineOS:</strong> use CaffeineOS's own ScreenMode tool, which changes the right file, so the mode is still there after a restart.</p></section><section class="pg" id="best-settings" data-title="Best settings"><h2>Best settings</h2><ul>
+<li><strong>Desktop: 640 x 480.</strong> 256 colours is the quickest; 16-bit colour ("UAE: 640x480 16bit PC") looks better and works well too.</li>
+<li><strong>Largest screen: 720 x 576.</strong> Bigger modes are not offered.</li>
+<li><strong>Games and demos on the graphics card: pick 320 x 240</strong> when the program lets you. The core doubles it to fill the screen and it is the fastest mode by a wide margin. 640 x 480 in 16-bit colour works but is held back by how fast pictures reach the screen.</li>
+<li><strong>Sound:</strong> leave AHI on the Paula mode above. Music stays smooth while a game is busy.</li>
+<li><strong>Machine:</strong> Ludicrous 040. The 030 setting does not start CaffeineOS.</li>
+<li><strong>The Pi's speed:</strong> the core runs the Pi at 1000 MHz by itself for the session (the menu's bottom line shows it). Nothing is changed on the Pi's own SD card.</li>
+<li><strong>The clock:</strong> set it before using secure (https) web sites, or they refuse.</li>
+</ul></section><section class="pg" id="what-works" data-title="What works"><h2>What works</h2><h3>What works well</h3>
+<ul>
+<li>The desktop, Directory Opus, the Prefs programs, AHI music.</li>
+<li><strong>WHDLoad games</strong>: Turrican II is perfect; sound, sprites and scrolling as on a real Amiga.</li>
+<li><strong>AGA demos</strong>: Captured Dreams runs.</li>
+<li><strong>Internet</strong>: IBrowse on http and https sites, downloads at 70 to 80 KB a second, clock setting, ping. Nothing to install: the <code>bsdsocket.library</code> is built in.</li>
+<li><strong>Programs that use the FPU.</strong></li>
+<li>Hard disk loading: about 700 KB a second from a good SD card.</li>
+</ul>
+<h3>What runs, but slowly</h3>
+<ul>
+<li><strong>Graphics-card games that redraw the whole screen.</strong> Metal Slug and Mini Slug give about 10 to 12 frames a second at 320 x 240, fewer at 640 x 480. Music is right, the action is slow.</li>
+<li><strong>Quake 2</strong> (the software renderer): starts and plays at about 5 frames a second. A smaller view and sound off make no difference.</li>
+</ul>
+<p>A rule of thumb: if a program's readme asks for a 68060, a PiStorm, or "100 MIPS or more", it will be too slow here.</p>
+<h3>What does not work</h3>
+<ul>
+<li><strong>3D through Warp3D or MiniGL.</strong> There is no 3D hardware behind the graphics card.</li>
+<li><strong>Programs that use Emu68's own controls.</strong> CaffeineOS starts some demos through a small Emu68 tool that a 68040 refuses. Starstruck's icon is one: it only shows the desktop.</li>
+<li><strong>Screens larger than 720 x 576</strong>, and CaffeineOS's 1366 x 768 desktop.</li>
+<li><strong>UAE's own sound driver</strong> (use Paula through AHI, as above).</li>
+</ul>
+<h3>Known faults</h3>
+<ul>
+<li>IBrowse crashed once on one https site. Not yet found.</li>
+<li>A 16-bit or 32-bit <strong>desktop</strong> is unreliable (games on such screens are fine).</li>
+<li>Four internet connections at a time, and one listening port.</li>
+</ul></section><section class="pg" id="typing-on-the-next-s-keyboard" data-title="Typing on the Next&#x27;s keyboard"><h2>Typing on the Next&#x27;s keyboard</h2><p>CaffeineOS uses a German key layout, so some symbols are not where the key caps say. With the core's keyboard set to "Amiga" (hold EXTEND with the key):</p>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Press</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_</code></td>
+<td>EXTEND + C</td>
+</tr>
+<tr>
+<td><code>~</code> (Quake 2's console)</td>
+<td>EXTEND + A</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>EXTEND + TRUE VIDEO</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>EXTEND + Z</td>
+</tr>
+<tr>
+<td>F1 to F10</td>
+<td>EXTEND + 1 to 0</td>
+</tr>
+<tr>
+<td>The core's menu</td>
+<td>EXTEND + ENTER, or the Drive button</td>
+</tr>
+</tbody>
+</table>
+<p>SYMBOL SHIFT is the Amiga's Alt key in this mode.</p></section><section class="pg" id="if-something-goes-wrong" data-title="If something goes wrong"><h2>If something goes wrong</h2><ul>
+<li><strong>Black screen at start:</strong> check the machine is Ludicrous 040 and that <code>caffeine.bin</code> is in <code>/amiga/</code>.</li>
+<li><strong>No sound:</strong> AHI is still on UAE's driver; change it to Paula.</li>
+<li><strong>Web sites refuse to load:</strong> set the clock; the first connection can take half a minute.</li>
+<li><strong>A game is a slide show at 640 x 480:</strong> look for a 320 x 240 mode in its settings.</li>
+</ul>
+<p>Credits: core and guide by Tyke (Retro Port Lab). CaffeineOS is by its own authors.</p>
+<p>If the start screen says <strong>Pi CPU failed</strong>, the Amiga has no processor and stays black: check that <code>caffeine.bin</code> is in <code>/amiga/</code> and that the Pi has finished starting, then reset.</p></section><section class="pg" id="files-on-the-sd-card" data-title="Files on the SD card"><h2>Files on the SD card</h2><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What goes there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/machines/amigacaffeine/</code></td>
+<td>The core (<code>core3.bit</code>, <code>core.cfg</code>, <code>core.nxi</code>)</td>
+</tr>
+<tr>
+<td><code>/amiga/caffeine.bin</code></td>
+<td>The Pi's program (in the zip)</td>
+</tr>
+<tr>
+<td><code>/amiga/kick_a1200.rom</code></td>
+<td>Your Kickstart</td>
+</tr>
+<tr>
+<td><code>/amiga/*.adf</code>, <code>/amiga/*.hdf</code></td>
+<td>Floppy and hard disk images</td>
+</tr>
+<tr>
+<td><code>/amiga/nextludicrous.cfg</code></td>
+<td>This core's settings, written by the core</td>
+</tr>
+</tbody>
+</table></section><section class="pg" id="what-s-new" data-title="What&#x27;s new"><h2>What&#x27;s new</h2><p><strong>0.2.20:</strong> On a 720-wide desktop in 16-bit colour, broken streaks no longer run down the screen. (Copy both the core and <code>caffeine.bin</code>.)</p>
+<p><strong>0.2.19:</strong> The program the Pi runs has its own name now, <code>amiga/caffeine.bin</code>, so this core and NEXTAmiga's A500/AGA cores can be on one card without overwriting each other's file. If it is not there the old <code>picpu.bin</code> is used. It may be in the <code>amiga</code> folder of any partition of the card, an exFAT one too. The start screen's banana lights up from the bottom to the top while the Pi loads.</p>
+<p><strong>0.2.18:</strong> CaffeineOS sets itself up. When the hard disk is a CaffeineOS that is still as it comes (made for a PC), the core asks once whether to set it up for the Next: a 640 x 480 screen in 16-bit colour, Paula sound and the internet on at start-up. Yes changes three small settings files inside the disk file; No is remembered. Either way it can be done or put back later from the menu (Drives and system, CaffeineOS). The same can be done on a Windows PC with the tool in the <code>caffeineos</code> folder. Another tool there, <code>CaffeineOS_Next_Extract.bat</code>, takes the disk and the ROM out of the CaffeineOS download.</p>
+<p><strong>0.2.17:</strong> Quicker start-up of big systems such as CaffeineOS: the Pi no longer throws away all the code it has translated each time a program changes the maths processor's precision. The stray coloured pixels on the graphics card's screen are gone. The start screen's banana is blue and its bottom line reads RetroPortLab 2026.</p>
+<p><strong>0.2.0:</strong> The core now carries its version inside the core file, so the Next can show it and offer a newer core on the SD card as an update. (The number jumps from 0.1.96 to 0.2.0 for this.) Its folder on the SD card is now <code>machines\amigacaffeine</code> (it was <code>machines\amigaludicrous</code>): copy the new folder on and delete the old one, or the cores screen shows both; your settings and hard disk files are not in that folder and are untouched. And a new picture on the cores screen: the Amiga with the yellow and blue bananas.</p></section><section class="pg" id="credits" data-title="Credits"><h2>Credits</h2><ul>
+<li>Minimig: Dennis van Weeren, and the MiSTer Minimig-AGA developers.</li>
+<li>The 68020/030/040 on the Pi: UAE's processor and its translator to ARM, from uae4arm (GPL v2 or later).</li>
+<li>The internet library: UAE's bsdsocket.library, also from uae4arm (GPL v2 or later), on the Next's WiFi chip.</li>
+<li>HDMI: hdl-util/hdmi (MIT).</li>
+<li>Port to the Spectrum Next, Caffeine core: Tyke (Retro Port Lab).</li>
+</ul>
+<p>Floppy drive sound: from "Amiga 600 floppy drive sounds" by asie (CC0, opengameart.org).</p>
+<p>CaffeineOS is by its own authors.</p></section></div>
+ </div>
+</main>
+<footer><div class="wrap">Ported by Mike Cottrell · Retro Port Lab. This guide is the core's README from GitHub.</div></footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.toc a')];
+const pager=(i)=>{const prev=pages[i-1],next=pages[i+1];
+ return `<nav class="pager" aria-label="Previous and next page">${prev?`<a class="prev" href="#${prev.id}"><small>Previous</small>${prev.dataset.title}</a>`:''}${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.title}</a>`:''}</nav>`};
+pages.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pager(i)));
+const show=(scroll)=>{const id=location.hash.slice(1);let i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+ pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+ links.forEach(a=>a.dataset.id===pages[i].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=pages[i].dataset.title+' · '+document.title.split(' · ').pop();
+ if(scroll)document.querySelector('.doc').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+<script src="snow.js"></script>
+<script src="xmastune.js"></script>
+</body>
+</html>
